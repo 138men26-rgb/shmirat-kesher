@@ -1611,18 +1611,18 @@
           <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">תגובה מהירה</span>
           <span class="text-[10px] text-amber-700 dark:text-amber-300">הקלד / בצ׳אט לפתיחה</span>
         </button>
-        <button type="button" id="btn-tools-short-link" class="flex flex-col items-center gap-1.5 p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-100/80 border border-indigo-200/80 dark:border-indigo-800/60 transition active:scale-95">
-          <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm"><i data-lucide="link-2" class="w-5 h-5"></i></span>
-          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">קישור קצר</span>
-          <span class="text-[10px] text-indigo-700 dark:text-indigo-300">קישור נקי / צ׳אט פרטי</span>
+        <button type="button" id="btn-tools-starred" class="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-yellow-50/70 dark:bg-yellow-950/30 hover:bg-yellow-100/80 border border-yellow-200/80 dark:border-yellow-800/60 transition active:scale-95">
+          <span class="w-9 h-9 rounded-xl bg-yellow-500 text-white flex items-center justify-center"><i data-lucide="star" class="w-4 h-4 fill-white"></i></span>
+          <span class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">סימון בכוכבים</span>
         </button>
         <button type="button" id="btn-tools-private-link" class="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 hover:bg-sky-100/80 border border-sky-200/80 dark:border-sky-800/60 transition active:scale-95">
           <span class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center"><i data-lucide="user-plus" class="w-4 h-4"></i></span>
           <span class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">קישור לצ׳אט פרטי</span>
         </button>
-        <button type="button" id="btn-tools-starred" class="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-yellow-50/70 dark:bg-yellow-950/30 hover:bg-yellow-100/80 border border-yellow-200/80 dark:border-yellow-800/60 transition active:scale-95">
-          <span class="w-9 h-9 rounded-xl bg-yellow-500 text-white flex items-center justify-center"><i data-lucide="star" class="w-4 h-4 fill-white"></i></span>
-          <span class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">סימון בכוכבים</span>
+        <button type="button" id="btn-tools-short-link" class="flex flex-col items-center gap-1.5 p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-100/80 border border-indigo-200/80 dark:border-indigo-800/60 transition active:scale-95">
+          <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm"><i data-lucide="link-2" class="w-5 h-5"></i></span>
+          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">קישור קצר</span>
+          <span class="text-[10px] text-indigo-700 dark:text-indigo-300">קישור נקי / צ׳אט פרטי</span>
         </button>
       </div>
     </div>
@@ -11573,6 +11573,84 @@
         if (dx > 0) goToTabByIdx(cur + 1);
         else goToTabByIdx(cur - 1);
       }, { passive: true });
+    })();
+
+
+    // =====================================================
+    // BULLETPROOF BOTTOM NAV SYNC + RETURN TO "כלים" FIX
+    // =====================================================
+    (function setupNavPillSyncAndToolsReturn() {
+      let returnToToolsOnClose = false;
+      const TOOL_MODAL_IDS = ['modal-dialer', 'modal-new-chat', 'modal-quick-replies', 'modal-link-card', 'modal-starred'];
+      const TAB_SCREEN_IDS = ['modal-tools', 'modal-web-search', 'modal-profile'];
+
+      function syncActiveNavTabFromUI() {
+        if (!$('modal-profile')?.classList.contains('hidden')) {
+          setActiveNavTab('profile');
+        } else if (!$('modal-web-search')?.classList.contains('hidden')) {
+          setActiveNavTab('web');
+        } else if (!$('modal-tools')?.classList.contains('hidden')) {
+          setActiveNavTab('tools');
+        } else {
+          setActiveNavTab('chats');
+        }
+      }
+
+      // Whenever a user launches ANY tool from inside #modal-tools, remember to return to #modal-tools on close
+      ['btn-open-dialer', 'btn-new-chat', 'btn-tools-quick-replies', 'btn-tools-short-link', 'btn-tools-private-link', 'btn-tools-starred'].forEach(btnId => {
+        $(btnId)?.addEventListener('click', () => {
+          returnToToolsOnClose = true;
+        }, true);
+      });
+
+      // If user explicitly taps a bottom nav tab, cancel return-to-tools
+      document.querySelectorAll('#sidebar-bottom-nav .sk-nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          returnToToolsOnClose = false;
+          // Also close any open tool sub-modal cleanly when switching tabs
+          TOOL_MODAL_IDS.forEach(mid => $(mid)?.classList.add('hidden'));
+          setTimeout(syncActiveNavTabFromUI, 10);
+        }, true);
+      });
+
+      // Observe every tab screen modal so the bottom nav pill ALWAYS matches what's visible!
+      const tabObserver = new MutationObserver(() => {
+        syncActiveNavTabFromUI();
+      });
+      TAB_SCREEN_IDS.forEach(id => {
+        const el = $(id);
+        if (el) tabObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+
+      // Observe tool sub-modals: when closed after being launched from "כלים", smoothly return to "כלים"!
+      const toolObserver = new MutationObserver((mutations) => {
+        mutations.forEach(m => {
+          const el = m.target;
+          if (!el || !el.classList.contains('hidden')) return;
+          if (!returnToToolsOnClose) return;
+          // Check if ANY other tool modal is still open
+          const anyToolStillOpen = TOOL_MODAL_IDS.some(id => !$(id)?.classList.contains('hidden'));
+          if (anyToolStillOpen) return;
+          // If a new chat was just created and opened on mobile, stay on that chat (don't cover it with Tools)
+          const chatPanelOpenMobile = window.innerWidth < 768 && !$('chat-panel')?.classList.contains('mobile-hidden');
+          if (chatPanelOpenMobile) {
+            returnToToolsOnClose = false;
+            syncActiveNavTabFromUI();
+            return;
+          }
+          // Otherwise smoothly return right back to "כלים" with the "כלים" pill active!
+          returnToToolsOnClose = false;
+          $('modal-tools')?.classList.remove('hidden');
+          syncActiveNavTabFromUI();
+        });
+      });
+      TOOL_MODAL_IDS.forEach(id => {
+        const el = $(id);
+        if (el) toolObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+      });
+
+      // Initial sync
+      setTimeout(syncActiveNavTabFromUI, 80);
     })();
 
 </script>
