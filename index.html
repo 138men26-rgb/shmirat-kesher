@@ -240,6 +240,15 @@
         </div>
       </div>
 
+      <!-- Hidden Chats & Statuses Bar (WhatsApp-style) -->
+      <button type="button" id="btn-hidden-bar" class="hidden w-full px-4 py-2.5 bg-slate-50 dark:bg-[#162128] border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1e2d35] transition flex-shrink-0">
+        <span class="flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4 text-teal-600 dark:text-teal-400"></i>
+          <span>מוסתרים ונעולים</span>
+        </span>
+        <span id="hidden-bar-count" class="px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900/50 text-teal-700 dark:text-teal-300 text-[11px] font-extrabold">0</span>
+      </button>
+
       <!-- Chat List -->
       <div id="chat-list" class="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/50">
         <!-- Rendered by JS -->
@@ -1165,6 +1174,9 @@
             <button id="btn-sv-hist-vis" title="היסטוריה גלויה / מוסתרת" class="hidden p-1.5 rounded-full hover:bg-amber-500/40 text-amber-200 transition">
               <i id="sv-hist-vis-icon" data-lucide="eye" class="w-4 h-4"></i>
             </button>
+            <button id="btn-sv-hide-author" title="הסתר סטטוסים מכאן" class="p-1.5 rounded-full hover:bg-white/20 text-white/90 transition">
+              <i data-lucide="eye-off" class="w-4 h-4"></i>
+            </button>
             <button id="btn-sv-delete" title="מחק סטטוס" class="hidden p-1.5 rounded-full hover:bg-rose-500/40 text-rose-200 transition">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
@@ -2037,6 +2049,87 @@
     </div>
   </div>
 
+  <!-- MODAL: Custom Chat Folder / Category ("+ נושא חדש לצ׳אט") -->
+  <div id="modal-custom-folder" class="hidden fixed inset-0 z-[94] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-[#1f2c34] rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden flex flex-col max-h-[84vh]" dir="rtl">
+      <div class="px-5 py-3.5 bg-gradient-to-l from-teal-600 to-emerald-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="folder-plus" class="w-4 h-4"></i>
+          <h3 id="cf-modal-title" class="text-sm font-extrabold">קטגוריה / נושא חדש לצ׳אטים</h3>
+        </div>
+        <button type="button" id="btn-close-cf-modal" class="p-1 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="form-custom-folder" class="p-4 space-y-3 overflow-y-auto flex-1">
+        <input type="hidden" id="cf-edit-id" value="" />
+        <div>
+          <label for="cf-name-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">שם הנושא / הקטגוריה</label>
+          <input id="cf-name-input" type="text" required maxlength="24" placeholder="למשל: משפחה, עבודה, לימודים..." class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#24323b] text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 select-text" />
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">בחר שיחות שיופיעו בקטגוריה <span class="text-[10px] font-normal text-slate-400">(אפשר לשנות תמיד)</span></p>
+          <div id="cf-chats-checklist" class="space-y-1 max-h-52 overflow-y-auto pr-0.5"></div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="submit" id="btn-save-cf" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold shadow transition">שמור קטגוריה</button>
+          <button type="button" id="btn-delete-cf" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 text-xs font-bold hover:bg-rose-100 transition">מחק</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Hidden Chats & Statuses (WhatsApp-style) -->
+  <div id="modal-hidden" class="hidden fixed inset-0 z-[95] bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-md h-[82vh] max-h-[640px] bg-white dark:bg-[#1f2c34] rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden flex flex-col" dir="rtl">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-gradient-to-l from-slate-800 via-slate-700 to-teal-800 text-white flex items-center justify-between gap-2 flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+          <div>
+            <h3 class="text-sm font-extrabold">צ׳אטים וסטטוסים מוסתרים</h3>
+            <p class="text-[10.5px] text-white/80">מוגן ומוסתר מהרשימה הראשית</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" id="btn-hidden-pin-settings" title="קוד נעילה" class="p-1.5 rounded-full hover:bg-white/20 transition">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="btn-close-hidden" title="סגור" class="p-1.5 rounded-full hover:bg-white/20 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional PIN Lock Screen -->
+      <div id="hidden-pin-gate" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center space-y-4 bg-slate-50 dark:bg-[#111b21]">
+        <div class="w-14 h-14 rounded-2xl bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-300 flex items-center justify-center shadow-sm">
+          <i data-lucide="shield-check" class="w-7 h-7"></i>
+        </div>
+        <div>
+          <h4 class="text-base font-extrabold text-slate-900 dark:text-slate-100">הזן קוד נעילה</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">כדי לצפות בצ׳אטים ובסטטוסים המוסתרים</p>
+        </div>
+        <form id="form-hidden-pin-unlock" class="w-full max-w-[220px] space-y-2.5">
+          <input id="hidden-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-extrabold py-2.5 rounded-2xl bg-white dark:bg-[#24323b] border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500 select-text" />
+          <p id="hidden-pin-err" class="hidden text-xs text-rose-500 font-semibold">קוד שגוי, נסה שוב</p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold shadow transition">פתח</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Content -->
+      <div id="hidden-unlocked-body" class="flex-1 flex flex-col min-h-0">
+        <!-- Tabs -->
+        <div class="px-3 pt-2 pb-1.5 bg-slate-50 dark:bg-[#162128] border-b border-slate-200/70 dark:border-slate-700/60 flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" data-hid-tab="chats" class="hid-tab flex-1 py-1.5 rounded-xl text-xs font-bold transition bg-slate-800 text-white shadow-sm">צ׳אטים מוסתרים</button>
+          <button type="button" data-hid-tab="stories" class="hid-tab flex-1 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/50">סטטוסים מוסתרים</button>
+        </div>
+
+        <div id="hidden-list" class="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50 dark:bg-[#111b21]"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: In-App Web Search & Send -->
   <div id="modal-web-search" class="hidden fixed inset-0 z-[94] bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="w-full max-w-lg h-[86vh] max-h-[700px] bg-white dark:bg-[#1f2c34] rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden flex flex-col" dir="rtl">
@@ -2316,7 +2409,7 @@
       if (!m) return 'תוכן נעוץ';
       if (m.text && m.text.trim()) return m.text.trim();
       if (m.caption && m.caption.trim()) return m.caption.trim();
-      if (m.type === 'image') return '📷 תמונה';
+      if (m.type === 'image' || m.type === 'photo') return '📷 תמונה';
       if (m.type === 'video') return '🎬 סרטון';
       if (m.type === 'audio') return '🎵 הקלטה / שמע';
       if (m.type === 'poll') return `📊 סקר: ${m.pollTitle || ''}`;
@@ -2668,20 +2761,26 @@
 
     function renderFilterTabs() {
       const unreadCount = state.chats.reduce((acc, c) => acc + (c.unread > 0 ? 1 : 0), 0);
+      const customFolders = (typeof loadCustomFolders === 'function') ? loadCustomFolders() : [];
       const tabs = [
         { id: 'all', label: 'הכל' },
         { id: 'direct', label: 'פרטי' },
         { id: 'group', label: 'קבוצות' },
         { id: 'channel', label: 'ערוצים' },
+        ...customFolders.map(f => ({ id: 'folder:' + f.id, label: f.name, isCustom: true, folderId: f.id })),
+        { id: 'add_folder', label: '+', isAddBtn: true },
         { id: 'unread', label: unreadCount ? `לא נקראו (${unreadCount})` : 'לא נקראו' },
       ];
       $('filter-tabs').innerHTML = tabs.map(t => {
+        if (t.isAddBtn) {
+          return `<button type="button" id="btn-add-custom-folder" title="צור מקום / קטגוריה חדשה לצ׳אט" class="w-7 h-7 flex-shrink-0 rounded-full text-sm font-extrabold flex items-center justify-center bg-teal-50 dark:bg-teal-900/35 text-teal-700 dark:text-teal-300 border border-dashed border-teal-400 hover:bg-teal-100 dark:hover:bg-teal-800/50 active:scale-95 transition">+</button>`;
+        }
         const active = state.filter === t.id;
-        return `<button data-filter="${t.id}" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${
+        return `<button data-filter="${escapeHtml(t.id)}" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1 ${
           active
             ? 'bg-teal-600 text-white shadow-sm'
             : 'bg-slate-100 dark:bg-[#1c2830] text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-        }">${t.label}</button>`;
+        }">${escapeHtml(t.label)}${t.isCustom && active ? ` <span data-edit-folder="${escapeHtml(t.folderId)}" title="ערוך קטגוריה" class="inline-flex opacity-85 hover:opacity-100 text-[10px] pr-0.5">✎</span>` : ''}</button>`;
       }).join('');
     }
 
@@ -2707,12 +2806,18 @@
 
     function renderChatList() {
       const q = sidebarSearch.trim().toLowerCase();
-      let list = [...state.chats];
+      let list = [...state.chats].filter(c => !c.hidden);
 
       if (state.filter === 'direct') list = list.filter(c => c.type === 'direct');
       if (state.filter === 'group') list = list.filter(c => c.type === 'group');
       if (state.filter === 'channel') list = list.filter(c => c.type === 'channel');
       if (state.filter === 'unread') list = list.filter(c => c.unread > 0);
+      if (state.filter && state.filter.startsWith('folder:')) {
+        const fid = state.filter.slice(7);
+        const fObj = (typeof loadCustomFolders === 'function' ? loadCustomFolders() : []).find(x => x.id === fid);
+        const idSet = new Set(fObj ? (fObj.chatIds || []) : []);
+        list = list.filter(c => idSet.has(c.id));
+      }
 
       if (q) {
         list = list.filter(c =>
@@ -2725,13 +2830,20 @@
       list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
       const totalUnread = state.chats.reduce((acc, c) => acc + c.unread, 0);
-      $('sidebar-stats').textContent = `${state.chats.length} שיחות${totalUnread ? ` • ${totalUnread} הודעות חדשות` : ''}`;
+      const _visChats = state.chats.filter(c => !c.hidden);
+      const _visUnread = _visChats.reduce((acc, c) => acc + c.unread, 0);
+      $('sidebar-stats').textContent = `${_visChats.length} שיחות${_visUnread ? ` • ${_visUnread} הודעות חדשות` : ''}`;
+      if (typeof updateHiddenBar === 'function') updateHiddenBar();
 
       if (!list.length) {
-        $('chat-list').innerHTML = `
-          <div class="p-8 text-center text-sm text-slate-400">
-            לא נמצאו שיחות תואמות.
-          </div>`;
+        const isCF = state.filter && state.filter.startsWith('folder:');
+        const cfId = isCF ? state.filter.slice(7) : '';
+        $('chat-list').innerHTML = isCF
+          ? `<div class="p-8 text-center text-sm text-slate-400 space-y-2.5">
+              <p>עדיין אין שיחות בקטגוריה הזו.</p>
+              <button type="button" data-edit-folder="${escapeHtml(cfId)}" class="px-4 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow transition">בחר שיחות לקטגוריה</button>
+            </div>`
+          : `<div class="p-8 text-center text-sm text-slate-400">לא נמצאו שיחות תואמות.</div>`;
         return;
       }
 
@@ -3049,18 +3161,22 @@
                     </div>`).join('')}
                 </div>` : `<p class="text-[10px] text-slate-400 text-center">עדיין לא נשלחו שאלות — אפשר להוסיף שאלה או ללחוץ "+ שאלה מאחרים".</p>`}
             </div>`;
-        } else if (m.type === 'photo') {
-          if (m.mediaUrl) {
+        } else if (m.type === 'photo' || m.type === 'image') {
+          const imgSrc = m.mediaUrl || m.image || m.thumb || '';
+          const imgCaption = m.caption || m.title || (m.type === 'image' && m.text ? m.text.split('\n')[0] : '');
+          const imgUrl = (m.url && /^https?:\/\//i.test(m.url)) ? escapeHtml(m.url) : '';
+          if (imgSrc) {
             bodyHtml = `
-              <div class="space-y-1">
-                <img src="${m.mediaUrl}" data-lightbox-src="${m.mediaUrl}" alt="" class="rounded-xl max-w-[260px] sm:max-w-[300px] max-h-72 object-cover cursor-zoom-in shadow-sm hover:opacity-95 transition" />
-                ${m.caption ? `<p class="text-xs leading-snug pt-0.5">${escapeHtml(m.caption)}</p>` : ''}
+              <div class="space-y-1.5">
+                <img src="${escapeHtml(imgSrc)}" data-lightbox-src="${escapeHtml(imgSrc)}" alt="" loading="lazy" class="rounded-xl max-w-[260px] sm:max-w-[300px] max-h-72 object-cover cursor-zoom-in shadow-sm hover:opacity-95 transition" />
+                ${imgCaption ? `<p class="text-xs font-semibold leading-snug pt-0.5">${escapeHtml(imgCaption)}</p>` : ''}
+                ${imgUrl ? `<a href="${imgUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10.5px] font-bold text-teal-700 dark:text-teal-300 hover:underline"><i data-lucide="external-link" class="w-3 h-3"></i><span>${escapeHtml(m.source || 'מקור התמונה')}</span></a>` : ''}
               </div>`;
           } else {
             bodyHtml = `
               <div class="rounded-xl overflow-hidden mb-1 bg-gradient-to-br from-teal-500 via-emerald-500 to-cyan-600 w-56 h-36 flex flex-col items-center justify-center text-white p-3 text-center shadow-inner">
                 <i data-lucide="sun" class="w-10 h-10 mb-1 opacity-90"></i>
-                <span class="text-xs font-semibold">${escapeHtml(m.caption || 'תמונה משותפת')}</span>
+                <span class="text-xs font-semibold">${escapeHtml(imgCaption || 'תמונה משותפת')}</span>
               </div>`;
           }
         } else if (m.type === 'video') {
@@ -3318,6 +3434,10 @@
           <button id="drawer-view-starred" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-amber-50/70 dark:hover:bg-amber-900/20 transition text-sm">
             <span class="flex items-center gap-2.5"><i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-400"></i>הודעות בכוכב</span>
             <span class="text-xs text-slate-400">${chat.messages.filter(x => x.starred).length}</span>
+          </button>
+          <button id="drawer-toggle-hidden" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm">
+            <span class="flex items-center gap-2.5"><i data-lucide="${chat.hidden ? 'eye' : 'eye-off'}" class="w-4 h-4 text-slate-500"></i>${chat.hidden ? 'הוצא צ׳אט ממוסתרים' : 'הסתר צ׳אט (נעול)'}</span>
+            <span class="text-xs text-slate-400">${chat.hidden ? 'מוסתר' : 'גלוי'}</span>
           </button>
           <button id="drawer-toggle-pin" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm">
             <span class="flex items-center gap-2.5"><i data-lucide="pin" class="w-4 h-4 text-slate-500"></i>${chat.pinned ? 'בטל נעיצת שיחה' : 'נעץ שיחה למעלה'}</span>
@@ -8223,7 +8343,12 @@
                   type: d.type || undefined,
                   text: d.text || '',
                   caption: d.caption || '',
-                  mediaUrl: d.mediaUrl || undefined,
+                  title: d.title || undefined,
+                  url: d.url || undefined,
+                  source: d.source || undefined,
+                  thumb: d.thumb || undefined,
+                  image: d.image || undefined,
+                  mediaUrl: d.mediaUrl || d.image || undefined,
                   trackName: d.trackName || undefined,
                   duration: d.duration || undefined,
                   pollTitle: d.pollTitle || undefined,
@@ -8510,6 +8635,11 @@
       };
       if (msg.type) cleanMsg.type = msg.type;
       if (msg.caption) cleanMsg.caption = msg.caption;
+      if (msg.title) cleanMsg.title = msg.title;
+      if (msg.url) cleanMsg.url = msg.url;
+      if (msg.source) cleanMsg.source = msg.source;
+      if (msg.thumb) cleanMsg.thumb = msg.thumb;
+      if (msg.image && !String(msg.image).startsWith('blob:')) cleanMsg.image = msg.image;
       if (msg.mediaUrl && !String(msg.mediaUrl).startsWith('blob:')) cleanMsg.mediaUrl = msg.mediaUrl;
       if (msg.trackName) cleanMsg.trackName = msg.trackName;
       if (msg.duration) cleanMsg.duration = msg.duration;
@@ -8531,7 +8661,7 @@
       db.collection('chats').doc(chat.id).set({
         participants: [myPhone, chat.peerPhone].sort(),
         names,
-        lastText: msg.text || '',
+        lastText: msg.text || msg.caption || (msg.title ? ((msg.type === 'link_card' ? '🔗 ' : '🌐 ') + msg.title) : '') || ((msg.type === 'photo' || msg.type === 'image') ? '📷 תמונה' : ''),
         updatedAt: Date.now(),
       }, { merge: true }).then(() => {
         return db.collection('chats').doc(chat.id).collection('messages').doc(msg.id).set(cleanMsg);
@@ -9193,9 +9323,14 @@
 
       if (item.kind === 'image' && item.thumb) {
         sendMessage({
-          type: 'image',
+          type: 'photo',
+          mediaUrl: item.thumb,
           image: item.thumb,
-          text: `${item.title || 'תמונה מהאינטרנט'}\n${item.url || ''}`.trim(),
+          caption: item.title || 'תמונה מהאינטרנט',
+          title: item.title || '',
+          url: item.url || '',
+          source: item.source || 'Wikimedia Commons',
+          text: '',
         });
       } else {
         sendMessage({
@@ -9590,7 +9725,7 @@
       if (!m) return '';
       if (m.type === 'link_card') return `🔗 ${m.title || 'קישור מצורף'}`;
       if (m.type === 'web_result') return `🌐 ${m.title || 'תוצאת חיפוש'}`;
-      if (m.type === 'image') return `📷 ${m.text || 'תמונה'}`;
+      if (m.type === 'image' || m.type === 'photo') return `📷 ${m.caption || m.title || m.text || 'תמונה'}`;
       if (m.type === 'video') return `🎥 ${m.text || 'סרטון'}`;
       if (m.type === 'audio' || m.type === 'voice') return '🎤 הודעה קולית / שמע';
       if (m.type === 'poll') return `📊 סקר: ${m.question || ''}`;
@@ -9789,6 +9924,372 @@
         return r;
       };
     }
+
+
+    // =====================================================
+    // CUSTOM CHAT FOLDERS / TOPICS ("+" after "ערוצים")
+    // =====================================================
+    const CF_STORAGE_KEY = 'sk_custom_folders_v1';
+
+    function loadCustomFolders() {
+      try {
+        const raw = localStorage.getItem(CF_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveCustomFolders(arr) {
+      try { localStorage.setItem(CF_STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function openCustomFolderModal(editId) {
+      const folders = loadCustomFolders();
+      const existing = editId ? folders.find(f => f.id === editId) : null;
+      $('cf-edit-id').value = existing ? existing.id : '';
+      $('cf-name-input').value = existing ? existing.name : '';
+      $('cf-modal-title').textContent = existing ? 'עריכת קטגוריה' : 'קטגוריה / נושא חדש לצ׳אטים';
+      $('btn-delete-cf').classList.toggle('hidden', !existing);
+
+      const list = $('cf-chats-checklist');
+      const selected = new Set(existing ? (existing.chatIds || []) : []);
+      list.innerHTML = '';
+      (state.chats || []).forEach(c => {
+        const lbl = document.createElement('label');
+        lbl.className = 'flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/50 cursor-pointer transition';
+        lbl.innerHTML = `
+          <input type="checkbox" value="${escapeHtml(c.id)}" ${selected.has(c.id) ? 'checked' : ''} class="w-4 h-4 accent-teal-600 rounded" />
+          <span class="w-7 h-7 rounded-full bg-gradient-to-br ${escapeHtml(c.gradient || 'from-teal-500 to-emerald-600')} text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">${escapeHtml(getInitials(c.name))}</span>
+          <span class="text-sm font-medium text-slate-800 dark:text-slate-100 truncate">${escapeHtml(c.name)}</span>
+        `;
+        list.appendChild(lbl);
+      });
+
+      $('modal-custom-folder')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => $('cf-name-input')?.focus(), 60);
+    }
+
+    $('btn-close-cf-modal')?.addEventListener('click', () => $('modal-custom-folder')?.classList.add('hidden'));
+    $('modal-custom-folder')?.addEventListener('click', (e) => {
+      if (e.target === $('modal-custom-folder')) $('modal-custom-folder').classList.add('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#btn-add-custom-folder')) {
+        e.stopPropagation();
+        openCustomFolderModal(null);
+        return;
+      }
+      const editBtn = e.target.closest('[data-edit-folder]');
+      if (editBtn) {
+        e.stopPropagation();
+        openCustomFolderModal(editBtn.dataset.editFolder);
+      }
+    });
+
+    $('form-custom-folder')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = ($('cf-name-input')?.value || '').trim();
+      if (!name) return;
+      const editId = ($('cf-edit-id')?.value || '').trim();
+      const chatIds = Array.from(document.querySelectorAll('#cf-chats-checklist input:checked')).map(el => el.value);
+      const folders = loadCustomFolders();
+
+      let targetId = editId;
+      if (editId) {
+        const idx = folders.findIndex(f => f.id === editId);
+        if (idx >= 0) {
+          folders[idx].name = name;
+          folders[idx].chatIds = chatIds;
+        }
+      } else {
+        targetId = 'cf_' + Date.now();
+        folders.push({ id: targetId, name, chatIds });
+      }
+      saveCustomFolders(folders);
+      state.filter = 'folder:' + targetId;
+      $('modal-custom-folder').classList.add('hidden');
+      renderFilterTabs();
+      renderChatList();
+      showToast(editId ? `הקטגוריה "${name}" עודכנה!` : `הקטגוריה "${name}" נוצרה! ✨`);
+    });
+
+    $('btn-delete-cf')?.addEventListener('click', () => {
+      const editId = ($('cf-edit-id')?.value || '').trim();
+      if (!editId) return;
+      const folders = loadCustomFolders().filter(f => f.id !== editId);
+      saveCustomFolders(folders);
+      if (state.filter === 'folder:' + editId) state.filter = 'all';
+      $('modal-custom-folder').classList.add('hidden');
+      renderFilterTabs();
+      renderChatList();
+      showToast('הקטגוריה נמחקה');
+    });
+
+
+    // =====================================================
+    // HIDDEN CHATS & STATUSES (WhatsApp-style + Optional PIN)
+    // =====================================================
+    const HID_STORIES_KEY = 'sk_hidden_story_keys_v1';
+    const HID_PIN_KEY = 'sk_hidden_pin_v1';
+    let hidActiveTab = 'chats';
+
+    function loadHiddenStoryKeys() {
+      try {
+        const raw = localStorage.getItem(HID_STORIES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function saveHiddenStoryKeys(arr) {
+      try { localStorage.setItem(HID_STORIES_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function getStoryHideKey(st) {
+      if (!st) return '';
+      if (st.scope === 'group' || st.scope === 'channel' || st.scope === 'custom') {
+        return `chat:${st.chatId || st.id}`;
+      }
+      if (st.mine) return 'mine:me';
+      return `author:${st.authorPhone || st.author || st.id}`;
+    }
+
+    function isStoryHidden(st) {
+      const k = getStoryHideKey(st);
+      if (!k) return false;
+      return loadHiddenStoryKeys().some(x => x.key === k);
+    }
+
+    function updateHiddenBar() {
+      const bar = $('btn-hidden-bar');
+      const cnt = $('hidden-bar-count');
+      if (!bar || !cnt) return;
+      const hiddenChatsCount = (state.chats || []).filter(c => c.hidden).length;
+      const hiddenStoriesCount = loadHiddenStoryKeys().length;
+      const total = hiddenChatsCount + hiddenStoriesCount;
+      bar.classList.toggle('hidden', total === 0);
+      cnt.textContent = String(total);
+    }
+
+    function renderHiddenList() {
+      const list = $('hidden-list');
+      if (!list) return;
+      list.innerHTML = '';
+
+      if (hidActiveTab === 'chats') {
+        const hiddenChats = (state.chats || []).filter(c => c.hidden);
+        if (!hiddenChats.length) {
+          list.innerHTML = `<div class="text-center py-10 px-4 text-slate-400 text-xs">
+            <i data-lucide="eye-off" class="w-9 h-9 mx-auto mb-2 opacity-30"></i>
+            <p class="font-bold text-slate-600 dark:text-slate-300">אין צ׳אטים מוסתרים כרגע</p>
+            <p class="mt-1">כדי להסתיר שיחה, היכנס לפרטי השיחה ולחץ על <b>"הסתר צ׳אט (נעול)"</b>.</p>
+          </div>`;
+        } else {
+          hiddenChats.forEach(c => {
+            const row = document.createElement('div');
+            row.className = 'bg-white dark:bg-[#1f2c34] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 p-3 flex items-center justify-between gap-2.5 shadow-sm';
+            row.innerHTML = `
+              <div class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer" data-hid-open-chat="${escapeHtml(c.id)}">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br ${escapeHtml(c.gradient || 'from-teal-500 to-emerald-600')} text-white text-xs font-bold flex items-center justify-center flex-shrink-0">${escapeHtml(getInitials(c.name))}</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(c.name)}</p>
+                  <p class="text-[11px] text-slate-400 truncate">${c.type === 'group' ? 'קבוצה' : c.type === 'channel' ? 'ערוץ' : 'שיחה פרטית'}</p>
+                </div>
+              </div>
+              <button type="button" data-hid-unhide-chat="${escapeHtml(c.id)}" class="px-2.5 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-900/35 text-teal-700 dark:text-teal-300 text-[11px] font-bold hover:bg-teal-100 transition flex-shrink-0">הצג</button>
+            `;
+            list.appendChild(row);
+          });
+        }
+      } else {
+        const items = loadHiddenStoryKeys();
+        if (!items.length) {
+          list.innerHTML = `<div class="text-center py-10 px-4 text-slate-400 text-xs">
+            <i data-lucide="eye-off" class="w-9 h-9 mx-auto mb-2 opacity-30"></i>
+            <p class="font-bold text-slate-600 dark:text-slate-300">אין סטטוסים מוסתרים כרגע</p>
+            <p class="mt-1">כשצופים בסטטוס, לחץ על סמל העין החצויה (הסתר) כדי להסתיר סטטוסים מאותו מקור.</p>
+          </div>`;
+        } else {
+          items.forEach((it, idx) => {
+            const row = document.createElement('div');
+            row.className = 'bg-white dark:bg-[#1f2c34] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 p-3 flex items-center justify-between gap-2.5 shadow-sm';
+            row.innerHTML = `
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(it.label || 'סטטוס מוסתר')}</p>
+                <p class="text-[11px] text-slate-400">סטטוסים מוסתרים מהסרגל הראשי</p>
+              </div>
+              <button type="button" data-hid-unhide-story="${idx}" class="px-2.5 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-900/35 text-teal-700 dark:text-teal-300 text-[11px] font-bold hover:bg-teal-100 transition flex-shrink-0">הצג שוב</button>
+            `;
+            list.appendChild(row);
+          });
+        }
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openHiddenModal() {
+      const pin = localStorage.getItem(HID_PIN_KEY) || '';
+      $('hidden-pin-err')?.classList.add('hidden');
+      $('hidden-pin-input').value = '';
+      if (pin) {
+        $('hidden-pin-gate')?.classList.remove('hidden');
+        $('hidden-unlocked-body')?.classList.add('hidden');
+      } else {
+        $('hidden-pin-gate')?.classList.add('hidden');
+        $('hidden-unlocked-body')?.classList.remove('hidden');
+        renderHiddenList();
+      }
+      $('modal-hidden')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    $('btn-hidden-bar')?.addEventListener('click', openHiddenModal);
+    $('btn-close-hidden')?.addEventListener('click', () => $('modal-hidden')?.classList.add('hidden'));
+    $('modal-hidden')?.addEventListener('click', (e) => {
+      if (e.target === $('modal-hidden')) $('modal-hidden').classList.add('hidden');
+    });
+
+    $('form-hidden-pin-unlock')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const expected = localStorage.getItem(HID_PIN_KEY) || '';
+      const entered = ($('hidden-pin-input')?.value || '').trim();
+      if (entered === expected) {
+        $('hidden-pin-gate')?.classList.add('hidden');
+        $('hidden-unlocked-body')?.classList.remove('hidden');
+        renderHiddenList();
+      } else {
+        $('hidden-pin-err')?.classList.remove('hidden');
+      }
+    });
+
+    $('btn-hidden-pin-settings')?.addEventListener('click', () => {
+      const cur = localStorage.getItem(HID_PIN_KEY) || '';
+      const msg = cur
+        ? 'הזן קוד נעילה חדש (4-6 ספרות), או השאר ריק כדי לבטל את הנעילה:'
+        : 'בחר קוד נעילה לצ׳אטים ולסטטוסים המוסתרים (4-6 ספרות):';
+      const next = prompt(msg, '');
+      if (next === null) return;
+      const clean = next.trim();
+      if (!clean) {
+        localStorage.removeItem(HID_PIN_KEY);
+        showToast('קוד הנעילה הוסר');
+      } else if (/^\d{4,6}$/.test(clean)) {
+        localStorage.setItem(HID_PIN_KEY, clean);
+        showToast('קוד הנעילה נשמר 🔒');
+      } else {
+        showToast('יש להזין 4 עד 6 ספרות בלבד');
+      }
+    });
+
+    document.querySelectorAll('[data-hid-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        hidActiveTab = btn.dataset.hidTab;
+        document.querySelectorAll('[data-hid-tab]').forEach(b => {
+          const active = b.dataset.hidTab === hidActiveTab;
+          b.classList.toggle('bg-slate-800', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-slate-600', !active);
+          b.classList.toggle('dark:text-slate-300', !active);
+        });
+        renderHiddenList();
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      // Info drawer toggle hide chat
+      if (e.target.closest('#drawer-toggle-hidden')) {
+        const chat = getActiveChat();
+        if (!chat) return;
+        chat.hidden = !chat.hidden;
+        saveState();
+        renderChatList();
+        updateHiddenBar();
+        if (chat.hidden) {
+          $('info-drawer')?.classList.add('hidden');
+          showToast(`השיחה "${chat.name}" הועברה למוסתרים 🔒`);
+        } else {
+          showToast(`השיחה "${chat.name}" חזרה לרשימה הראשית`);
+        }
+        return;
+      }
+      // Open hidden chat
+      const openEl = e.target.closest('[data-hid-open-chat]');
+      if (openEl) {
+        const cid = openEl.dataset.hidOpenChat;
+        state.activeChatId = cid;
+        renderActiveChat();
+        $('modal-hidden')?.classList.add('hidden');
+        $('chat-panel')?.classList.remove('mobile-hidden');
+        $('sidebar')?.classList.add('mobile-hidden');
+        return;
+      }
+      // Unhide chat
+      const unhideChatBtn = e.target.closest('[data-hid-unhide-chat]');
+      if (unhideChatBtn) {
+        const cid = unhideChatBtn.dataset.hidUnhideChat;
+        const c = (state.chats || []).find(x => x.id === cid);
+        if (c) {
+          c.hidden = false;
+          saveState();
+          renderChatList();
+          renderHiddenList();
+          updateHiddenBar();
+          showToast(`השיחה "${c.name}" חזרה לרשימה!`);
+        }
+        return;
+      }
+      // Unhide story source
+      const unhideStBtn = e.target.closest('[data-hid-unhide-story]');
+      if (unhideStBtn) {
+        const idx = Number(unhideStBtn.dataset.hidUnhideStory);
+        const arr = loadHiddenStoryKeys();
+        arr.splice(idx, 1);
+        saveHiddenStoryKeys(arr);
+        renderHiddenList();
+        updateHiddenBar();
+        if (typeof renderStoriesStrip === 'function') renderStoriesStrip();
+        showToast('הסטטוסים יופיעו שוב בסרגל!');
+        return;
+      }
+    });
+
+    // Story Viewer: Hide statuses from this author / chat
+    $('btn-sv-hide-author')?.addEventListener('click', () => {
+      try {
+        const st = (typeof viewerStoriesList !== 'undefined' && typeof viewerIndex !== 'undefined')
+          ? viewerStoriesList[viewerIndex]
+          : null;
+        if (!st) return;
+        const key = getStoryHideKey(st);
+        const label = st.targetName || st.author || 'סטטוס';
+        const arr = loadHiddenStoryKeys();
+        if (!arr.some(x => x.key === key)) {
+          arr.push({ key, label });
+          saveHiddenStoryKeys(arr);
+        }
+        $('modal-story-viewer')?.classList.add('hidden');
+        updateHiddenBar();
+        if (typeof renderStoriesStrip === 'function') renderStoriesStrip();
+        showToast(`הסטטוסים של "${label}" הוסתרו 🔒`);
+      } catch (err) {}
+    });
+
+    // Filter hidden stories out of getFilteredStories if present
+    if (typeof getFilteredStories === 'function') {
+      const _origGetFilteredStories = getFilteredStories;
+      getFilteredStories = function() {
+        return _origGetFilteredStories.apply(this, arguments).filter(st => !isStoryHidden(st));
+      };
+    }
+
+    // Initial bar refresh
+    setTimeout(updateHiddenBar, 100);
 
 </script>
 </body>
