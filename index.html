@@ -2767,6 +2767,7 @@
         { id: 'direct', label: 'פרטי' },
         { id: 'group', label: 'קבוצות' },
         { id: 'channel', label: 'ערוצים' },
+        { id: 'custom', label: 'נושאים' },
         ...customFolders.map(f => ({ id: 'folder:' + f.id, label: f.name, isCustom: true, folderId: f.id })),
         { id: 'add_folder', label: '+', isAddBtn: true },
         { id: 'unread', label: unreadCount ? `לא נקראו (${unreadCount})` : 'לא נקראו' },
@@ -2811,6 +2812,7 @@
       if (state.filter === 'direct') list = list.filter(c => c.type === 'direct');
       if (state.filter === 'group') list = list.filter(c => c.type === 'group');
       if (state.filter === 'channel') list = list.filter(c => c.type === 'channel');
+      if (state.filter === 'custom') list = [];
       if (state.filter === 'unread') list = list.filter(c => c.unread > 0);
       if (state.filter && state.filter.startsWith('folder:')) {
         const fid = state.filter.slice(7);
@@ -4860,6 +4862,14 @@
       if (state.filter === 'direct') return all.filter(st => st.scope === 'direct');
       if (state.filter === 'group') return all.filter(st => st.scope === 'group');
       if (state.filter === 'channel') return all.filter(st => st.scope === 'channel');
+      if (state.filter === 'custom') return all.filter(st => st.scope === 'custom');
+      if (state.filter === 'unread') return all.filter(st => !st.seen);
+      if (state.filter && state.filter.startsWith('folder:')) {
+        const fid = state.filter.slice(7);
+        const fObj = (typeof loadCustomFolders === 'function' ? loadCustomFolders() : []).find(x => x.id === fid);
+        const idSet = new Set(fObj ? (fObj.chatIds || []) : []);
+        return all.filter(st => st.chatId && idSet.has(st.chatId));
+      }
       return all;
     }
 
@@ -4869,17 +4879,30 @@
 
       const list = getFilteredStories();
 
-      const addCard = `
-        <button data-action="add-story" class="flex flex-col items-center gap-1 flex-shrink-0 w-16 group">
-          <div class="w-14 h-14 rounded-full p-0.5 border-2 border-dashed border-teal-500/70 group-hover:border-teal-500 flex items-center justify-center relative transition bg-white dark:bg-[#1a262e]">
+      const myStoryCard = `
+        <button data-action="add-my-story" class="flex flex-col items-center gap-1 flex-shrink-0 w-[68px] group">
+          <div class="w-14 h-14 rounded-full p-0.5 border-2 border-dashed border-emerald-500/80 group-hover:border-emerald-500 flex items-center justify-center relative transition bg-white dark:bg-[#1a262e]">
             <div class="w-11 h-11 rounded-full bg-gradient-to-br ${state.profile.gradient} flex items-center justify-center text-white font-bold text-xs overflow-hidden">
               ${state.profile.avatar ? `<img src="${state.profile.avatar}" alt="" class="w-full h-full object-cover" />` : escapeHtml(getInitials(state.profile.name))}
+            </div>
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center absolute -bottom-0.5 -left-0.5 ring-2 ring-white dark:ring-[#0f191f] shadow">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <span class="text-[10.5px] font-semibold text-slate-700 dark:text-slate-200 leading-tight text-center w-full">סטטוס שלי</span>
+        </button>`;
+
+      const addCard = `
+        <button data-action="add-story" class="flex flex-col items-center gap-1 flex-shrink-0 w-[76px] group">
+          <div class="w-14 h-14 rounded-full p-0.5 border-2 border-dashed border-teal-500/75 group-hover:border-teal-500 flex items-center justify-center relative transition bg-white dark:bg-[#1a262e]">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white shadow-inner">
+              <i data-lucide="layout-grid" class="w-5 h-5"></i>
             </div>
             <span class="w-5 h-5 rounded-full bg-teal-600 text-white flex items-center justify-center absolute -bottom-0.5 -left-0.5 ring-2 ring-white dark:ring-[#0f191f] shadow">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
             </span>
           </div>
-          <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300 truncate w-full text-center">הסטטוס שלי</span>
+          <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-200 leading-tight text-center w-full">בחירת מיקום סטטוס</span>
         </button>`;
 
       const itemsHtml = list.map((st, idx) => {
@@ -4910,7 +4933,8 @@
 
       // Empty custom topic rings so user can tap directly to upload into that topic
       const customTopics = ensureCustomStatuses();
-      const emptyTopicsHtml = customTopics
+      const showEmptyTopics = (state.filter === 'all' || state.filter === 'custom');
+      const emptyTopicsHtml = showEmptyTopics ? customTopics
         .filter(tp => !list.some(st => st.scope === 'custom' && st.chatId === tp.id))
         .map(tp => `
           <button data-open-custom-topic="${tp.id}" class="flex flex-col items-center gap-1 flex-shrink-0 w-16 group">
@@ -4921,8 +4945,8 @@
               <span class="w-4 h-4 rounded-full bg-pink-500 text-white flex items-center justify-center absolute -bottom-0.5 -left-0.5 ring-2 ring-white dark:ring-[#0f191f]"><i data-lucide="plus" class="w-2.5 h-2.5"></i></span>
             </div>
             <span class="text-[11px] font-medium text-pink-700 dark:text-pink-300 truncate w-full text-center">${escapeHtml(tp.name)}</span>
-          </button>`).join('');
-      container.innerHTML = addCard + emptyTopicsHtml + itemsHtml;
+          </button>`).join('') : '';
+      container.innerHTML = myStoryCard + addCard + emptyTopicsHtml + itemsHtml;
       lucide.createIcons();
     }
 
@@ -5330,7 +5354,28 @@
 
     // Story Events
     $('stories-strip').addEventListener('click', (e) => {
+      if (e.target.closest('[data-action="add-my-story"]')) {
+        openNewStoryModal();
+        setTimeout(() => {
+          const radio = document.querySelector('input[name="storyScope"][value="direct"]');
+          if (radio) {
+            radio.checked = true;
+            if (typeof updateStoryTargetDropdown === 'function') updateStoryTargetDropdown();
+          }
+          $('story-scope-wrapper')?.classList.add('hidden');
+          $('story-target-wrapper')?.classList.add('hidden');
+          const banner = $('story-locked-target-banner');
+          const txt = $('story-locked-target-text');
+          if (banner && txt) {
+            txt.textContent = 'מפרסם ישירות ב: סטטוס שלי (פרטי)';
+            banner.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+          }
+        }, 25);
+        return;
+      }
       if (e.target.closest('[data-action="add-story"]')) {
+        if (typeof resetStoryScopeLock === 'function') resetStoryScopeLock();
         openNewStoryModal();
         return;
       }
