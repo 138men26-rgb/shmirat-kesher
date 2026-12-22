@@ -136,6 +136,135 @@
     @media (max-width: 767px) {
       .mobile-hidden { display: none !important; }
     }
+
+    /* === WhatsApp & Telegram Style Smooth Transitions === */
+    @keyframes skChatSlideIn {
+      0% { opacity: 0.15; transform: translateX(-64px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes skSidebarSlideIn {
+      0% { opacity: 0.4; transform: translateX(52px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes skListTabFade {
+      0% { opacity: 0.25; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes skModalPop {
+      0% { opacity: 0; transform: scale(0.94) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes skSheetUp {
+      0% { opacity: 0; transform: translateY(36px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes skBackdropFade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes skStoryOpen {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes skMsgPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes skPopupFloat {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #chat-panel:not(.mobile-hidden).sk-anim-in {
+      animation: skChatSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+    #sidebar:not(.mobile-hidden).sk-anim-in {
+      animation: skSidebarSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+    #chat-list.sk-tab-anim, #stories-strip.sk-tab-anim {
+      animation: skListTabFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .msg-animate {
+      animation: skMsgPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #quick-replies-bar:not(.hidden) {
+      animation: skPopupFloat 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    [id^="modal-"]:not(.hidden) {
+      animation: skBackdropFade 0.18s ease-out both;
+    }
+    [id^="modal-"]:not(.hidden) > div {
+      animation: skModalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #modal-story-viewer:not(.hidden) > div {
+      animation: skStoryOpen 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #modal-tools:not(.hidden) > div,
+    #modal-story-views:not(.hidden) > div {
+      animation: skSheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #chat-list [data-chat-id] {
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+    #chat-list [data-chat-id]:active {
+      transform: scale(0.985);
+    }
+    #filter-tabs button {
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+    #filter-tabs button:active {
+      transform: scale(0.95);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* === WhatsApp-style Bottom Tab Screen Transitions === */
+    @keyframes skScreenSlideIn {
+      0% { opacity: 0.2; transform: translateX(-36px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .sk-screen-slide {
+      animation: skScreenSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+    #sidebar-bottom-nav .sk-nav-tab {
+      position: relative;
+      transition: color 0.18s ease, transform 0.12s ease;
+    }
+    #sidebar-bottom-nav .sk-nav-tab .sk-nav-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 28px;
+      border-radius: 9999px;
+      transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #sidebar-bottom-nav .sk-nav-tab.sk-active {
+      color: #0f766e !important;
+    }
+    .dark #sidebar-bottom-nav .sk-nav-tab.sk-active {
+      color: #5eead4 !important;
+    }
+    #sidebar-bottom-nav .sk-nav-tab.sk-active .sk-nav-pill {
+      background-color: rgba(13, 148, 136, 0.16);
+      transform: scale(1.06);
+    }
+    .dark #sidebar-bottom-nav .sk-nav-tab.sk-active .sk-nav-pill {
+      background-color: rgba(45, 212, 191, 0.2);
+    }
+    /* Make Tools, Web Search & Profile feel like full sliding screens on mobile */
+    #modal-tools.sk-tab-screen:not(.hidden),
+    #modal-web-search.sk-tab-screen:not(.hidden),
+    #modal-profile.sk-tab-screen:not(.hidden) {
+      animation: skScreenSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
   </style>
 </head>
 <body class="bg-slate-100 dark:bg-[#081016] text-slate-900 dark:text-slate-100 select-none">
@@ -264,21 +393,25 @@
       </div>
 
       <!-- Bottom Navigation Bar (Call / New Message / Settings) -->
-      <nav id="sidebar-bottom-nav" class="bg-white dark:bg-[#1a262e] border-t border-slate-200/80 dark:border-slate-700/70 grid grid-cols-3 py-1.5 px-2 shadow-[0_-2px_10px_rgba(0,0,0,0.04)] flex-shrink-0">
-        <button type="button" id="btn-open-tools" title="כלים" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-teal-700 dark:text-teal-300 hover:bg-teal-50/80 dark:hover:bg-teal-900/30 active:scale-95 transition">
-          <i data-lucide="wrench" class="w-5 h-5"></i>
-          <span class="text-[11px] font-bold">כלים</span>
+      <nav id="sidebar-bottom-nav" class="bg-white dark:bg-[#1a262e] border-t border-slate-200/80 dark:border-slate-700/70 grid grid-cols-4 py-1.5 px-1.5 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] flex-shrink-0 z-30">
+        <button type="button" id="btn-nav-chats" data-nav-tab="chats" title="צ׳אטים" class="sk-nav-tab sk-active flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-600 dark:text-slate-300 active:scale-95">
+          <span class="sk-nav-pill"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+          <span class="text-[10.5px] font-bold leading-tight">צ׳אטים</span>
         </button>
-        <button type="button" id="btn-open-web-search-side" title="חיפוש באינטרנט" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-sky-600 dark:text-sky-400 hover:bg-sky-50/80 dark:hover:bg-sky-900/25 active:scale-95 transition">
-          <i data-lucide="globe" class="w-5 h-5"></i>
-          <span class="text-[10.5px] leading-tight text-center font-bold">חיפוש באינטרנט</span>
+        <button type="button" id="btn-open-tools" data-nav-tab="tools" title="כלים" class="sk-nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-600 dark:text-slate-300 active:scale-95">
+          <span class="sk-nav-pill"><i data-lucide="wrench" class="w-5 h-5"></i></span>
+          <span class="text-[10.5px] font-bold leading-tight">כלים</span>
         </button>
-        <button type="button" id="btn-profile" title="הגדרות פרופיל" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50/70 dark:hover:bg-teal-900/25 active:scale-95 transition relative">
-          <div class="relative flex items-center justify-center">
+        <button type="button" id="btn-open-web-search-side" data-nav-tab="web" title="חיפוש באינטרנט" class="sk-nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-600 dark:text-slate-300 active:scale-95">
+          <span class="sk-nav-pill"><i data-lucide="globe" class="w-5 h-5"></i></span>
+          <span class="text-[9.5px] font-bold leading-tight text-center">חיפוש באינטרנט</span>
+        </button>
+        <button type="button" id="btn-profile" data-nav-tab="profile" title="הגדרות פרופיל" class="sk-nav-tab flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl text-slate-600 dark:text-slate-300 active:scale-95 relative">
+          <span class="sk-nav-pill relative">
             <i data-lucide="settings" class="w-5 h-5"></i>
             <div id="my-avatar-badge" class="hidden">אני</div>
-          </div>
-          <span class="text-[10.5px] leading-tight text-center font-bold">הגדרות פרופיל</span>
+          </span>
+          <span class="text-[9.5px] font-bold leading-tight text-center">הגדרות פרופיל</span>
         </button>
       </nav>
     </aside>
@@ -11192,6 +11325,89 @@
         slashQuery = '';
         bar.classList.add('hidden');
       }
+    });
+
+
+    // Smooth WhatsApp/Telegram slide animation trigger on chat open & back
+    function triggerSkAnim(el) {
+      if (!el) return;
+      el.classList.remove('sk-anim-in');
+      void el.offsetWidth;
+      el.classList.add('sk-anim-in');
+    }
+    function triggerSkTabAnim(el) {
+      if (!el) return;
+      el.classList.remove('sk-tab-anim');
+      void el.offsetWidth;
+      el.classList.add('sk-tab-anim');
+    }
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#chat-list [data-chat-id]')) {
+        triggerSkAnim($('chat-panel'));
+      }
+      if (e.target.closest('#btn-back-mobile')) {
+        triggerSkAnim($('sidebar'));
+      }
+      if (e.target.closest('#filter-tabs [data-filter]')) {
+        triggerSkTabAnim($('chat-list'));
+        triggerSkTabAnim($('stories-strip'));
+      }
+    });
+
+
+    // =====================================================
+    // WHATSAPP-STYLE BOTTOM TAB SCREEN SWITCHING
+    // =====================================================
+    function setActiveNavTab(tabName) {
+      document.querySelectorAll('#sidebar-bottom-nav .sk-nav-tab').forEach(btn => {
+        btn.classList.toggle('sk-active', btn.dataset.navTab === tabName);
+      });
+    }
+
+    function closeAllTabScreens() {
+      ['modal-tools', 'modal-web-search', 'modal-profile'].forEach(id => {
+        const el = $(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    // Add sliding screen class to the 3 screen modals
+    ['modal-tools', 'modal-web-search', 'modal-profile'].forEach(id => {
+      const el = $(id);
+      if (el) el.classList.add('sk-tab-screen');
+    });
+
+    // Tapping "צ׳אטים" closes other tab screens & slides chat list back in
+    $('btn-nav-chats')?.addEventListener('click', () => {
+      closeAllTabScreens();
+      setActiveNavTab('chats');
+      const sb = $('sidebar');
+      if (sb) {
+        sb.classList.remove('sk-screen-slide');
+        void sb.offsetWidth;
+        sb.classList.add('sk-screen-slide');
+      }
+    });
+
+    // Highlight active tab when opening Tools / Web Search / Profile
+    $('btn-open-tools')?.addEventListener('click', () => {
+      setActiveNavTab('tools');
+    }, true);
+    $('btn-open-web-search-side')?.addEventListener('click', () => {
+      setActiveNavTab('web');
+    }, true);
+    $('btn-profile')?.addEventListener('click', () => {
+      setActiveNavTab('profile');
+    }, true);
+
+    // Return active indicator to "צ׳אטים" whenever any tab screen closes
+    ['btn-close-tools', 'btn-close-ws', 'btn-close-profile', 'btn-cancel-profile'].forEach(id => {
+      $(id)?.addEventListener('click', () => setActiveNavTab('chats'));
+    });
+    ['modal-tools', 'modal-web-search', 'modal-profile'].forEach(id => {
+      $(id)?.addEventListener('click', (e) => {
+        if (e.target === $(id)) setActiveNavTab('chats');
+      });
     });
 
 </script>
