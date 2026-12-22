@@ -171,9 +171,6 @@
           <button type="button" id="btn-open-starred" title="הודעות בכוכב" class="p-1.5 rounded-full text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition">
             <i data-lucide="star" class="w-4 h-4"></i>
           </button>
-          <button type="button" id="btn-open-web-search-side" title="חיפוש ושליחה באינטרנט" class="p-1.5 rounded-full text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-900/30 transition">
-            <i data-lucide="globe" class="w-4 h-4"></i>
-          </button>
           <button id="btn-open-invite" title="כרטיס הזמנה ושיתוף קישור" class="p-1.5 rounded-full hover:bg-white/15 transition">
             <i data-lucide="share-2" class="w-[18px] h-[18px]"></i>
           </button>
@@ -258,7 +255,7 @@
       </div>
 
       <!-- Bottom Navigation Bar (Call / New Message / Settings) -->
-      <nav id="sidebar-bottom-nav" class="bg-white dark:bg-[#1a262e] border-t border-slate-200/80 dark:border-slate-700/70 grid grid-cols-3 py-1.5 px-2 shadow-[0_-2px_10px_rgba(0,0,0,0.04)] flex-shrink-0">
+      <nav id="sidebar-bottom-nav" class="bg-white dark:bg-[#1a262e] border-t border-slate-200/80 dark:border-slate-700/70 grid grid-cols-4 py-1.5 px-1.5 shadow-[0_-2px_10px_rgba(0,0,0,0.04)] flex-shrink-0">
         <button type="button" id="btn-open-dialer" title="שיחה / חיוג חדש" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50/70 dark:hover:bg-teal-900/25 active:scale-95 transition">
           <i data-lucide="phone-call" class="w-5 h-5"></i>
           <span class="text-[11px] font-bold">שיחה</span>
@@ -266,6 +263,10 @@
         <button type="button" id="btn-new-chat" title="שליחת הודעה / יצירת שיחה" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-teal-700 dark:text-teal-300 hover:bg-teal-50/80 dark:hover:bg-teal-900/30 active:scale-95 transition">
           <i data-lucide="square-pen" class="w-5 h-5"></i>
           <span class="text-[11px] font-bold">שליחת הודעה</span>
+        </button>
+        <button type="button" id="btn-open-web-search-side" title="חיפוש ושליחה באינטרנט" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-sky-600 dark:text-sky-400 hover:bg-sky-50/80 dark:hover:bg-sky-900/25 active:scale-95 transition">
+          <i data-lucide="globe" class="w-5 h-5"></i>
+          <span class="text-[10px] leading-tight text-center font-bold">חיפוש באינטרנט</span>
         </button>
         <button type="button" id="btn-profile" title="הגדרות ופרופיל" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50/70 dark:hover:bg-teal-900/25 active:scale-95 transition relative">
           <div class="relative flex items-center justify-center">
@@ -853,8 +854,14 @@
         </button>
       </div>
       <form id="form-new-story" class="p-5 space-y-4 overflow-y-auto">
+        <!-- Locked destination badge (shown when opened from in-chat "+" avatar button) -->
+        <div id="story-locked-target-banner" class="hidden px-3.5 py-2.5 rounded-xl bg-teal-50 dark:bg-teal-900/35 border border-teal-200/80 dark:border-teal-700/60 flex items-center gap-2 text-xs font-bold text-teal-800 dark:text-teal-200">
+          <i data-lucide="map-pin" class="w-4 h-4 text-teal-600 dark:text-teal-400 flex-shrink-0"></i>
+          <span id="story-locked-target-text" class="truncate"></span>
+        </div>
+
         <!-- Scope selector -->
-        <div>
+        <div id="story-scope-wrapper">
           <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">איפה לפרסם את הסטטוס?</label>
           <div class="grid grid-cols-2 gap-2">
             <label class="cursor-pointer">
@@ -9701,6 +9708,15 @@
     // =====================================================
     // STATUS RING ON AVATAR & "+" ADD STORY FROM CHAT HEADER
     // =====================================================
+    function resetStoryScopeLock() {
+      $('story-scope-wrapper')?.classList.remove('hidden');
+      $('story-locked-target-banner')?.classList.add('hidden');
+    }
+
+    $('btn-open-new-story')?.addEventListener('click', () => {
+      resetStoryScopeLock();
+    }, true);
+
     $('btn-chat-add-story')?.addEventListener('click', (e) => {
       e.stopPropagation();
       const chat = getActiveChat();
@@ -9716,6 +9732,19 @@
           if (targetScope !== 'direct' && $('story-target-select')) {
             $('story-target-select').value = chat.id;
           }
+        }
+        // Hide the "where to publish" selector & dropdown; lock to this exact chat only
+        $('story-scope-wrapper')?.classList.add('hidden');
+        $('story-target-wrapper')?.classList.add('hidden');
+        const banner = $('story-locked-target-banner');
+        const txt = $('story-locked-target-text');
+        if (banner && txt) {
+          const kindLabel = chat.type === 'group' ? 'קבוצה' : chat.type === 'channel' ? 'ערוץ' : 'סטטוס פרטי';
+          txt.textContent = (chat.type === 'group' || chat.type === 'channel')
+            ? `מפרסם ישירות ב: ${kindLabel} · ${chat.name}`
+            : `מפרסם ישירות ב: ${kindLabel}`;
+          banner.classList.remove('hidden');
+          if (window.lucide) lucide.createIcons();
         }
       }, 30);
     });
