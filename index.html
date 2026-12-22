@@ -168,6 +168,12 @@
           <p id="my-profile-subtitle" class="sr-only">מחובר/ת • אב-טיפוס אינטראקטיבי</p>
         </div>
         <div class="flex items-center gap-0.5 flex-shrink-0">
+          <button type="button" id="btn-open-starred" title="הודעות בכוכב" class="p-1.5 rounded-full text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition">
+            <i data-lucide="star" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="btn-open-web-search-side" title="חיפוש ושליחה באינטרנט" class="p-1.5 rounded-full text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-900/30 transition">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </button>
           <button id="btn-open-invite" title="כרטיס הזמנה ושיתוף קישור" class="p-1.5 rounded-full hover:bg-white/15 transition">
             <i data-lucide="share-2" class="w-[18px] h-[18px]"></i>
           </button>
@@ -302,7 +308,14 @@
               <i data-lucide="arrow-right" class="w-5 h-5"></i>
             </button>
             <div id="chat-header-trigger" class="flex items-center gap-3 min-w-0 cursor-pointer hover:opacity-90 transition flex-1">
-              <div id="active-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 relative shadow-sm"></div>
+              <div id="active-avatar-wrap" class="relative flex-shrink-0">
+                <div id="active-avatar-ring" class="rounded-full transition-all">
+                  <div id="active-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 relative shadow-sm"></div>
+                </div>
+                <button type="button" id="btn-chat-add-story" title="הוסף סטטוס" class="absolute -bottom-0.5 -left-0.5 w-5 h-5 rounded-full bg-teal-600 hover:bg-teal-700 text-white border-2 border-white dark:border-[#1f2c34] flex items-center justify-center shadow-sm active:scale-90 transition z-10">
+                  <i data-lucide="plus" class="w-3 h-3 stroke-[3]"></i>
+                </button>
+              </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <h2 id="active-name" class="font-bold text-[15px] text-slate-900 dark:text-slate-100 truncate"></h2>
@@ -316,6 +329,9 @@
           </div>
 
           <div class="flex items-center gap-1">
+            <button type="button" id="btn-open-web-search-hdr" title="חיפוש ושליחה באינטרנט" class="p-2 rounded-full text-sky-600 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-900/30 transition">
+              <i data-lucide="globe" class="w-5 h-5"></i>
+            </button>
             <button id="btn-in-chat-search" title="חיפוש בשיחה" class="p-2 rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
               <i data-lucide="search" class="w-5 h-5"></i>
             </button>
@@ -457,6 +473,14 @@
               <span class="w-7 h-7 rounded-lg bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-300 flex items-center justify-center"><i data-lucide="help-circle" class="w-4 h-4"></i></span>
               חידון
             </button>
+            <button data-attach="linkcard" class="w-full flex items-center gap-2.5 px-3 py-2 text-sm rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/70 transition text-right">
+              <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center"><i data-lucide="link-2" class="w-4 h-4"></i></span>
+              קישור מצורף
+            </button>
+            <button data-attach="websearch" class="w-full flex items-center gap-2.5 px-3 py-2 text-sm rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/70 transition text-right">
+              <span class="w-7 h-7 rounded-lg bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 flex items-center justify-center"><i data-lucide="globe" class="w-4 h-4"></i></span>
+              חיפוש באינטרנט
+            </button>
             <button data-attach="qbox" class="w-full flex items-center gap-2.5 px-3 py-2 text-sm rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/70 transition text-right">
               <span class="w-7 h-7 rounded-lg bg-pink-100 dark:bg-pink-900/40 text-pink-600 dark:text-pink-300 flex items-center justify-center"><i data-lucide="message-square-plus" class="w-4 h-4"></i></span>
               תיבת שאלות
@@ -487,7 +511,19 @@
             </button>
           </div>
 
+          <!-- Quick Replies Strip ("תגובה מהירה") -->
+          <div id="quick-replies-bar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
+            <div id="quick-replies-chips" class="flex items-center gap-1.5"></div>
+            <button type="button" id="btn-manage-quick-replies" class="flex-shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-[#24323b] text-slate-600 dark:text-slate-300 hover:bg-amber-50 hover:text-amber-700 border border-dashed border-slate-300 dark:border-slate-600 flex items-center gap-1 transition">
+              <i data-lucide="plus" class="w-3 h-3"></i>
+              ניהול
+            </button>
+          </div>
+
           <div id="composer-controls" class="flex items-end gap-2">
+            <button type="button" id="btn-quick-replies" title="תגובה מהירה" class="p-2.5 rounded-full text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition flex-shrink-0">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </button>
             <button id="btn-emoji" title="אימוג'י" class="p-2.5 rounded-full text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition flex-shrink-0">
               <i data-lucide="smile" class="w-5 h-5"></i>
             </button>
@@ -1922,6 +1958,168 @@
     </div>
   </div>
 
+  <!-- MODAL: Quick Replies Manager ("תגובה מהירה") -->
+  <div id="modal-quick-replies" class="hidden fixed inset-0 z-[94] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-[#1f2c34] rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden flex flex-col max-h-[82vh]" dir="rtl">
+      <div class="px-5 py-3.5 bg-gradient-to-l from-amber-500 to-orange-500 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <h3 class="text-sm font-extrabold">ניהול תגובות מהירות</h3>
+        </div>
+        <button type="button" id="btn-close-qr-modal" class="p-1 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-3 overflow-y-auto flex-1">
+        <form id="form-add-qr" class="flex items-center gap-2">
+          <input id="qr-new-input" type="text" required placeholder="הוסף תגובה מהירה חדשה..." maxlength="80" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#24323b] text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 select-text" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow transition flex-shrink-0">הוסף</button>
+        </form>
+        <div id="qr-manage-list" class="space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Attached Named Link ("קישור מצורף") -->
+  <div id="modal-link-card" class="hidden fixed inset-0 z-[94] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-[#1f2c34] rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden flex flex-col" dir="rtl">
+      <div class="px-5 py-3.5 bg-gradient-to-l from-indigo-600 to-sky-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="link-2" class="w-4 h-4"></i>
+          <h3 class="text-sm font-extrabold">קישור מצורף</h3>
+        </div>
+        <button type="button" id="btn-close-link-card" class="p-1 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="form-link-card" class="p-4 space-y-3">
+        <p class="text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug">במקום קישור ארוך, יוצג בצ׳אט רק <b>שם הנושא</b> — ולחיצה עליו תפתח את הקישור.</p>
+        <div>
+          <label for="lc-title-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">שם הנושא / הכותרת</label>
+          <input id="lc-title-input" type="text" required placeholder="למשל: קבוצת המשפחה, ערוץ חדשות..." maxlength="80" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#24323b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text" />
+        </div>
+        <div>
+          <label for="lc-url-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">הקישור המלא</label>
+          <input id="lc-url-input" type="text" required dir="ltr" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#24323b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text" />
+        </div>
+        <div>
+          <label for="lc-desc-input" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">תיאור קצר <span class="text-[10px] font-normal text-slate-400">(אופציונלי)</span></label>
+          <input id="lc-desc-input" type="text" placeholder="פרטים קצרים על הקישור..." maxlength="100" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#24323b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 select-text" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold shadow transition">שלח קישור מצורף</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Starred Messages ("הודעות בכוכב") -->
+  <div id="modal-starred" class="hidden fixed inset-0 z-[94] bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-md h-[80vh] max-h-[620px] bg-white dark:bg-[#1f2c34] rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden flex flex-col" dir="rtl">
+      <div class="px-4 py-3 bg-gradient-to-l from-amber-500 via-yellow-500 to-orange-400 text-white flex items-center justify-between gap-2 flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="star" class="w-5 h-5 fill-white"></i>
+          <div>
+            <h3 class="text-sm font-extrabold">הודעות בכוכב</h3>
+            <p id="starred-count-label" class="text-[10.5px] text-white/90">0 הודעות מסומנות</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-starred" class="p-1.5 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="starred-list" class="flex-1 overflow-y-auto p-3 space-y-2 bg-slate-50 dark:bg-[#111b21]"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: In-App Web Search & Send -->
+  <div id="modal-web-search" class="hidden fixed inset-0 z-[94] bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-lg h-[86vh] max-h-[700px] bg-white dark:bg-[#1f2c34] rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden flex flex-col" dir="rtl">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-gradient-to-l from-sky-600 via-blue-600 to-indigo-600 text-white flex items-center justify-between gap-2 flex-shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="globe" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-extrabold truncate">חיפוש באינטרנט</h3>
+            <p id="ws-target-chat-label" class="text-[10.5px] text-white/85 truncate">חיפוש חי ושליחה ישירה לצ׳אט</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-web-search" title="סגור" class="p-1.5 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Search Bar -->
+      <form id="form-web-search" class="p-3 bg-white dark:bg-[#1f2c34] border-b border-slate-200/70 dark:border-slate-700/60 flex items-center gap-2 flex-shrink-0">
+        <div class="relative flex-1">
+          <input id="ws-query-input" type="search" placeholder="חפש ערך, חדשות, תמונה או מקום..." autocomplete="off" class="w-full pr-9 pl-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-[#24323b] text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 select-text" />
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        </div>
+        <button type="submit" id="btn-ws-submit" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow transition flex-shrink-0">חפש</button>
+      </form>
+
+      <!-- Tabs -->
+      <div class="px-3 pt-2 pb-1.5 bg-slate-50 dark:bg-[#162128] border-b border-slate-200/70 dark:border-slate-700/60 flex items-center gap-1.5 flex-shrink-0">
+        <button type="button" data-ws-tab="web" class="ws-tab flex-1 py-1.5 rounded-xl text-xs font-bold transition bg-sky-600 text-white shadow-sm">הכל</button>
+        <button type="button" data-ws-tab="images" class="ws-tab flex-1 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/50">תמונות</button>
+        <button type="button" data-ws-tab="places" class="ws-tab flex-1 py-1.5 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700/50">מקומות</button>
+      </div>
+
+      <!-- Quick Suggestions -->
+      <div class="px-3 py-1.5 bg-white dark:bg-[#1a262e] border-b border-slate-200/60 dark:border-slate-700/50 flex gap-1.5 overflow-x-auto no-scrollbar flex-shrink-0">
+        <button type="button" data-ws-chip="ישראל" class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-900/35 text-sky-700 dark:text-sky-200 border border-sky-200/70 dark:border-sky-800/60 hover:bg-sky-100 transition">ישראל</button>
+        <button type="button" data-ws-chip="תל אביב" class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-900/35 text-sky-700 dark:text-sky-200 border border-sky-200/70 dark:border-sky-800/60 hover:bg-sky-100 transition">תל אביב</button>
+        <button type="button" data-ws-chip="ירושלים" class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-900/35 text-sky-700 dark:text-sky-200 border border-sky-200/70 dark:border-sky-800/60 hover:bg-sky-100 transition">ירושלים</button>
+        <button type="button" data-ws-chip="מתכון לשקשוקה" class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-900/35 text-sky-700 dark:text-sky-200 border border-sky-200/70 dark:border-sky-800/60 hover:bg-sky-100 transition">מתכון לשקשוקה</button>
+        <button type="button" data-ws-chip="מגדל העמק" class="whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-900/35 text-sky-700 dark:text-sky-200 border border-sky-200/70 dark:border-sky-800/60 hover:bg-sky-100 transition">מגדל העמק</button>
+      </div>
+
+      <!-- Results Area -->
+      <div id="ws-results" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-slate-50 dark:bg-[#111b21]">
+        <div class="text-center py-10 px-4 text-slate-400 dark:text-slate-500">
+          <i data-lucide="search" class="w-10 h-10 mx-auto mb-2.5 opacity-40"></i>
+          <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">חפש משהו ושלח ישירות לצ׳אט</p>
+          <p class="text-[11.5px] mt-1 leading-relaxed">תוצאות חיות מוויקיפדיה, תמונות מ-Wikimedia Commons ומקומות מ-OpenStreetMap — ועוד קישורים מהירים ל-Google ו-YouTube.</p>
+        </div>
+      </div>
+
+      <!-- Inline Preview Overlay -->
+      <div id="ws-preview-pane" class="hidden absolute inset-0 z-10 bg-white dark:bg-[#1f2c34] flex flex-col">
+        <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 flex-shrink-0">
+          <button type="button" id="btn-ws-close-preview" class="flex items-center gap-1 text-xs font-bold hover:opacity-80">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            חזרה לתוצאות
+          </button>
+          <span id="ws-preview-source" class="text-[11px] text-slate-300 truncate"></span>
+        </div>
+        <div id="ws-preview-body" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+        <div class="p-3 bg-white dark:bg-[#1a262e] border-t border-slate-200 dark:border-slate-700 flex items-center gap-2 flex-shrink-0">
+          <button type="button" id="btn-ws-preview-send" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow transition">
+            <i data-lucide="send" class="w-4 h-4 -scale-x-100"></i>
+            שלח לצ׳אט
+          </button>
+          <a id="btn-ws-preview-open" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#24323b] text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1 hover:bg-slate-200 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            פתח
+          </a>
+        </div>
+      </div>
+
+      <!-- Optional Chat Picker when no active chat -->
+      <div id="ws-chat-picker" class="hidden absolute inset-0 z-20 bg-black/50 flex items-center justify-center p-4">
+        <div class="w-full max-w-xs bg-white dark:bg-[#1f2c34] rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[70vh]">
+          <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+            <h4 class="text-sm font-bold text-slate-800 dark:text-slate-100">בחר שיחה לשליחה</h4>
+            <button type="button" id="btn-ws-close-picker" class="p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="ws-picker-list" class="overflow-y-auto p-2 space-y-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating AI Assistant Button -->
   <button type="button" id="btn-open-assistant" title="העוזרת של שמירת קשר" class="fixed bottom-24 left-4 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-[#008f45] via-teal-600 to-emerald-500 text-white shadow-xl hover:scale-105 active:scale-95 transition flex items-center justify-center ring-2 ring-white/80 dark:ring-slate-800">
     <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -2480,6 +2678,26 @@
       }).join('');
     }
 
+    function getChatActiveStories(chat) {
+      if (!chat || !Array.isArray(state.stories)) return [];
+      const now = Date.now();
+      return state.stories.filter(st => {
+        if (!st) return false;
+        if (st.expiresAt && st.expiresAt <= now) return false;
+        if (chat.type === 'group' || chat.type === 'channel') {
+          return st.chatId === chat.id;
+        }
+        if (chat.isSelf) {
+          return st.scope === 'direct' && !!st.mine;
+        }
+        return st.scope === 'direct' && (
+          st.chatId === chat.id ||
+          st.author === chat.name ||
+          (chat.phone && st.authorPhone && typeof normalizePhone === 'function' && normalizePhone(st.authorPhone) === normalizePhone(chat.phone))
+        );
+      });
+    }
+
     function renderChatList() {
       const q = sidebarSearch.trim().toLowerCase();
       let list = [...state.chats];
@@ -2525,10 +2743,21 @@
               ? 'bg-teal-50 dark:bg-[#1e2d35] border-r-4 border-teal-500'
               : 'hover:bg-slate-50 dark:hover:bg-[#162128]'
           }">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${c.gradient} flex items-center justify-center text-white font-bold text-sm flex-shrink-0 relative shadow-sm">
-              ${c.avatar ? `<img src="${c.avatar}" alt="" class="w-full h-full object-cover rounded-full" />` : escapeHtml(getInitials(c.name))}
-              ${c.online && c.type === 'direct' ? '<span class="absolute bottom-0 left-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#111b21]"></span>' : ''}
-            </div>
+            ${(() => {
+              const hasSt = getChatActiveStories(c).length > 0;
+              const ringCls = hasSt
+                ? (c.type === 'direct'
+                    ? 'p-[2.5px] bg-gradient-to-tr from-[#008f45] via-teal-400 to-amber-400 shadow-sm'
+                    : 'p-[2.5px] bg-gradient-to-tr from-sky-500 via-blue-500 to-indigo-500 shadow-sm')
+                : '';
+              const innerBorder = hasSt ? 'ring-2 ring-white dark:ring-[#111b21]' : '';
+              return `<div class="rounded-full flex-shrink-0 relative ${ringCls}" ${hasSt ? `data-open-chat-story="${c.id}" title="לחץ לצפייה בסטטוס"` : ''}>
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br ${c.gradient} flex items-center justify-center text-white font-bold text-sm relative shadow-sm ${innerBorder}">
+                  ${c.avatar ? `<img src="${c.avatar}" alt="" class="w-full h-full object-cover rounded-full" />` : escapeHtml(getInitials(c.name))}
+                  ${c.online && c.type === 'direct' ? '<span class="absolute bottom-0 left-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#111b21]"></span>' : ''}
+                </div>
+              </div>`;
+            })()}
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2 mb-0.5">
                 <span class="font-semibold text-sm text-slate-900 dark:text-slate-100 truncate">${typeIcon}${escapeHtml(c.name)}</span>
@@ -2568,6 +2797,18 @@
         av.innerHTML = `<img src="${chat.avatar}" alt="" class="w-full h-full object-cover" />`;
       } else {
         av.textContent = getInitials(chat.name);
+      }
+      const avRing = $('active-avatar-ring');
+      if (avRing) {
+        const hasSt = getChatActiveStories(chat).length > 0;
+        avRing.className = hasSt
+          ? (chat.type === 'direct'
+              ? 'rounded-full p-[2.5px] bg-gradient-to-tr from-[#008f45] via-teal-400 to-amber-400 shadow-sm transition-all'
+              : 'rounded-full p-[2.5px] bg-gradient-to-tr from-sky-500 via-blue-500 to-indigo-500 shadow-sm transition-all')
+          : 'rounded-full transition-all';
+        av.classList.toggle('ring-2', hasSt);
+        av.classList.toggle('ring-white', hasSt);
+        av.classList.toggle('dark:ring-[#1f2c34]', hasSt);
       }
       $('active-name').textContent = chat.name;
       $('active-verified').classList.toggle('hidden', !chat.verified);
@@ -2864,6 +3105,40 @@
                 <p class="text-[11px] text-emerald-700 dark:text-emerald-300">${escapeHtml(m.text)}</p>
               </div>
             </div>`;
+        } else if (m.type === 'link_card') {
+          const safeUrl = (m.url && /^https?:\/\//i.test(m.url)) ? escapeHtml(m.url) : '#';
+          bodyHtml = `
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="block rounded-2xl border border-indigo-200/90 dark:border-indigo-700/60 bg-gradient-to-l from-indigo-50 to-sky-50 dark:from-indigo-950/50 dark:to-sky-950/40 px-3.5 py-2.5 min-w-[180px] max-w-[270px] hover:shadow-md hover:border-indigo-400 transition group/lc">
+              <div class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <i data-lucide="link-2" class="w-4 h-4"></i>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-[13.5px] font-extrabold text-indigo-950 dark:text-indigo-100 leading-snug break-words group-hover/lc:underline">${escapeHtml(m.title || 'קישור מצורף')}</p>
+                  ${m.text ? `<p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 line-clamp-2">${escapeHtml(m.text)}</p>` : `<p class="text-[10.5px] text-indigo-600 dark:text-indigo-300 font-semibold mt-0.5">לחץ לפתיחת הקישור</p>`}
+                </div>
+                <i data-lucide="external-link" class="w-4 h-4 text-indigo-500 flex-shrink-0"></i>
+              </div>
+            </a>`;
+        } else if (m.type === 'web_result') {
+          const safeUrl = (m.url && /^https?:\/\//i.test(m.url)) ? escapeHtml(m.url) : '#';
+          const thumbHtml = (m.thumb && /^https?:\/\//i.test(m.thumb))
+            ? `<img src="${escapeHtml(m.thumb)}" alt="" loading="lazy" class="w-full h-36 object-cover rounded-xl mb-2 bg-slate-200 dark:bg-slate-700" onerror="this.style.display='none'" />`
+            : '';
+          bodyHtml = `
+            <div class="rounded-2xl border border-sky-200/80 dark:border-sky-800/60 bg-sky-50/70 dark:bg-sky-950/40 p-2.5 min-w-[200px] max-w-[270px]">
+              ${thumbHtml}
+              <div class="flex items-center gap-1.5 text-[10.5px] font-bold text-sky-700 dark:text-sky-300 mb-1">
+                <i data-lucide="globe" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                <span class="truncate">${escapeHtml(m.source || 'חיפוש באינטרנט')}</span>
+              </div>
+              <p class="text-[13.5px] font-extrabold text-slate-900 dark:text-slate-100 leading-snug mb-1">${escapeHtml(m.title || '')}</p>
+              ${m.text ? `<p class="text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3 mb-2">${escapeHtml(m.text)}</p>` : ''}
+              <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition">
+                <span>פתח תוצאה</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>`;
         } else {
           bodyHtml = `<p class="text-[14px] leading-relaxed whitespace-pre-wrap break-words" ${m.textColor ? `style="color:${escapeHtml(m.textColor)}"` : ''}>${escapeHtml(m.text)}</p>`;
         }
@@ -2890,6 +3165,7 @@
               <div class="hidden group-hover:flex items-center gap-0.5 bg-white dark:bg-[#24323b] border border-slate-200 dark:border-slate-700 shadow-lg rounded-full px-1.5 py-0.5 absolute -top-7 ${isMe ? 'left-1' : 'right-1'} z-20">
                 ${REACTION_SET.slice(0, 3).map(em => `<button data-react-msg="${m.id}" data-react-emoji="${em}" class="hover:scale-125 transition text-sm px-0.5" title="תגובה">${em}</button>`).join('')}
                 <button data-reply-msg="${m.id}" title="השב" class="p-1 text-slate-500 hover:text-teal-600 dark:text-slate-300"><i data-lucide="reply" class="w-3.5 h-3.5"></i></button>
+                <button data-star-msg="${m.id}" title="${m.starred ? 'הסר כוכב' : 'סמן בכוכב'}" class="p-1 ${m.starred ? 'text-amber-500' : 'text-slate-500 hover:text-amber-500 dark:text-slate-300'}"><i data-lucide="star" class="w-3.5 h-3.5 ${m.starred ? 'fill-amber-400 text-amber-500' : ''}"></i></button>
                 <button data-pin-msg="${m.id}" title="נעץ הודעה" class="p-1 text-slate-500 hover:text-teal-600 dark:text-slate-300"><i data-lucide="pin" class="w-3.5 h-3.5"></i></button>
                 <button data-delete-msg="${m.id}" title="מחק" class="p-1 text-slate-500 hover:text-rose-500 dark:text-slate-300"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
               </div>
@@ -2899,6 +3175,7 @@
               ${bodyHtml}
               ${reactionsHtml}
               <div class="flex items-center justify-end gap-1 mt-1">
+                ${m.starred ? '<span title="מסומנת בכוכב" class="text-amber-500 inline-flex"><i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-500"></i></span>' : ''}
                 ${m.wasScheduled ? '<span title="נשלחה מתוזמנת" class="text-amber-600/80 dark:text-amber-300/80 inline-flex"><i data-lucide="clock" class="w-3 h-3"></i></span>' : ''}
                 <span class="text-[10px] ${isMe ? 'text-teal-800/70 dark:text-teal-100/70' : 'text-slate-400'}">${escapeHtml(m.time)}</span>
                 ${isMe ? `<i data-lucide="check-check" class="w-3.5 h-3.5 ${m.read ? 'text-sky-500' : 'text-slate-400'}"></i>` : ''}
@@ -3030,6 +3307,10 @@
           <button id="drawer-toggle-mute" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm">
             <span class="flex items-center gap-2.5"><i data-lucide="${chat.muted ? 'volume-2' : 'volume-x'}" class="w-4 h-4 text-slate-500"></i>${chat.muted ? 'הפעל התראות' : 'השתק התראות'}</span>
             <span class="text-xs text-slate-400">${chat.muted ? 'מושתק' : 'פעיל'}</span>
+          </button>
+          <button id="drawer-view-starred" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-amber-50/70 dark:hover:bg-amber-900/20 transition text-sm">
+            <span class="flex items-center gap-2.5"><i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-400"></i>הודעות בכוכב</span>
+            <span class="text-xs text-slate-400">${chat.messages.filter(x => x.starred).length}</span>
           </button>
           <button id="drawer-toggle-pin" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition text-sm">
             <span class="flex items-center gap-2.5"><i data-lucide="pin" class="w-4 h-4 text-slate-500"></i>${chat.pinned ? 'בטל נעיצת שיחה' : 'נעץ שיחה למעלה'}</span>
@@ -3916,7 +4197,11 @@
       if (!btn) return;
       $('attach-menu').classList.add('hidden');
       const type = btn.dataset.attach;
-      if (type === 'camera') {
+      if (type === 'linkcard') {
+        openLinkCardModal();
+      } else if (type === 'websearch') {
+        openWebSearchModal();
+      } else if (type === 'camera') {
         openCameraModal();
       } else if (type === 'photo') {
         $('chat-photo-input').click();
@@ -8829,6 +9114,653 @@
         }
       }, 20);
     });
+
+    // =====================================================
+    // IN-APP WEB SEARCH & SEND (#modal-web-search)
+    // Uses CORS-friendly live APIs (Wikipedia HE/EN, Wikimedia Commons, OpenStreetMap Nominatim)
+    // =====================================================
+    let wsActiveTab = 'web';
+    let wsLastQuery = '';
+    let wsResultsCache = [];
+    let wsPreviewItem = null;
+    let wsPendingSendItem = null;
+
+    function updateWsTargetLabel() {
+      const lbl = $('ws-target-chat-label');
+      if (!lbl) return;
+      const chat = getActiveChat();
+      lbl.textContent = chat ? `יישלח לשיחה: ${chat.name}` : 'חיפוש חי — תוכל לבחור לאיזו שיחה לשלוח';
+    }
+
+    function openWebSearchModal(initialQuery) {
+      updateWsTargetLabel();
+      $('ws-preview-pane')?.classList.add('hidden');
+      $('ws-chat-picker')?.classList.add('hidden');
+      $('modal-web-search')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      const inp = $('ws-query-input');
+      if (typeof initialQuery === 'string' && initialQuery.trim()) {
+        inp.value = initialQuery.trim();
+        runWebSearch(initialQuery.trim());
+      } else {
+        setTimeout(() => inp?.focus(), 60);
+      }
+    }
+
+    function closeWebSearchModal() {
+      $('modal-web-search')?.classList.add('hidden');
+      $('ws-preview-pane')?.classList.add('hidden');
+      $('ws-chat-picker')?.classList.add('hidden');
+    }
+
+    function wsSendItemToChat(item, targetChatId) {
+      const chat = targetChatId ? state.chats.find(c => c.id === targetChatId) : getActiveChat();
+      if (!chat) {
+        // Show quick chat picker
+        wsPendingSendItem = item;
+        const list = $('ws-picker-list');
+        if (!list) return;
+        list.innerHTML = '';
+        state.chats.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700/60 text-right transition';
+          btn.innerHTML = `<span class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style="background:${escapeHtml(c.color || '#0d9488')}">${escapeHtml((c.name || '?')[0])}</span><span class="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(c.name)}</span>`;
+          btn.addEventListener('click', () => {
+            $('ws-chat-picker').classList.add('hidden');
+            wsSendItemToChat(wsPendingSendItem, c.id);
+          });
+          list.appendChild(btn);
+        });
+        $('ws-chat-picker').classList.remove('hidden');
+        return;
+      }
+
+      if (state.activeChatId !== chat.id) {
+        state.activeChatId = chat.id;
+        renderChatList();
+        renderActiveChat();
+        $('chat-panel')?.classList.remove('mobile-hidden');
+        $('sidebar')?.classList.add('mobile-hidden');
+      }
+
+      if (item.kind === 'image' && item.thumb) {
+        sendMessage({
+          type: 'image',
+          image: item.thumb,
+          text: `${item.title || 'תמונה מהאינטרנט'}\n${item.url || ''}`.trim(),
+        });
+      } else {
+        sendMessage({
+          type: 'web_result',
+          title: item.title || '',
+          text: item.snippet || '',
+          url: item.url || '',
+          source: item.source || 'חיפוש באינטרנט',
+          thumb: item.thumb || '',
+        });
+      }
+      closeWebSearchModal();
+      showToast('התוצאה נשלחה לצ׳אט! 🌐');
+    }
+
+    function openWsPreview(item) {
+      wsPreviewItem = item;
+      $('ws-preview-source').textContent = item.source || 'תוצאה מהאינטרנט';
+      $('btn-ws-preview-open').href = item.url || '#';
+      const body = $('ws-preview-body');
+      const imgHtml = (item.thumb && /^https?:\/\//i.test(item.thumb))
+        ? `<img src="${escapeHtml(item.thumb)}" alt="" class="w-full max-h-64 object-contain rounded-2xl bg-slate-100 dark:bg-slate-800" onerror="this.style.display='none'" />`
+        : '';
+      body.innerHTML = `
+        ${imgHtml}
+        <h4 class="text-lg font-extrabold text-slate-900 dark:text-slate-100 leading-snug">${escapeHtml(item.title || '')}</h4>
+        <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">${escapeHtml(item.snippet || '')}</p>
+        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#24323b] text-[11px] text-slate-500 dark:text-slate-400 break-all" dir="ltr">${escapeHtml(item.url || '')}</div>
+      `;
+      $('ws-preview-pane').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderWsResults(items, query) {
+      wsResultsCache = items;
+      const box = $('ws-results');
+      if (!box) return;
+      box.innerHTML = '';
+
+      if (items.length === 0) {
+        box.innerHTML = `<div class="text-center py-8 px-4 text-slate-500 dark:text-slate-400 text-xs">לא נמצאו תוצאות ישירות עבור "<b>${escapeHtml(query)}</b>". נסה מילת חיפוש אחרת או שלח קישור חיפוש מהיר למטה.</div>`;
+      } else {
+        if (wsActiveTab === 'images') {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 gap-2.5';
+          items.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white dark:bg-[#1f2c34] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 overflow-hidden flex flex-col shadow-sm';
+            card.innerHTML = `
+              <img src="${escapeHtml(item.thumb)}" alt="" loading="lazy" class="w-full h-28 object-cover bg-slate-200 dark:bg-slate-800 cursor-pointer" data-ws-preview="${idx}" />
+              <div class="p-2 flex flex-col gap-1.5 flex-1">
+                <p class="text-[11px] font-bold text-slate-800 dark:text-slate-100 line-clamp-2 flex-1">${escapeHtml(item.title)}</p>
+                <button type="button" data-ws-send="${idx}" class="w-full py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold flex items-center justify-center gap-1 transition">
+                  <i data-lucide="send" class="w-3 h-3 -scale-x-100"></i>
+                  שלח
+                </button>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+          box.appendChild(grid);
+        } else {
+          items.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white dark:bg-[#1f2c34] rounded-2xl border border-slate-200/80 dark:border-slate-700/60 p-3 shadow-sm flex flex-col gap-2';
+            const thumb = (item.thumb && /^https?:\/\//i.test(item.thumb))
+              ? `<img src="${escapeHtml(item.thumb)}" alt="" loading="lazy" class="w-16 h-16 rounded-xl object-cover flex-shrink-0 bg-slate-200 dark:bg-slate-800" onerror="this.style.display='none'" />`
+              : '';
+            card.innerHTML = `
+              <div class="flex items-start gap-2.5 cursor-pointer" data-ws-preview="${idx}">
+                <div class="flex-1 min-w-0">
+                  <div class="text-[10.5px] font-bold text-sky-600 dark:text-sky-400 mb-0.5 truncate">${escapeHtml(item.source)}</div>
+                  <h4 class="text-[13.5px] font-extrabold text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">${escapeHtml(item.title)}</h4>
+                  ${item.snippet ? `<p class="text-[11.5px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed line-clamp-2">${escapeHtml(item.snippet)}</p>` : ''}
+                </div>
+                ${thumb}
+              </div>
+              <div class="flex items-center gap-1.5 pt-1 border-t border-slate-100 dark:border-slate-700/50">
+                <button type="button" data-ws-send="${idx}" class="flex-1 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold flex items-center justify-center gap-1 transition">
+                  <i data-lucide="send" class="w-3 h-3 -scale-x-100"></i>
+                  שלח לצ׳אט
+                </button>
+                <button type="button" data-ws-preview="${idx}" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#24323b] text-slate-700 dark:text-slate-200 text-[11px] font-bold hover:bg-slate-200 transition">צפה</button>
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 text-[11px] font-bold hover:bg-sky-100 transition" title="פתח בדפדפן">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            `;
+            box.appendChild(card);
+          });
+        }
+      }
+
+      // Quick External Search Cards (sendable to chat!)
+      if (query && wsActiveTab === 'web') {
+        const qEnc = encodeURIComponent(query);
+        const quickLinks = [
+          { title: `חיפוש "${query}" ב-Google`, url: `https://www.google.com/search?q=${qEnc}`, source: 'Google Search', snippet: `פתח או שלח תוצאות חיפוש ישירות של Google עבור "${query}"` },
+          { title: `סרטונים על "${query}" ב-YouTube`, url: `https://www.youtube.com/results?search_query=${qEnc}`, source: 'YouTube', snippet: `תוצאות וידאו מהירות עבור "${query}"` },
+          { title: `חדשות על "${query}"`, url: `https://news.google.com/search?q=${qEnc}&hl=he&gl=IL&ceid=IL:he`, source: 'Google News', snippet: `כתבות וחדשות אחרונות בעברית עבור "${query}"` },
+        ];
+        const secTitle = document.createElement('p');
+        secTitle.className = 'text-[10.5px] font-bold text-slate-400 dark:text-slate-500 pt-2 px-1';
+        secTitle.textContent = 'קישורי חיפוש מהירים לשליחה לצ׳אט:';
+        box.appendChild(secTitle);
+
+        quickLinks.forEach((ql) => {
+          const idx = wsResultsCache.push({ ...ql, kind: 'web', thumb: '' }) - 1;
+          const row = document.createElement('div');
+          row.className = 'bg-white dark:bg-[#1f2c34] rounded-2xl border border-slate-200/70 dark:border-slate-700/50 px-3 py-2 flex items-center justify-between gap-2';
+          row.innerHTML = `
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] font-bold text-slate-400">${escapeHtml(ql.source)}</p>
+              <p class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(ql.title)}</p>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <button type="button" data-ws-send="${idx}" class="px-2.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold transition">שלח</button>
+              <a href="${escapeHtml(ql.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 rounded-xl bg-slate-100 dark:bg-[#24323b] text-slate-600 dark:text-slate-300 text-[11px] font-bold">פתח</a>
+            </div>
+          `;
+          box.appendChild(row);
+        });
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function runWebSearch(rawQuery) {
+      const query = (rawQuery || '').trim();
+      if (!query) return;
+      wsLastQuery = query;
+      const box = $('ws-results');
+      box.innerHTML = `<div class="text-center py-10 text-sky-600 dark:text-sky-400 text-xs font-bold flex flex-col items-center gap-2"><span class="w-6 h-6 border-2 border-sky-500 border-t-transparent rounded-full animate-spin"></span>מחפש באינטרנט...</div>`;
+
+      try {
+        if (wsActiveTab === 'web') {
+          const fetchWiki = async (lang) => {
+            const u = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=6&prop=extracts|pageimages|info&inprop=url&exintro=1&explaintext=1&exchars=220&piprop=thumbnail&pithumbsize=200&format=json&origin=*`;
+            const res = await fetch(u);
+            if (!res.ok) return [];
+            const data = await res.json();
+            const pages = Object.values(data?.query?.pages || {});
+            pages.sort((a, b) => (a.index || 99) - (b.index || 99));
+            return pages.map(pg => ({
+              kind: 'web',
+              title: pg.title || '',
+              snippet: pg.extract || '',
+              url: pg.fullurl || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(pg.title || '')}`,
+              source: lang === 'he' ? 'ויקיפדיה עברית' : 'Wikipedia (EN)',
+              thumb: pg.thumbnail?.source || '',
+            }));
+          };
+          let results = await fetchWiki('he');
+          if (results.length < 3) {
+            const enRes = await fetchWiki('en');
+            results = results.concat(enRes.slice(0, 4));
+          }
+          renderWsResults(results, query);
+        } else if (wsActiveTab === 'images') {
+          const u = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=12&prop=imageinfo&iiprop=url|mime&iiurlwidth=480&format=json&origin=*`;
+          const res = await fetch(u);
+          const data = await res.json();
+          const pages = Object.values(data?.query?.pages || {});
+          const results = pages
+            .map(pg => {
+              const ii = pg.imageinfo && pg.imageinfo[0];
+              if (!ii || !/^image\//i.test(ii.mime || '')) return null;
+              return {
+                kind: 'image',
+                title: (pg.title || '').replace(/^File:/i, '').replace(/\.[a-z0-9]+$/i, ''),
+                snippet: 'תמונה חופשית מ-Wikimedia Commons',
+                url: ii.descriptionurl || ii.url || '',
+                source: 'Wikimedia Commons',
+                thumb: ii.thumburl || ii.url || '',
+              };
+            })
+            .filter(Boolean);
+          renderWsResults(results, query);
+        } else if (wsActiveTab === 'places') {
+          const u = `https://nominatim.openstreetmap.org/search?format=json&accept-language=he&limit=8&q=${encodeURIComponent(query)}`;
+          const res = await fetch(u);
+          const arr = await res.json();
+          const results = (Array.isArray(arr) ? arr : []).map(pl => ({
+            kind: 'place',
+            title: (pl.display_name || '').split(',')[0] || query,
+            snippet: pl.display_name || '',
+            url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${pl.lat},${pl.lon}`)}`,
+            source: 'מפה / OpenStreetMap',
+            thumb: '',
+          }));
+          renderWsResults(results, query);
+        }
+      } catch (err) {
+        renderWsResults([], query);
+      }
+    }
+
+    // Wire Web Search Modal Controls
+    $('btn-open-web-search-hdr')?.addEventListener('click', () => openWebSearchModal());
+    $('btn-open-web-search-side')?.addEventListener('click', () => openWebSearchModal());
+    $('btn-close-web-search')?.addEventListener('click', closeWebSearchModal);
+    $('modal-web-search')?.addEventListener('click', (e) => {
+      if (e.target === $('modal-web-search')) closeWebSearchModal();
+    });
+    $('form-web-search')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runWebSearch($('ws-query-input')?.value || '');
+    });
+    document.querySelectorAll('[data-ws-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wsActiveTab = btn.dataset.wsTab;
+        document.querySelectorAll('[data-ws-tab]').forEach(b => {
+          const active = b.dataset.wsTab === wsActiveTab;
+          b.classList.toggle('bg-sky-600', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('shadow-sm', active);
+          b.classList.toggle('text-slate-600', !active);
+          b.classList.toggle('dark:text-slate-300', !active);
+        });
+        if (wsLastQuery) runWebSearch(wsLastQuery);
+      });
+    });
+    document.querySelectorAll('[data-ws-chip]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const q = chip.dataset.wsChip;
+        $('ws-query-input').value = q;
+        runWebSearch(q);
+      });
+    });
+    $('ws-results')?.addEventListener('click', (e) => {
+      const sendBtn = e.target.closest('[data-ws-send]');
+      if (sendBtn) {
+        const item = wsResultsCache[Number(sendBtn.dataset.wsSend)];
+        if (item) wsSendItemToChat(item);
+        return;
+      }
+      const prevBtn = e.target.closest('[data-ws-preview]');
+      if (prevBtn) {
+        const item = wsResultsCache[Number(prevBtn.dataset.wsPreview)];
+        if (item) openWsPreview(item);
+      }
+    });
+    $('btn-ws-close-preview')?.addEventListener('click', () => $('ws-preview-pane')?.classList.add('hidden'));
+    $('btn-ws-preview-send')?.addEventListener('click', () => {
+      if (wsPreviewItem) wsSendItemToChat(wsPreviewItem);
+    });
+    $('btn-ws-close-picker')?.addEventListener('click', () => $('ws-chat-picker')?.classList.add('hidden'));
+
+
+    // =====================================================
+    // 1. QUICK REPLIES ("תגובה מהירה")
+    // =====================================================
+    const QR_STORAGE_KEY = 'sk_quick_replies_v1';
+    const DEFAULT_QUICK_REPLIES = [
+      'כן 👍',
+      'בסדר, תודה!',
+      'אני בדרך',
+      'נדבר אחר כך',
+      'מעולה!',
+      'שמח לשמוע 😊',
+    ];
+
+    function loadQuickReplies() {
+      try {
+        const raw = localStorage.getItem(QR_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_QUICK_REPLIES];
+    }
+
+    function saveQuickReplies(arr) {
+      try { localStorage.setItem(QR_STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function renderQuickRepliesBar() {
+      const wrap = $('quick-replies-chips');
+      if (!wrap) return;
+      const items = loadQuickReplies();
+      wrap.innerHTML = '';
+      items.forEach(txt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'whitespace-nowrap flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-900/35 text-amber-800 dark:text-amber-200 border border-amber-200/80 dark:border-amber-700/60 hover:bg-amber-100 dark:hover:bg-amber-800/50 active:scale-95 transition';
+        btn.textContent = txt;
+        btn.addEventListener('click', () => {
+          sendMessage({ text: txt });
+          $('quick-replies-bar')?.classList.add('hidden');
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderQuickRepliesManageList() {
+      const list = $('qr-manage-list');
+      if (!list) return;
+      const items = loadQuickReplies();
+      list.innerHTML = '';
+      if (items.length === 0) {
+        list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">אין תגובות מהירות. הוסף למעלה!</p>';
+        return;
+      }
+      items.forEach((txt, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#24323b] border border-slate-200/70 dark:border-slate-700/50';
+        row.innerHTML = `<span class="text-sm font-medium text-slate-800 dark:text-slate-100 truncate">${escapeHtml(txt)}</span>
+          <button type="button" data-del-qr="${idx}" class="p-1 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-lg transition" title="מחק">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>`;
+        list.appendChild(row);
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    $('btn-quick-replies')?.addEventListener('click', () => {
+      const bar = $('quick-replies-bar');
+      if (!bar) return;
+      const willOpen = bar.classList.contains('hidden');
+      bar.classList.toggle('hidden');
+      if (willOpen) renderQuickRepliesBar();
+    });
+    $('btn-manage-quick-replies')?.addEventListener('click', () => {
+      renderQuickRepliesManageList();
+      $('modal-quick-replies')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    });
+    $('btn-close-qr-modal')?.addEventListener('click', () => $('modal-quick-replies')?.classList.add('hidden'));
+    $('modal-quick-replies')?.addEventListener('click', (e) => {
+      if (e.target === $('modal-quick-replies')) $('modal-quick-replies').classList.add('hidden');
+    });
+    $('form-add-qr')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = $('qr-new-input');
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      const items = loadQuickReplies();
+      items.unshift(val);
+      saveQuickReplies(items);
+      inp.value = '';
+      renderQuickRepliesManageList();
+      renderQuickRepliesBar();
+      showToast('תגובה מהירה נוספה! ⚡');
+    });
+    $('qr-manage-list')?.addEventListener('click', (e) => {
+      const del = e.target.closest('[data-del-qr]');
+      if (!del) return;
+      const idx = Number(del.dataset.delQr);
+      const items = loadQuickReplies();
+      items.splice(idx, 1);
+      saveQuickReplies(items);
+      renderQuickRepliesManageList();
+      renderQuickRepliesBar();
+    });
+
+    // =====================================================
+    // 2. ATTACHED NAMED LINK ("קישור מצורף")
+    // =====================================================
+    function openLinkCardModal() {
+      $('form-link-card')?.reset();
+      $('modal-link-card')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => $('lc-title-input')?.focus(), 60);
+    }
+
+    $('btn-close-link-card')?.addEventListener('click', () => $('modal-link-card')?.classList.add('hidden'));
+    $('modal-link-card')?.addEventListener('click', (e) => {
+      if (e.target === $('modal-link-card')) $('modal-link-card').classList.add('hidden');
+    });
+    $('form-link-card')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = ($('lc-title-input')?.value || '').trim();
+      let url = ($('lc-url-input')?.value || '').trim();
+      const desc = ($('lc-desc-input')?.value || '').trim();
+      if (!title || !url) return;
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      sendMessage({
+        type: 'link_card',
+        title,
+        url,
+        text: desc,
+      });
+      $('modal-link-card').classList.add('hidden');
+      showToast('הקישור המצורף נשלח! 🔗');
+    });
+
+    // =====================================================
+    // 3. STARRED MESSAGES ("סימון בכוכבים")
+    // =====================================================
+    function getStarredPreview(m) {
+      if (!m) return '';
+      if (m.type === 'link_card') return `🔗 ${m.title || 'קישור מצורף'}`;
+      if (m.type === 'web_result') return `🌐 ${m.title || 'תוצאת חיפוש'}`;
+      if (m.type === 'image') return `📷 ${m.text || 'תמונה'}`;
+      if (m.type === 'video') return `🎥 ${m.text || 'סרטון'}`;
+      if (m.type === 'audio' || m.type === 'voice') return '🎤 הודעה קולית / שמע';
+      if (m.type === 'poll') return `📊 סקר: ${m.question || ''}`;
+      if (m.type === 'quiz') return `❓ חידון: ${m.question || ''}`;
+      return m.text || '';
+    }
+
+    function openStarredModal() {
+      const list = $('starred-list');
+      const lbl = $('starred-count-label');
+      if (!list) return;
+      const entries = [];
+      (state.chats || []).forEach(c => {
+        (c.messages || []).forEach(m => {
+          if (m.starred) entries.push({ chat: c, msg: m });
+        });
+      });
+      lbl.textContent = `${entries.length} הודעות מסומנות`;
+      list.innerHTML = '';
+
+      if (entries.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 px-4 text-slate-400">
+          <i data-lucide="star" class="w-10 h-10 mx-auto mb-2 opacity-30"></i>
+          <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">עדיין אין הודעות מסומנות בכוכב</p>
+          <p class="text-xs mt-1">לחץ על סמל הכוכב (⭐) בהודעה כדי לשמור אותה כאן לגישה מהירה.</p>
+        </div>`;
+      } else {
+        entries.reverse().forEach(({ chat, msg }) => {
+          const card = document.createElement('div');
+          card.className = 'bg-white dark:bg-[#1f2c34] rounded-2xl border border-amber-200/80 dark:border-amber-800/50 p-3 shadow-sm space-y-1.5';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1 truncate">
+                <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-500 flex-shrink-0"></i>
+                ${escapeHtml(chat.name)} · ${msg.sender === 'me' ? 'אני' : escapeHtml(msg.author || chat.name)}
+              </span>
+              <span class="text-slate-400 flex-shrink-0">${escapeHtml(msg.dateLabel || '')} ${escapeHtml(msg.time || '')}</span>
+            </div>
+            <p class="text-sm text-slate-800 dark:text-slate-100 leading-relaxed line-clamp-3 break-words">${escapeHtml(getStarredPreview(msg))}</p>
+            <div class="flex items-center gap-1.5 pt-1">
+              <button type="button" data-star-jump-chat="${escapeHtml(chat.id)}" data-star-jump-msg="${escapeHtml(msg.id)}" class="flex-1 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold transition">עבור להודעה</button>
+              <button type="button" data-star-remove-chat="${escapeHtml(chat.id)}" data-star-remove-msg="${escapeHtml(msg.id)}" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-[11px] font-bold hover:bg-amber-100 transition">הסר כוכב</button>
+            </div>
+          `;
+          list.appendChild(card);
+        });
+      }
+
+      $('modal-starred')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    $('btn-open-starred')?.addEventListener('click', openStarredModal);
+    $('btn-close-starred')?.addEventListener('click', () => $('modal-starred')?.classList.add('hidden'));
+    $('modal-starred')?.addEventListener('click', (e) => {
+      if (e.target === $('modal-starred')) $('modal-starred').classList.add('hidden');
+    });
+
+    // Delegate click on star action button inside messages + drawer starred button
+    document.addEventListener('click', (e) => {
+      const starBtn = e.target.closest('[data-star-msg]');
+      if (starBtn) {
+        e.stopPropagation();
+        const mid = starBtn.dataset.starMsg;
+        const chat = getActiveChat();
+        if (!chat) return;
+        const msg = (chat.messages || []).find(x => x.id === mid);
+        if (!msg) return;
+        msg.starred = !msg.starred;
+        saveState();
+        renderActiveChat();
+        showToast(msg.starred ? 'הודעה סומנה בכוכב ⭐' : 'הכוכב הוסר מההודעה');
+        return;
+      }
+      if (e.target.closest('#drawer-view-starred')) {
+        openStarredModal();
+        return;
+      }
+      const jumpBtn = e.target.closest('[data-star-jump-msg]');
+      if (jumpBtn) {
+        const cid = jumpBtn.dataset.starJumpChat;
+        const mid = jumpBtn.dataset.starJumpMsg;
+        state.activeChatId = cid;
+        renderChatList();
+        renderActiveChat();
+        $('modal-starred')?.classList.add('hidden');
+        $('chat-panel')?.classList.remove('mobile-hidden');
+        $('sidebar')?.classList.add('mobile-hidden');
+        setTimeout(() => {
+          const el = document.querySelector(`[data-msg-id="${mid}"]`);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('ring-2', 'ring-amber-400', 'rounded-2xl');
+            setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400', 'rounded-2xl'), 1800);
+          }
+        }, 120);
+        return;
+      }
+      const rmBtn = e.target.closest('[data-star-remove-msg]');
+      if (rmBtn) {
+        const cid = rmBtn.dataset.starRemoveChat;
+        const mid = rmBtn.dataset.starRemoveMsg;
+        const chat = (state.chats || []).find(c => c.id === cid);
+        const msg = chat?.messages?.find(x => x.id === mid);
+        if (msg) {
+          msg.starred = false;
+          saveState();
+          renderActiveChat();
+          openStarredModal();
+        }
+      }
+    });
+
+
+    // =====================================================
+    // STATUS RING ON AVATAR & "+" ADD STORY FROM CHAT HEADER
+    // =====================================================
+    $('btn-chat-add-story')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const chat = getActiveChat();
+      if (!chat) return;
+      const openBtn = $('btn-open-new-story');
+      if (openBtn) openBtn.click();
+      setTimeout(() => {
+        const targetScope = (chat.type === 'group' || chat.type === 'channel') ? chat.type : 'direct';
+        const radio = document.querySelector(`input[name="storyScope"][value="${targetScope}"]`);
+        if (radio) {
+          radio.checked = true;
+          if (typeof updateStoryTargetDropdown === 'function') updateStoryTargetDropdown();
+          if (targetScope !== 'direct' && $('story-target-select')) {
+            $('story-target-select').value = chat.id;
+          }
+        }
+      }, 30);
+    });
+
+    // Tapping a status-ringed avatar in the chat list opens that chat's story
+    document.addEventListener('click', (e) => {
+      const ringEl = e.target.closest('[data-open-chat-story]');
+      if (!ringEl) return;
+      const cid = ringEl.dataset.openChatStory;
+      const chat = (state.chats || []).find(c => c.id === cid);
+      if (!chat) return;
+      const sts = getChatActiveStories(chat);
+      if (!sts.length) return;
+      e.stopPropagation();
+      if (typeof openStoryViewer === 'function') {
+        openStoryViewer(sts[0].id);
+      }
+    });
+
+    // Keep chat list & chat header status rings synced whenever renderStoriesStrip runs
+    if (typeof renderStoriesStrip === 'function') {
+      const _origRenderStoriesStrip = renderStoriesStrip;
+      renderStoriesStrip = function() {
+        const r = _origRenderStoriesStrip.apply(this, arguments);
+        try {
+          renderChatList();
+          const ch = getActiveChat();
+          const avRing = $('active-avatar-ring');
+          const av = $('active-avatar');
+          if (ch && avRing && av) {
+            const hasSt = getChatActiveStories(ch).length > 0;
+            avRing.className = hasSt
+              ? (ch.type === 'direct'
+                  ? 'rounded-full p-[2.5px] bg-gradient-to-tr from-[#008f45] via-teal-400 to-amber-400 shadow-sm transition-all'
+                  : 'rounded-full p-[2.5px] bg-gradient-to-tr from-sky-500 via-blue-500 to-indigo-500 shadow-sm transition-all')
+              : 'rounded-full transition-all';
+            av.classList.toggle('ring-2', hasSt);
+            av.classList.toggle('ring-white', hasSt);
+            av.classList.toggle('dark:ring-[#1f2c34]', hasSt);
+          }
+        } catch (err) {}
+        return r;
+      };
+    }
+
 </script>
 </body>
 </html>
