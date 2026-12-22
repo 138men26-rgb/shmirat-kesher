@@ -320,7 +320,7 @@
     /* Hide X close buttons inside mobile tab screens — switch via bottom bar! */
     @media (max-width: 767px) {
       #modal-tools #btn-close-tools,
-      #modal-web-search #btn-close-ws,
+      #modal-web-search #btn-close-web-search,
       #modal-profile #btn-close-profile {
         display: none !important;
       }
@@ -11498,7 +11498,7 @@
     }, true);
 
     // Return active indicator to "צ׳אטים" whenever any tab screen closes
-    ['btn-close-tools', 'btn-close-ws', 'btn-close-profile', 'btn-cancel-profile'].forEach(id => {
+    ['btn-close-tools', 'btn-close-web-search', 'btn-close-profile', 'btn-cancel-profile'].forEach(id => {
       $(id)?.addEventListener('click', () => setActiveNavTab('chats'));
     });
     ['modal-tools', 'modal-web-search', 'modal-profile'].forEach(id => {
@@ -11518,6 +11518,62 @@
     syncSkHeaderHeight();
     window.addEventListener('resize', syncSkHeaderHeight);
     setTimeout(syncSkHeaderHeight, 250);
+
+
+    // =====================================================
+    // TOUCH SWIPE NAVIGATION BETWEEN BOTTOM TABS (RTL)
+    // =====================================================
+    (function setupBottomTabSwipe() {
+      const TAB_ORDER = ['chats', 'tools', 'web', 'profile'];
+      let startX = 0, startY = 0, tracking = false;
+
+      function getCurrentTabIdx() {
+        if (!$('modal-tools')?.classList.contains('hidden')) return 1;
+        if (!$('modal-web-search')?.classList.contains('hidden')) return 2;
+        if (!$('modal-profile')?.classList.contains('hidden')) return 3;
+        return 0;
+      }
+
+      function goToTabByIdx(idx) {
+        if (idx < 0 || idx >= TAB_ORDER.length) return;
+        const name = TAB_ORDER[idx];
+        if (name === 'chats') $('btn-nav-chats')?.click();
+        else if (name === 'tools') $('btn-open-tools')?.click();
+        else if (name === 'web') $('btn-open-web-search-side')?.click();
+        else if (name === 'profile') $('btn-profile')?.click();
+      }
+
+      document.addEventListener('touchstart', (e) => {
+        if (window.innerWidth >= 768) return;
+        // Skip swipe if user is inside an active chat panel (not the sidebar/tab screens)
+        const activeChatOpen = !$('chat-panel')?.classList.contains('mobile-hidden')
+          && $('modal-tools')?.classList.contains('hidden')
+          && $('modal-web-search')?.classList.contains('hidden')
+          && $('modal-profile')?.classList.contains('hidden');
+        if (activeChatOpen) return;
+        // Skip swipe starting inside horizontally scrollable rows or form controls
+        if (e.target.closest('#stories-strip, #filter-tabs, input, textarea, select, [data-swipe-ignore]')) return;
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        startX = t.clientX;
+        startY = t.clientY;
+        tracking = true;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.abs(dx) < 65 || Math.abs(dy) > Math.abs(dx) * 0.7) return;
+        const cur = getCurrentTabIdx();
+        // RTL: swipe right (dx > 0) moves to next tab (left in visual order: chats -> tools -> web -> profile)
+        if (dx > 0) goToTabByIdx(cur + 1);
+        else goToTabByIdx(cur - 1);
+      }, { passive: true });
+    })();
 
 </script>
 </body>
