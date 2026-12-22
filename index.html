@@ -1321,6 +1321,12 @@
 
       <!-- Bottom Reply & Reactions -->
       <div class="relative z-20 p-3 bg-gradient-to-t from-black/85 via-black/60 to-transparent space-y-2.5">
+        <div class="flex justify-center">
+          <button type="button" id="btn-sv-views" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/25 text-white text-xs font-bold shadow transition active:scale-95">
+            <i data-lucide="eye" class="w-3.5 h-3.5 text-teal-300"></i>
+            <span id="sv-views-count-label">0 צפיות</span>
+          </button>
+        </div>
         <div id="sv-reactions" class="flex items-center justify-center gap-2"></div>
         <form id="form-sv-reply" class="flex items-center gap-2">
           <input id="sv-reply-input" type="text" placeholder="שלח/י תגובה לסטטוס..." class="flex-1 bg-white/15 backdrop-blur border border-white/25 text-white placeholder-white/70 text-xs rounded-full px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-teal-400 select-text" />
@@ -1329,6 +1335,25 @@
           </button>
         </form>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Story Viewers ("צפיות בסטטוס") -->
+  <div id="modal-story-views" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-[120] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-[#1a262e] w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[75vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 dark:border-slate-700 bg-teal-600 text-white">
+        <div class="flex items-center gap-2">
+          <i data-lucide="eye" class="w-5 h-5"></i>
+          <div>
+            <h3 class="font-bold text-sm leading-tight">צפיות בסטטוס</h3>
+            <p id="sv-views-modal-sub" class="text-[11px] text-teal-100">0 צפיות</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-story-views" class="p-1.5 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="sv-views-list" class="flex-1 overflow-y-auto p-3 space-y-1.5"></div>
     </div>
   </div>
 
@@ -5037,7 +5062,7 @@
               ${countBadge}
               ${miniBadge}
             </div>
-            <span class="text-[11px] font-medium ${!hasUnseen ? 'text-slate-400' : 'text-slate-700 dark:text-slate-200'} truncate w-full text-center">${escapeHtml(st.mine ? 'שלי' : st.ownerName.split(' ')[0])}</span>
+            <span class="text-[10.5px] font-medium ${!hasUnseen ? 'text-slate-400' : 'text-slate-700 dark:text-slate-200'} truncate w-full text-center">${escapeHtml(st.mine && st.scope === 'direct' ? 'שלי' : getStoryDisplayName(st))}</span>
           </button>`;
       }).join('');
 
@@ -5270,6 +5295,7 @@
       if (!st) { closeStoryViewer(); return; }
 
       st.seen = true;
+      if (typeof recordStoryViewer === 'function') recordStoryViewer(st);
       saveState();
       renderStoriesStrip();
 
@@ -5285,11 +5311,13 @@
       if (st.ownerAvatar) {
         av.innerHTML = `<img src="${st.ownerAvatar}" alt="" class="w-full h-full object-cover" />`;
       } else {
-        av.textContent = getInitials(st.ownerName);
+        av.textContent = getInitials(getStoryDisplayName(st));
       }
-      $('sv-owner').textContent = st.mine ? `${st.ownerName} (שלי)` : st.ownerName;
+      const displayOwner = getStoryDisplayName(st);
+      $('sv-owner').textContent = (st.mine && st.scope === 'direct') ? `${displayOwner} (שלי)` : displayOwner;
       $('sv-badge').textContent = getScopeLabel(st.scope);
-      $('sv-time').textContent = st.author ? `${st.author} • ${st.timeLabel}` : st.timeLabel;
+      refreshSvTimeText();
+      if (typeof updateStoryViewsButton === 'function') updateStoryViewsButton(st);
       const canDelSt = canDeleteStoryForEveryone(st);
       $('btn-sv-delete').classList.toggle('hidden', !canDelSt);
       $('btn-sv-delete').title = 'מחיקת סטטוס אצל כולם';
@@ -5448,6 +5476,68 @@
       startViewerTimer();
     }
 
+    let storyTimeTimer = null;
+
+    function getStoryDisplayName(st) {
+      if (!st) return '';
+      if (st.scope === 'group' || st.scope === 'channel') {
+        const ch = (state.chats || []).find(c => c.id === st.chatId);
+        return (ch && ch.name) ? ch.name : (st.ownerName || (st.scope === 'group' ? 'קבוצה' : 'ערוץ'));
+      }
+      if (st.scope === 'custom') {
+        const topics = (typeof ensureCustomStatuses === 'function') ? ensureCustomStatuses() : [];
+        const tp = topics.find(t => t.id === st.chatId);
+        return (tp && tp.name) ? tp.name : (st.ownerName || 'נושא');
+      }
+      // direct / personal
+      if (st.mine) return st.ownerName || state.profile.name || 'שלי';
+      const stPhoneRaw = st.authorPhone || st.ownerPhone || '';
+      const stPhoneNorm = (typeof normalizePhone === 'function' && stPhoneRaw) ? normalizePhone(stPhoneRaw) : '';
+      const savedContact = (state.chats || []).find(c => {
+        if (!c || c.type !== 'direct' || c.isSelf) return false;
+        if (st.chatId && c.id === st.chatId) return true;
+        if (stPhoneNorm) {
+          const cPhone = c.peerPhone || c.phone || '';
+          if (cPhone && typeof normalizePhone === 'function' && normalizePhone(cPhone) === stPhoneNorm) return true;
+        }
+        return false;
+      });
+      if (savedContact && savedContact.name) return savedContact.name;
+      return st.ownerName || st.author || 'איש קשר';
+    }
+
+    function formatStoryTime(st) {
+      if (!st) return '';
+      const ts = Number(st.createdAt);
+      if (!ts || Number.isNaN(ts)) return st.timeLabel || 'עכשיו';
+      const diffMs = Math.max(0, Date.now() - ts);
+      const diffMin = Math.floor(diffMs / 60000);
+      if (diffMin < 1) return 'עכשיו';
+      if (diffMin === 1) return 'לפני דקה';
+      if (diffMin < 60) return `לפני ${diffMin} דקות`;
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function refreshSvTimeText() {
+      const el = $('sv-time');
+      if (!el || !Array.isArray(viewerStoriesList)) return;
+      const st = viewerStoriesList[viewerIndex];
+      if (!st) return;
+      const timeStr = formatStoryTime(st);
+      let authorLabel = st.author || '';
+      if (!st.mine && st.scope === 'direct') {
+        authorLabel = '';
+      } else if (!st.mine && st.authorPhone && typeof normalizePhone === 'function') {
+        const pn = normalizePhone(st.authorPhone);
+        const saved = (state.chats || []).find(c => c && c.type === 'direct' && !c.isSelf && ((c.peerPhone && normalizePhone(c.peerPhone) === pn) || (c.phone && normalizePhone(c.phone) === pn)));
+        if (saved && saved.name) authorLabel = saved.name;
+      }
+      el.textContent = authorLabel ? `${authorLabel} • ${timeStr}` : timeStr;
+    }
+
     function getStoryGroupKey(st) {
       if (!st) return '';
       if (st.mine && st.scope === 'direct') return '__MY_PERSONAL__';
@@ -5473,9 +5563,12 @@
       }
       $('modal-story-viewer').classList.remove('hidden');
       renderStoryViewer();
+      if (storyTimeTimer) clearInterval(storyTimeTimer);
+      storyTimeTimer = setInterval(refreshSvTimeText, 20000);
     }
 
     function closeStoryViewer() {
+      if (storyTimeTimer) { clearInterval(storyTimeTimer); storyTimeTimer = null; }
       stopViewerTimer();
       const svVid = $('sv-video');
       if (svVid) { svVid.pause(); }
@@ -5715,6 +5808,7 @@
         participantPhones: customParticipants,
         image: storyMode === 'image' ? uploadedStoryDataUrl : null,
         video: storyMode === 'video' ? uploadedStoryVideoUrl : null,
+        createdAt: Date.now(),
         timeLabel: 'עכשיו',
         seen: false,
         mine: true,
@@ -10465,6 +10559,119 @@
 
     // Initial bar refresh
     setTimeout(updateHiddenBar, 100);
+
+
+    // =====================================================
+    // STORY VIEWS COUNT & VIEWERS LIST ("צפיות בסטטוס")
+    // =====================================================
+    function ensureStoryViewers(st) {
+      if (!st) return [];
+      if (!Array.isArray(st.viewers)) st.viewers = [];
+      return st.viewers;
+    }
+
+    function recordStoryViewer(st) {
+      if (!st || st.mine) return;
+      const viewers = ensureStoryViewers(st);
+      const myPhone = (typeof getMyPhone === 'function' ? getMyPhone() : '') || '';
+      const myName = (state.profile && state.profile.name) ? state.profile.name : (myPhone || 'אני');
+      const existing = viewers.find(v => (myPhone && v.phone && v.phone === myPhone) || (!myPhone && v.name === myName));
+      if (existing) {
+        existing.viewedAt = Date.now();
+        return;
+      }
+      viewers.unshift({
+        name: myName,
+        phone: myPhone,
+        avatar: (state.profile && state.profile.avatar) ? state.profile.avatar : null,
+        gradient: (state.profile && state.profile.gradient) ? state.profile.gradient : 'from-teal-500 to-emerald-600',
+        viewedAt: Date.now(),
+      });
+    }
+
+    function getViewerDisplayName(v) {
+      if (!v) return 'צופה';
+      if (v.phone && typeof normalizePhone === 'function') {
+        const pn = normalizePhone(v.phone);
+        const saved = (state.chats || []).find(c => c && c.type === 'direct' && !c.isSelf && ((c.peerPhone && normalizePhone(c.peerPhone) === pn) || (c.phone && normalizePhone(c.phone) === pn)));
+        if (saved && saved.name) return saved.name;
+      }
+      return v.name || v.phone || 'צופה';
+    }
+
+    function formatViewedAgo(ts) {
+      const n = Number(ts);
+      if (!n || Number.isNaN(n)) return 'עכשיו';
+      const diffMin = Math.floor(Math.max(0, Date.now() - n) / 60000);
+      if (diffMin < 1) return 'עכשיו';
+      if (diffMin === 1) return 'לפני דקה';
+      if (diffMin < 60) return `לפני ${diffMin} דקות`;
+      const d = new Date(n);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function updateStoryViewsButton(st) {
+      const btn = $('btn-sv-views');
+      const lbl = $('sv-views-count-label');
+      if (!btn || !lbl) return;
+      const canSee = !!(st && (st.mine || st.scope === 'group' || st.scope === 'channel' || st.scope === 'custom'));
+      btn.classList.toggle('hidden', !canSee);
+      if (!canSee) return;
+      const count = ensureStoryViewers(st).length;
+      lbl.textContent = count === 1 ? 'צפייה אחת' : `${count} צפיות`;
+    }
+
+    function openStoryViewsModal() {
+      const st = Array.isArray(viewerStoriesList) ? viewerStoriesList[viewerIndex] : null;
+      if (!st) return;
+      viewerPaused = true;
+      if ($('sv-pause-icon')) $('sv-pause-icon').setAttribute('data-lucide', 'play');
+
+      const viewers = ensureStoryViewers(st).slice().sort((a, b) => (b.viewedAt || 0) - (a.viewedAt || 0));
+      const sub = $('sv-views-modal-sub');
+      const list = $('sv-views-list');
+      if (sub) sub.textContent = viewers.length === 1 ? 'צפייה אחת' : `${viewers.length} צפיות`;
+      if (list) {
+        if (!viewers.length) {
+          list.innerHTML = `<div class="text-center py-8 px-4 text-slate-400 dark:text-slate-500 text-xs font-medium">עדיין אין צפיות בסטטוס הזה</div>`;
+        } else {
+          list.innerHTML = viewers.map(v => {
+            const dispName = getViewerDisplayName(v);
+            const avInner = v.avatar
+              ? `<img src="${escapeHtml(v.avatar)}" alt="" class="w-full h-full object-cover" />`
+              : escapeHtml(getInitials(dispName));
+            return `
+              <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-[#24323b]">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br ${v.gradient || 'from-teal-500 to-emerald-600'} text-white font-bold text-xs flex items-center justify-center overflow-hidden flex-shrink-0">
+                  ${avInner}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(dispName)}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(formatViewedAgo(v.viewedAt))}</p>
+                </div>
+              </div>`;
+          }).join('');
+        }
+      }
+      $('modal-story-views')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeStoryViewsModal() {
+      $('modal-story-views')?.classList.add('hidden');
+      viewerPaused = false;
+      if ($('sv-pause-icon')) $('sv-pause-icon').setAttribute('data-lucide', 'pause');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    $('btn-sv-views')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openStoryViewsModal();
+    });
+    $('btn-close-story-views')?.addEventListener('click', closeStoryViewsModal);
+    $('modal-story-views')?.addEventListener('click', (e) => {
+      if (e.target === $('modal-story-views')) closeStoryViewsModal();
+    });
 
 </script>
 </body>
