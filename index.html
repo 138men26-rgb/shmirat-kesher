@@ -259,11 +259,82 @@
     .dark #sidebar-bottom-nav .sk-nav-tab.sk-active .sk-nav-pill {
       background-color: rgba(45, 212, 191, 0.2);
     }
-    /* Make Tools, Web Search & Profile feel like full sliding screens on mobile */
+    /* REAL WhatsApp-style Bottom Tab Screens (keep bottom bar pinned & clickable!) */
+    #sidebar-bottom-nav {
+      position: fixed !important;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: 66px;
+      z-index: 999 !important;
+    }
+    #sidebar {
+      padding-bottom: 66px;
+    }
+    @media (min-width: 768px) {
+      #sidebar-bottom-nav {
+        position: static !important;
+        height: auto;
+        z-index: 30 !important;
+      }
+      #sidebar {
+        padding-bottom: 0;
+      }
+    }
     #modal-tools.sk-tab-screen:not(.hidden),
     #modal-web-search.sk-tab-screen:not(.hidden),
     #modal-profile.sk-tab-screen:not(.hidden) {
-      animation: skScreenSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      left: 0 !important;
+      bottom: 66px !important;
+      padding: 0 !important;
+      background: #f8fafc !important;
+      backdrop-filter: none !important;
+      z-index: 90 !important;
+      display: flex !important;
+      align-items: stretch !important;
+      justify-content: stretch !important;
+      animation: skScreenSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+    }
+    .dark #modal-tools.sk-tab-screen:not(.hidden),
+    .dark #modal-web-search.sk-tab-screen:not(.hidden),
+    .dark #modal-profile.sk-tab-screen:not(.hidden) {
+      background: #111b21 !important;
+    }
+    #modal-tools.sk-tab-screen:not(.hidden) > div,
+    #modal-web-search.sk-tab-screen:not(.hidden) > div,
+    #modal-profile.sk-tab-screen:not(.hidden) > div {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+      max-height: 100% !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      animation: none !important;
+    }
+    @media (min-width: 768px) {
+      #modal-tools.sk-tab-screen:not(.hidden),
+      #modal-web-search.sk-tab-screen:not(.hidden),
+      #modal-profile.sk-tab-screen:not(.hidden) {
+        bottom: 0 !important;
+        background: rgba(0, 0, 0, 0.5) !important;
+        backdrop-filter: blur(4px) !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 16px !important;
+      }
+      #modal-tools.sk-tab-screen:not(.hidden) > div,
+      #modal-web-search.sk-tab-screen:not(.hidden) > div,
+      #modal-profile.sk-tab-screen:not(.hidden) > div {
+        max-width: 460px !important;
+        height: auto !important;
+        max-height: 88vh !important;
+        border-radius: 24px !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+      }
     }
   </style>
 </head>
@@ -11389,14 +11460,17 @@
       }
     });
 
-    // Highlight active tab when opening Tools / Web Search / Profile
+    // Switch directly between tab screens (close others, open target, keep bottom bar pinned!)
     $('btn-open-tools')?.addEventListener('click', () => {
+      closeAllTabScreens();
       setActiveNavTab('tools');
     }, true);
     $('btn-open-web-search-side')?.addEventListener('click', () => {
+      closeAllTabScreens();
       setActiveNavTab('web');
     }, true);
     $('btn-profile')?.addEventListener('click', () => {
+      closeAllTabScreens();
       setActiveNavTab('profile');
     }, true);
 
