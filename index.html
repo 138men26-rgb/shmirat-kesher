@@ -264,25 +264,21 @@
       </div>
 
       <!-- Bottom Navigation Bar (Call / New Message / Settings) -->
-      <nav id="sidebar-bottom-nav" class="bg-white dark:bg-[#1a262e] border-t border-slate-200/80 dark:border-slate-700/70 grid grid-cols-4 py-1.5 px-1.5 shadow-[0_-2px_10px_rgba(0,0,0,0.04)] flex-shrink-0">
-        <button type="button" id="btn-open-dialer" title="שיחה / חיוג חדש" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50/70 dark:hover:bg-teal-900/25 active:scale-95 transition">
-          <i data-lucide="phone-call" class="w-5 h-5"></i>
-          <span class="text-[11px] font-bold">שיחה</span>
+      <nav id="sidebar-bottom-nav" class="bg-white dark:bg-[#1a262e] border-t border-slate-200/80 dark:border-slate-700/70 grid grid-cols-3 py-1.5 px-2 shadow-[0_-2px_10px_rgba(0,0,0,0.04)] flex-shrink-0">
+        <button type="button" id="btn-open-tools" title="כלים" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-teal-700 dark:text-teal-300 hover:bg-teal-50/80 dark:hover:bg-teal-900/30 active:scale-95 transition">
+          <i data-lucide="wrench" class="w-5 h-5"></i>
+          <span class="text-[11px] font-bold">כלים</span>
         </button>
-        <button type="button" id="btn-new-chat" title="שליחת הודעה / יצירת שיחה" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-teal-700 dark:text-teal-300 hover:bg-teal-50/80 dark:hover:bg-teal-900/30 active:scale-95 transition">
-          <i data-lucide="square-pen" class="w-5 h-5"></i>
-          <span class="text-[11px] font-bold">שליחת הודעה</span>
-        </button>
-        <button type="button" id="btn-open-web-search-side" title="חיפוש ושליחה באינטרנט" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-sky-600 dark:text-sky-400 hover:bg-sky-50/80 dark:hover:bg-sky-900/25 active:scale-95 transition">
+        <button type="button" id="btn-open-web-search-side" title="חיפוש באינטרנט" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-sky-600 dark:text-sky-400 hover:bg-sky-50/80 dark:hover:bg-sky-900/25 active:scale-95 transition">
           <i data-lucide="globe" class="w-5 h-5"></i>
-          <span class="text-[10px] leading-tight text-center font-bold">חיפוש באינטרנט</span>
+          <span class="text-[10.5px] leading-tight text-center font-bold">חיפוש באינטרנט</span>
         </button>
-        <button type="button" id="btn-profile" title="הגדרות ופרופיל" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50/70 dark:hover:bg-teal-900/25 active:scale-95 transition relative">
+        <button type="button" id="btn-profile" title="הגדרות פרופיל" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-teal-50/70 dark:hover:bg-teal-900/25 active:scale-95 transition relative">
           <div class="relative flex items-center justify-center">
             <i data-lucide="settings" class="w-5 h-5"></i>
             <div id="my-avatar-badge" class="hidden">אני</div>
           </div>
-          <span class="text-[11px] font-bold">הגדרות</span>
+          <span class="text-[10.5px] leading-tight text-center font-bold">הגדרות פרופיל</span>
         </button>
       </nav>
     </aside>
@@ -579,8 +575,8 @@
             </button>
           </div>
 
-          <!-- Quick Replies Strip ("תגובה מהירה") with Custom Topics -->
-          <div id="quick-replies-bar" class="hidden space-y-1.5 pb-2">
+          <!-- Floating Quick Replies Popup ("/") with Custom Topics -->
+          <div id="quick-replies-bar" class="hidden mb-2 p-2.5 rounded-2xl bg-white dark:bg-[#1f2c34] border border-amber-200/90 dark:border-amber-700/60 shadow-xl space-y-1.5">
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               <div id="quick-replies-topics" class="flex items-center gap-1"></div>
               <button type="button" id="btn-manage-quick-replies" class="flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-slate-100 dark:bg-[#24323b] text-slate-600 dark:text-slate-300 hover:bg-amber-50 hover:text-amber-700 border border-dashed border-slate-300 dark:border-slate-600 flex items-center gap-1 transition">
@@ -592,9 +588,6 @@
           </div>
 
           <div id="composer-controls" class="flex items-end gap-2">
-            <button type="button" id="btn-quick-replies" title="תגובה מהירה" class="p-2.5 rounded-full text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/30 transition flex-shrink-0">
-              <i data-lucide="zap" class="w-5 h-5"></i>
-            </button>
             <button id="btn-emoji" title="אימוג'י" class="p-2.5 rounded-full text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition flex-shrink-0">
               <i data-lucide="smile" class="w-5 h-5"></i>
             </button>
@@ -1357,6 +1350,54 @@
         </button>
       </div>
       <div id="sv-views-list" class="flex-1 overflow-y-auto p-3 space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Tools Hub ("כלים") -->
+  <div id="modal-tools" class="hidden fixed inset-0 bg-black/55 backdrop-blur-sm z-[95] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-sm bg-white dark:bg-[#1f2c34] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200/70 dark:border-slate-700/60 overflow-hidden" dir="rtl">
+      <div class="px-5 py-3.5 bg-gradient-to-l from-teal-700 to-emerald-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="wrench" class="w-5 h-5"></i>
+          <div>
+            <h3 class="text-sm font-extrabold leading-tight">כלים</h3>
+            <p class="text-[11px] text-teal-100">פעולות מהירות, קישורים ותגובות</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-tools" class="p-1.5 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-3.5 grid grid-cols-2 gap-2.5">
+        <button type="button" id="btn-open-dialer" class="flex flex-col items-center gap-1.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#24323b] hover:bg-teal-50 dark:hover:bg-teal-900/30 border border-slate-200/70 dark:border-slate-700/60 transition active:scale-95">
+          <span class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center"><i data-lucide="phone-call" class="w-5 h-5"></i></span>
+          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">שיחה</span>
+          <span class="text-[10px] text-slate-400">חיוג ושיחה חדשה</span>
+        </button>
+        <button type="button" id="btn-new-chat" class="flex flex-col items-center gap-1.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#24323b] hover:bg-teal-50 dark:hover:bg-teal-900/30 border border-slate-200/70 dark:border-slate-700/60 transition active:scale-95">
+          <span class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 flex items-center justify-center"><i data-lucide="square-pen" class="w-5 h-5"></i></span>
+          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">שליחת הודעה</span>
+          <span class="text-[10px] text-slate-400">צ׳אט / קבוצה / ערוץ</span>
+        </button>
+        <button type="button" id="btn-tools-quick-replies" class="flex flex-col items-center gap-1.5 p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100/80 border border-amber-200/80 dark:border-amber-800/60 transition active:scale-95">
+          <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm"><i data-lucide="zap" class="w-5 h-5"></i></span>
+          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">תגובה מהירה</span>
+          <span class="text-[10px] text-amber-700 dark:text-amber-300">הקלד / בצ׳אט לפתיחה</span>
+        </button>
+        <button type="button" id="btn-tools-short-link" class="flex flex-col items-center gap-1.5 p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 hover:bg-indigo-100/80 border border-indigo-200/80 dark:border-indigo-800/60 transition active:scale-95">
+          <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm"><i data-lucide="link-2" class="w-5 h-5"></i></span>
+          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">קישור קצר</span>
+          <span class="text-[10px] text-indigo-700 dark:text-indigo-300">קישור נקי / צ׳אט פרטי</span>
+        </button>
+        <button type="button" id="btn-tools-private-link" class="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 hover:bg-sky-100/80 border border-sky-200/80 dark:border-sky-800/60 transition active:scale-95">
+          <span class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center"><i data-lucide="user-plus" class="w-4 h-4"></i></span>
+          <span class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">קישור לצ׳אט פרטי</span>
+        </button>
+        <button type="button" id="btn-tools-starred" class="flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-yellow-50/70 dark:bg-yellow-950/30 hover:bg-yellow-100/80 border border-yellow-200/80 dark:border-yellow-800/60 transition active:scale-95">
+          <span class="w-9 h-9 rounded-xl bg-yellow-500 text-white flex items-center justify-center"><i data-lucide="star" class="w-4 h-4 fill-white"></i></span>
+          <span class="text-[11.5px] font-extrabold text-slate-800 dark:text-slate-100">סימון בכוכבים</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -10038,6 +10079,7 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    let slashQuery = '';
     function renderQuickRepliesBar() {
       const wrap = $('quick-replies-chips');
       const topicsWrap = $('quick-replies-topics');
@@ -10067,7 +10109,11 @@
         });
       }
 
-      const items = qrActiveTopic === '__ALL__' ? allItems : allItems.filter(it => it.topic === qrActiveTopic);
+      let items = qrActiveTopic === '__ALL__' ? allItems : allItems.filter(it => it.topic === qrActiveTopic);
+      if (typeof slashQuery === 'string' && slashQuery.trim()) {
+        const sq = slashQuery.trim().toLowerCase();
+        items = allItems.filter(it => (it.text || '').toLowerCase().includes(sq) || (it.topic || '').toLowerCase().includes(sq));
+      }
       wrap.innerHTML = '';
       items.forEach(item => {
         const btn = document.createElement('button');
@@ -10081,6 +10127,8 @@
           btn.textContent = item.text;
         }
         btn.addEventListener('click', () => {
+          const inp = $('message-input');
+          if (inp && inp.value.trim().startsWith('/')) { inp.value = ''; inp.style.height = ''; }
           if (item.type === 'photo' && item.mediaUrl) {
             sendMessage({ type: 'photo', mediaUrl: item.mediaUrl, caption: item.text || '', text: '' });
           } else if (item.type === 'video' && item.mediaUrl) {
@@ -11077,6 +11125,74 @@
         }
       }
     }, 350);
+
+
+    // =====================================================
+    // TOOLS HUB ("כלים") & "/" SLASH QUICK REPLIES POPUP
+    // =====================================================
+    function closeToolsModal() {
+      $('modal-tools')?.classList.add('hidden');
+    }
+    $('btn-open-tools')?.addEventListener('click', () => {
+      $('modal-tools')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    });
+    $('btn-close-tools')?.addEventListener('click', closeToolsModal);
+    $('modal-tools')?.addEventListener('click', (e) => {
+      if (e.target === $('modal-tools')) closeToolsModal();
+    });
+    // Auto-close Tools modal when clicking dialer or new chat inside it
+    $('btn-open-dialer')?.addEventListener('click', closeToolsModal, true);
+    $('btn-new-chat')?.addEventListener('click', closeToolsModal, true);
+
+    $('btn-tools-quick-replies')?.addEventListener('click', () => {
+      closeToolsModal();
+      if (typeof setQrTypeUI === 'function') setQrTypeUI('text');
+      if (typeof refreshQrTopicsDatalist === 'function') refreshQrTopicsDatalist();
+      if (typeof renderQuickRepliesManageList === 'function') renderQuickRepliesManageList();
+      $('modal-quick-replies')?.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    });
+
+    $('btn-tools-short-link')?.addEventListener('click', () => {
+      closeToolsModal();
+      if (typeof openLinkCardModal === 'function') {
+        openLinkCardModal();
+      } else {
+        $('modal-link-card')?.classList.remove('hidden');
+      }
+      if (window.lucide) lucide.createIcons();
+    });
+
+    $('btn-tools-private-link')?.addEventListener('click', () => {
+      closeToolsModal();
+      if (typeof openLinkCardModal === 'function') openLinkCardModal();
+      setTimeout(() => {
+        const pickBtn = $('btn-lc-pick-contact');
+        const listBox = $('lc-contact-picker-list');
+        if (pickBtn && listBox && listBox.classList.contains('hidden')) pickBtn.click();
+      }, 80);
+    });
+
+    $('btn-tools-starred')?.addEventListener('click', () => {
+      closeToolsModal();
+      if (typeof openStarredModal === 'function') openStarredModal();
+    });
+
+    // Slash "/" floating quick-reply popup inside #message-input
+    $('message-input')?.addEventListener('input', () => {
+      const val = ($('message-input')?.value || '');
+      const bar = $('quick-replies-bar');
+      if (!bar) return;
+      if (val.startsWith('/')) {
+        slashQuery = val.slice(1);
+        renderQuickRepliesBar();
+        bar.classList.remove('hidden');
+      } else {
+        slashQuery = '';
+        bar.classList.add('hidden');
+      }
+    });
 
 </script>
 </body>
