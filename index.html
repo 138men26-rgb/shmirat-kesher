@@ -4969,7 +4969,7 @@
 
       const myStoryCard = showMyStoryCard ? `
         <div class="flex flex-col items-center gap-1 flex-shrink-0 w-[68px] group">
-          <div role="button" tabindex="0" ${myHasStatuses ? `data-view-story-idx="${myFirstIdx}"` : `data-action="add-my-story"`} class="${myRingOuterClass} cursor-pointer">
+          <div role="button" tabindex="0" ${myHasStatuses ? `data-view-story-idx="${myFirstIdx}" data-story-group-key="__MY_PERSONAL__"` : `data-action="add-my-story"`} class="${myRingOuterClass} cursor-pointer">
             ${myInnerHtml}
             ${myCountBadge}
             <button type="button" data-action="add-my-story" title="הוסף סטטוס שלי" class="w-5 h-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center absolute -bottom-0.5 -left-0.5 ring-2 ring-white dark:ring-[#0f191f] shadow z-10">
@@ -4998,9 +4998,9 @@
         if (!st) return;
         // Personal statuses of mine are already merged inside "סטטוס שלי"
         if (st.mine && st.scope === 'direct' && showMyStoryCard) return;
-        const key = `${st.scope || 'direct'}::${st.chatId || st.ownerName || st.id}`;
+        const key = `${st.scope || 'direct'}::${st.mine ? 'me' : 'other'}::${st.chatId || st.ownerName || st.id}`;
         if (!groupMap.has(key)) {
-          groupMap.set(key, { firstIdx: idx, unseenIdx: -1, items: [], latest: st });
+          groupMap.set(key, { key, firstIdx: idx, unseenIdx: -1, items: [], latest: st });
         }
         const g = groupMap.get(key);
         g.items.push(st);
@@ -5027,7 +5027,7 @@
           : '';
 
         return `
-          <button data-view-story-idx="${openIdx}" class="flex flex-col items-center gap-1 flex-shrink-0 w-16 group">
+          <button data-view-story-idx="${openIdx}" data-story-group-key="${escapeHtml(g.key)}" class="flex flex-col items-center gap-1 flex-shrink-0 w-16 group">
             <div class="w-14 h-14 rounded-full p-[2.5px] ${ringClass} relative transition group-hover:scale-105 shadow-sm">
               <div class="w-full h-full rounded-full bg-white dark:bg-[#0f191f] p-[2px]">
                 <div class="w-full h-full rounded-full bg-gradient-to-br ${st.ownerGradient} flex items-center justify-center text-white font-bold text-xs overflow-hidden">
@@ -5448,10 +5448,29 @@
       startViewerTimer();
     }
 
-    function openStoryViewer(startIdx) {
-      viewerStoriesList = getFilteredStories();
-      if (!viewerStoriesList.length) return;
-      viewerIndex = Math.max(0, Math.min(startIdx, viewerStoriesList.length - 1));
+    function getStoryGroupKey(st) {
+      if (!st) return '';
+      if (st.mine && st.scope === 'direct') return '__MY_PERSONAL__';
+      return `${st.scope || 'direct'}::${st.mine ? 'me' : 'other'}::${st.chatId || st.ownerName || st.id}`;
+    }
+
+    function openStoryViewer(startIdx, groupKey) {
+      const filtered = getFilteredStories();
+      if (!filtered.length) return;
+      if (groupKey) {
+        const subset = filtered.filter(st => getStoryGroupKey(st) === groupKey);
+        if (subset.length) {
+          viewerStoriesList = subset;
+          const firstUnseen = subset.findIndex(st => !st.seen);
+          viewerIndex = firstUnseen !== -1 ? firstUnseen : 0;
+        } else {
+          viewerStoriesList = filtered;
+          viewerIndex = Math.max(0, Math.min(startIdx, viewerStoriesList.length - 1));
+        }
+      } else {
+        viewerStoriesList = filtered;
+        viewerIndex = Math.max(0, Math.min(startIdx, viewerStoriesList.length - 1));
+      }
       $('modal-story-viewer').classList.remove('hidden');
       renderStoryViewer();
     }
@@ -5492,7 +5511,7 @@
       }
       const btn = e.target.closest('[data-view-story-idx]');
       if (btn) {
-        openStoryViewer(Number(btn.dataset.viewStoryIdx));
+        openStoryViewer(Number(btn.dataset.viewStoryIdx), btn.dataset.storyGroupKey || '');
       }
     });
     $('btn-open-new-story').addEventListener('click', () => openNewStoryModal());
