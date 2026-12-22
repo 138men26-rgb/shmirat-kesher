@@ -259,7 +259,15 @@
     .dark #sidebar-bottom-nav .sk-nav-tab.sk-active .sk-nav-pill {
       background-color: rgba(45, 212, 191, 0.2);
     }
-    /* REAL WhatsApp-style Bottom Tab Screens (keep bottom bar pinned & clickable!) */
+    /* REAL WhatsApp-style Pinned Logo Header + Bottom Tab Screens */
+    :root { --sk-hdr-h: 64px; }
+    #sk-brand-header {
+      position: fixed !important;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 999 !important;
+    }
     #sidebar-bottom-nav {
       position: fixed !important;
       bottom: 0;
@@ -269,15 +277,21 @@
       z-index: 999 !important;
     }
     #sidebar {
+      padding-top: var(--sk-hdr-h);
       padding-bottom: 66px;
     }
     @media (min-width: 768px) {
+      #sk-brand-header {
+        position: static !important;
+        z-index: 20 !important;
+      }
       #sidebar-bottom-nav {
         position: static !important;
         height: auto;
         z-index: 30 !important;
       }
       #sidebar {
+        padding-top: 0;
         padding-bottom: 0;
       }
     }
@@ -285,7 +299,7 @@
     #modal-web-search.sk-tab-screen:not(.hidden),
     #modal-profile.sk-tab-screen:not(.hidden) {
       position: fixed !important;
-      top: 0 !important;
+      top: var(--sk-hdr-h) !important;
       right: 0 !important;
       left: 0 !important;
       bottom: 66px !important;
@@ -303,6 +317,14 @@
     .dark #modal-profile.sk-tab-screen:not(.hidden) {
       background: #111b21 !important;
     }
+    /* Hide X close buttons inside mobile tab screens — switch via bottom bar! */
+    @media (max-width: 767px) {
+      #modal-tools #btn-close-tools,
+      #modal-web-search #btn-close-ws,
+      #modal-profile #btn-close-profile {
+        display: none !important;
+      }
+    }
     #modal-tools.sk-tab-screen:not(.hidden) > div,
     #modal-web-search.sk-tab-screen:not(.hidden) > div,
     #modal-profile.sk-tab-screen:not(.hidden) > div {
@@ -319,6 +341,7 @@
       #modal-tools.sk-tab-screen:not(.hidden),
       #modal-web-search.sk-tab-screen:not(.hidden),
       #modal-profile.sk-tab-screen:not(.hidden) {
+        top: 0 !important;
         bottom: 0 !important;
         background: rgba(0, 0, 0, 0.5) !important;
         backdrop-filter: blur(4px) !important;
@@ -347,7 +370,7 @@
     <aside id="sidebar" class="w-full md:w-[360px] lg:w-[390px] flex-shrink-0 flex flex-col border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111b21] z-10">
 
       <!-- Sidebar Header -->
-      <header class="flex items-center justify-between gap-2 px-3 py-2.5 bg-gradient-to-l from-teal-700 to-teal-600 dark:from-[#16242c] dark:to-[#111b21] text-white border-b border-teal-800/30 dark:border-slate-800">
+      <header id="sk-brand-header" class="flex items-center justify-between gap-2 px-3 py-2.5 bg-gradient-to-l from-teal-700 to-teal-600 dark:from-[#16242c] dark:to-[#111b21] text-white border-b border-teal-800/30 dark:border-slate-800">
         <div class="flex items-center gap-1.5 min-w-0 flex-shrink">
           <!-- Full App Logo (Icon + Crisp Vector Wordmark) -->
           <div class="flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-gradient-to-br from-[#f0fdf9] via-[#d8f7ef] to-[#bcefe4] ring-1 ring-teal-200/90 shadow-md min-w-0">
@@ -11483,6 +11506,18 @@
         if (e.target === $(id)) setActiveNavTab('chats');
       });
     });
+
+
+    // Keep --sk-hdr-h matched to exact height of pinned logo header
+    function syncSkHeaderHeight() {
+      const hdr = $('sk-brand-header');
+      if (hdr && hdr.offsetHeight > 0 && window.innerWidth < 768) {
+        document.documentElement.style.setProperty('--sk-hdr-h', hdr.offsetHeight + 'px');
+      }
+    }
+    syncSkHeaderHeight();
+    window.addEventListener('resize', syncSkHeaderHeight);
+    setTimeout(syncSkHeaderHeight, 250);
 
 </script>
 </body>
