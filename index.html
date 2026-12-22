@@ -579,13 +579,16 @@
             </button>
           </div>
 
-          <!-- Quick Replies Strip ("תגובה מהירה") -->
-          <div id="quick-replies-bar" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2">
-            <div id="quick-replies-chips" class="flex items-center gap-1.5"></div>
-            <button type="button" id="btn-manage-quick-replies" class="flex-shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-[#24323b] text-slate-600 dark:text-slate-300 hover:bg-amber-50 hover:text-amber-700 border border-dashed border-slate-300 dark:border-slate-600 flex items-center gap-1 transition">
-              <i data-lucide="plus" class="w-3 h-3"></i>
-              ניהול
-            </button>
+          <!-- Quick Replies Strip ("תגובה מהירה") with Custom Topics -->
+          <div id="quick-replies-bar" class="hidden space-y-1.5 pb-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <div id="quick-replies-topics" class="flex items-center gap-1"></div>
+              <button type="button" id="btn-manage-quick-replies" class="flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-slate-100 dark:bg-[#24323b] text-slate-600 dark:text-slate-300 hover:bg-amber-50 hover:text-amber-700 border border-dashed border-slate-300 dark:border-slate-600 flex items-center gap-1 transition">
+                <i data-lucide="plus" class="w-3 h-3"></i>
+                ניהול
+              </button>
+            </div>
+            <div id="quick-replies-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
           </div>
 
           <div id="composer-controls" class="flex items-end gap-2">
@@ -2121,9 +2124,27 @@
         </button>
       </div>
       <div class="p-4 space-y-3 overflow-y-auto flex-1">
-        <form id="form-add-qr" class="flex items-center gap-2">
-          <input id="qr-new-input" type="text" required placeholder="הוסף תגובה מהירה חדשה..." maxlength="80" class="flex-1 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#24323b] text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 select-text" />
-          <button type="submit" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow transition flex-shrink-0">הוסף</button>
+        <form id="form-add-qr" class="space-y-2.5 bg-slate-50 dark:bg-[#24323b]/60 p-3 rounded-2xl border border-slate-200/70 dark:border-slate-700/60">
+          <div class="grid grid-cols-3 gap-1.5 bg-white dark:bg-[#1a262e] p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/60">
+            <button type="button" data-qr-type="text" class="qr-type-btn py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow-sm transition">טקסט</button>
+            <button type="button" data-qr-type="photo" class="qr-type-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition">תמונה</button>
+            <button type="button" data-qr-type="video" class="qr-type-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition">סרטון</button>
+          </div>
+          <div>
+            <input id="qr-topic-input" type="text" list="qr-topics-datalist" placeholder="נושא (בחירה אישית) — למשל: משפחה, עבודה..." maxlength="30" class="w-full px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#1a262e] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 select-text border border-slate-200/70 dark:border-slate-700/60" />
+            <datalist id="qr-topics-datalist"></datalist>
+          </div>
+          <input id="qr-new-input" type="text" placeholder="טקסט התגובה המהירה..." maxlength="120" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#1a262e] text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 select-text border border-slate-200/70 dark:border-slate-700/60" />
+          <div id="qr-media-wrap" class="hidden space-y-2">
+            <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-amber-400/80 bg-amber-50/70 dark:bg-amber-950/30 text-amber-800 dark:text-amber-200 text-xs font-bold cursor-pointer hover:bg-amber-100/80 transition">
+              <i id="qr-media-pick-icon" data-lucide="image" class="w-4 h-4"></i>
+              <span id="qr-media-pick-label">בחר תמונה מהמכשיר</span>
+              <input id="qr-media-file" type="file" accept="image/*" class="hidden" />
+            </label>
+            <input id="qr-media-url" type="text" dir="ltr" placeholder="או הדבק קישור ישיר לתמונה/סרטון (https://...)" class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#1a262e] text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 select-text border border-slate-200/70 dark:border-slate-700/60" />
+            <div id="qr-media-preview" class="hidden rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 max-h-32 flex items-center justify-center"></div>
+          </div>
+          <button type="submit" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow transition">הוסף תגובה מהירה</button>
         </form>
         <div id="qr-manage-list" class="space-y-1.5"></div>
       </div>
@@ -9914,45 +9935,164 @@
     // =====================================================
     const QR_STORAGE_KEY = 'sk_quick_replies_v1';
     const DEFAULT_QUICK_REPLIES = [
-      'כן 👍',
-      'בסדר, תודה!',
-      'אני בדרך',
-      'נדבר אחר כך',
-      'מעולה!',
-      'שמח לשמוע 😊',
+      { type: 'text', text: 'כן 👍' },
+      { type: 'text', text: 'בסדר, תודה!' },
+      { type: 'text', text: 'אני בדרך' },
+      { type: 'text', text: 'נדבר אחר כך' },
+      { type: 'text', text: 'מעולה!' },
+      { type: 'text', text: 'שמח לשמוע 😊' },
     ];
+    let qrNewType = 'text';
+    let qrPendingMediaData = '';
+
+    let qrActiveTopic = '__ALL__';
+
+    function normalizeQrItem(it) {
+      if (typeof it === 'string') return { type: 'text', text: it, topic: 'כללי' };
+      if (!it || typeof it !== 'object') return null;
+      return {
+        type: (it.type === 'photo' || it.type === 'video') ? it.type : 'text',
+        text: String(it.text || ''),
+        mediaUrl: it.mediaUrl ? String(it.mediaUrl) : '',
+        topic: String(it.topic || '').trim() || 'כללי',
+      };
+    }
+
+    function getQrTopics(items) {
+      const seen = new Set();
+      const out = [];
+      (items || []).forEach(it => {
+        const tp = (it && it.topic ? String(it.topic).trim() : '') || 'כללי';
+        if (!seen.has(tp)) {
+          seen.add(tp);
+          out.push(tp);
+        }
+      });
+      return out;
+    }
+
+    function refreshQrTopicsDatalist(items) {
+      const dl = $('qr-topics-datalist');
+      if (!dl) return;
+      const topics = getQrTopics(items || loadQuickReplies());
+      dl.innerHTML = topics.map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
+    }
 
     function loadQuickReplies() {
       try {
         const raw = localStorage.getItem(QR_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(normalizeQrItem).filter(Boolean);
+          }
         }
       } catch (e) {}
-      return [...DEFAULT_QUICK_REPLIES];
+      return DEFAULT_QUICK_REPLIES.map(x => ({ ...x }));
     }
 
     function saveQuickReplies(arr) {
-      try { localStorage.setItem(QR_STORAGE_KEY, JSON.stringify(arr)); } catch (e) {}
+      try {
+        localStorage.setItem(QR_STORAGE_KEY, JSON.stringify(arr));
+        return true;
+      } catch (e) {
+        showToast('⚠️ הקובץ גדול מדי לשמירה מקומית — נסה קובץ קטן יותר או קישור');
+        return false;
+      }
+    }
+
+    function setQrTypeUI(type) {
+      qrNewType = type;
+      document.querySelectorAll('.qr-type-btn').forEach(b => {
+        const active = b.dataset.qrType === type;
+        b.className = active
+          ? 'qr-type-btn py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow-sm transition'
+          : 'qr-type-btn py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition';
+      });
+      const wrap = $('qr-media-wrap');
+      const fileInp = $('qr-media-file');
+      const pickLbl = $('qr-media-pick-label');
+      const pickIcon = $('qr-media-pick-icon');
+      const inp = $('qr-new-input');
+      qrPendingMediaData = '';
+      if ($('qr-media-url')) $('qr-media-url').value = '';
+      if (fileInp) fileInp.value = '';
+      const prev = $('qr-media-preview');
+      if (prev) { prev.innerHTML = ''; prev.classList.add('hidden'); }
+      if (type === 'text') {
+        wrap?.classList.add('hidden');
+        if (inp) inp.placeholder = 'טקסט התגובה המהירה...';
+      } else if (type === 'photo') {
+        wrap?.classList.remove('hidden');
+        if (fileInp) fileInp.accept = 'image/*';
+        if (pickLbl) pickLbl.textContent = 'בחר תמונה מהמכשיר';
+        if (pickIcon) pickIcon.setAttribute('data-lucide', 'image');
+        if (inp) inp.placeholder = 'כיתוב / שם לתמונה (אופציונלי)';
+      } else {
+        wrap?.classList.remove('hidden');
+        if (fileInp) fileInp.accept = 'video/*';
+        if (pickLbl) pickLbl.textContent = 'בחר סרטון מהמכשיר';
+        if (pickIcon) pickIcon.setAttribute('data-lucide', 'video');
+        if (inp) inp.placeholder = 'כיתוב / שם לסרטון (אופציונלי)';
+      }
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderQuickRepliesBar() {
       const wrap = $('quick-replies-chips');
+      const topicsWrap = $('quick-replies-topics');
       if (!wrap) return;
-      const items = loadQuickReplies();
+      const allItems = loadQuickReplies();
+      const topics = getQrTopics(allItems);
+      if (qrActiveTopic !== '__ALL__' && !topics.includes(qrActiveTopic)) {
+        qrActiveTopic = '__ALL__';
+      }
+
+      if (topicsWrap) {
+        topicsWrap.innerHTML = '';
+        const allTabs = [{ id: '__ALL__', label: 'הכל' }, ...topics.map(t => ({ id: t, label: t }))];
+        allTabs.forEach(t => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          const active = qrActiveTopic === t.id;
+          b.className = active
+            ? 'whitespace-nowrap flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-extrabold bg-amber-500 text-white shadow-sm transition'
+            : 'whitespace-nowrap flex-shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-slate-100 dark:bg-[#24323b] text-slate-600 dark:text-slate-300 hover:bg-amber-100/70 transition';
+          b.textContent = t.label;
+          b.addEventListener('click', () => {
+            qrActiveTopic = t.id;
+            renderQuickRepliesBar();
+          });
+          topicsWrap.appendChild(b);
+        });
+      }
+
+      const items = qrActiveTopic === '__ALL__' ? allItems : allItems.filter(it => it.topic === qrActiveTopic);
       wrap.innerHTML = '';
-      items.forEach(txt => {
+      items.forEach(item => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'whitespace-nowrap flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-900/35 text-amber-800 dark:text-amber-200 border border-amber-200/80 dark:border-amber-700/60 hover:bg-amber-100 dark:hover:bg-amber-800/50 active:scale-95 transition';
-        btn.textContent = txt;
+        btn.className = 'inline-flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-900/35 text-amber-800 dark:text-amber-200 border border-amber-200/80 dark:border-amber-700/60 hover:bg-amber-100 dark:hover:bg-amber-800/50 active:scale-95 transition';
+        if (item.type === 'photo' && item.mediaUrl) {
+          btn.innerHTML = `<img src="${escapeHtml(item.mediaUrl)}" alt="" class="w-4 h-4 rounded-full object-cover flex-shrink-0" /><span>${escapeHtml(item.text || 'תמונה')}</span>`;
+        } else if (item.type === 'video' && item.mediaUrl) {
+          btn.innerHTML = `<i data-lucide="video" class="w-3.5 h-3.5 text-rose-500 flex-shrink-0"></i><span>${escapeHtml(item.text || 'סרטון')}</span>`;
+        } else {
+          btn.textContent = item.text;
+        }
         btn.addEventListener('click', () => {
-          sendMessage({ text: txt });
+          if (item.type === 'photo' && item.mediaUrl) {
+            sendMessage({ type: 'photo', mediaUrl: item.mediaUrl, caption: item.text || '', text: '' });
+          } else if (item.type === 'video' && item.mediaUrl) {
+            sendMessage({ type: 'video', mediaUrl: item.mediaUrl, caption: item.text || '', text: '' });
+          } else {
+            sendMessage({ text: item.text });
+          }
           $('quick-replies-bar')?.classList.add('hidden');
         });
         wrap.appendChild(btn);
       });
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderQuickRepliesManageList() {
@@ -9964,10 +10104,29 @@
         list.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">אין תגובות מהירות. הוסף למעלה!</p>';
         return;
       }
-      items.forEach((txt, idx) => {
+      items.forEach((item, idx) => {
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#24323b] border border-slate-200/70 dark:border-slate-700/50';
-        row.innerHTML = `<span class="text-sm font-medium text-slate-800 dark:text-slate-100 truncate">${escapeHtml(txt)}</span>
+        let previewHtml = '';
+        if (item.type === 'photo' && item.mediaUrl) {
+          previewHtml = `<img src="${escapeHtml(item.mediaUrl)}" alt="" class="w-9 h-9 rounded-lg object-cover flex-shrink-0 bg-slate-200" />`;
+        } else if (item.type === 'video' && item.mediaUrl) {
+          previewHtml = `<span class="w-9 h-9 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 flex items-center justify-center flex-shrink-0"><i data-lucide="video" class="w-4 h-4"></i></span>`;
+        } else {
+          previewHtml = `<span class="w-9 h-9 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 flex items-center justify-center flex-shrink-0"><i data-lucide="message-square-text" class="w-4 h-4"></i></span>`;
+        }
+        const badge = item.type === 'photo' ? 'תמונה' : item.type === 'video' ? 'סרטון' : 'טקסט';
+        const topicBadge = item.topic || 'כללי';
+        row.innerHTML = `<div class="flex items-center gap-2.5 min-w-0 flex-1">
+            ${previewHtml}
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-slate-800 dark:text-slate-100 truncate">${escapeHtml(item.text || badge)}</p>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="text-[10px] font-bold text-slate-400">${badge}</span>
+                <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200">${escapeHtml(topicBadge)}</span>
+              </div>
+            </div>
+          </div>
           <button type="button" data-del-qr="${idx}" class="p-1 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-lg transition" title="מחק">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>`;
@@ -9975,6 +10134,31 @@
       });
       if (window.lucide) lucide.createIcons();
     }
+
+    document.addEventListener('click', (e) => {
+      const tb = e.target.closest('.qr-type-btn');
+      if (tb && tb.dataset.qrType) setQrTypeUI(tb.dataset.qrType);
+    });
+
+    $('qr-media-file')?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (qrNewType === 'video' && file.size > 3.5 * 1024 * 1024) {
+        showToast('⚠️ הסרטון גדול מדי לשמירה מקומית (עד 3.5MB) — מומלץ סרטון קצר או קישור');
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        qrPendingMediaData = String(reader.result || '');
+        const prev = $('qr-media-preview');
+        if (prev && qrPendingMediaData) {
+          prev.innerHTML = qrNewType === 'photo'
+            ? `<img src="${qrPendingMediaData}" alt="" class="max-h-32 object-contain" />`
+            : `<video src="${qrPendingMediaData}" controls playsinline class="max-h-32 w-full"></video>`;
+          prev.classList.remove('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
 
     $('btn-quick-replies')?.addEventListener('click', () => {
       const bar = $('quick-replies-bar');
@@ -9984,6 +10168,8 @@
       if (willOpen) renderQuickRepliesBar();
     });
     $('btn-manage-quick-replies')?.addEventListener('click', () => {
+      setQrTypeUI('text');
+      refreshQrTopicsDatalist();
       renderQuickRepliesManageList();
       $('modal-quick-replies')?.classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
@@ -9996,11 +10182,27 @@
       e.preventDefault();
       const inp = $('qr-new-input');
       const val = (inp?.value || '').trim();
-      if (!val) return;
+      const topicVal = ($('qr-topic-input')?.value || '').trim() || 'כללי';
+      const urlVal = ($('qr-media-url')?.value || '').trim();
+      let newItem = null;
+      if (qrNewType === 'text') {
+        if (!val) { showToast('הכנס טקסט לתגובה המהירה'); return; }
+        newItem = { type: 'text', text: val, topic: topicVal };
+      } else {
+        const mediaSrc = qrPendingMediaData || urlVal;
+        if (!mediaSrc) {
+          showToast(qrNewType === 'photo' ? 'בחר תמונה או הדבק קישור לתמונה' : 'בחר סרטון או הדבק קישור לסרטון');
+          return;
+        }
+        newItem = { type: qrNewType, text: val, mediaUrl: mediaSrc, topic: topicVal };
+      }
       const items = loadQuickReplies();
-      items.unshift(val);
-      saveQuickReplies(items);
+      items.unshift(newItem);
+      if (!saveQuickReplies(items)) return;
       inp.value = '';
+      qrActiveTopic = topicVal;
+      setQrTypeUI('text');
+      refreshQrTopicsDatalist(items);
       renderQuickRepliesManageList();
       renderQuickRepliesBar();
       showToast('תגובה מהירה נוספה! ⚡');
