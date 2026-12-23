@@ -1772,6 +1772,80 @@
     </div>
   </div>
 
+  <!-- MODAL: Official Permanent App Status Viewer -->
+  <div id="modal-app-status-viewer" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[140] flex items-center justify-center p-0 sm:p-4" dir="rtl">
+    <div id="oas-card" class="relative w-full h-full sm:max-w-sm sm:h-[88vh] sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col bg-gradient-to-br from-teal-700 via-emerald-700 to-slate-900 text-white select-none">
+      <!-- Progress Bars -->
+      <div id="oas-progress" class="flex items-center gap-1 px-3 pt-3 z-20"></div>
+      <!-- Header -->
+      <div class="flex items-center justify-between px-3.5 pt-2.5 pb-2 z-20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-white text-teal-700 font-black text-xs flex items-center justify-center ring-2 ring-amber-300 shadow flex-shrink-0">שק</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1">
+              <span class="text-xs font-extrabold truncate">שמירת קשר</span>
+              <i data-lucide="badge-check" class="w-3.5 h-3.5 text-amber-300 flex-shrink-0"></i>
+              <span id="oas-ver-pill" class="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full bg-white/20 text-white/95">v24</span>
+            </div>
+            <p class="text-[10.5px] text-white/80 truncate">סטטוס רשמי · קבוע באפליקציה</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" id="btn-oas-pause" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/35 flex items-center justify-center transition" title="השהה / המשך">
+            <i data-lucide="pause" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="btn-oas-close" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/35 flex items-center justify-center transition" title="סגור">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tap Zones for Prev / Next -->
+      <div class="relative flex-1 flex flex-col justify-center px-6 py-4 overflow-hidden">
+        <button type="button" id="btn-oas-prev-zone" class="absolute inset-y-0 right-0 w-1/3 z-10 cursor-pointer bg-transparent" aria-label="הקודם"></button>
+        <button type="button" id="btn-oas-next-zone" class="absolute inset-y-0 left-0 w-1/3 z-10 cursor-pointer bg-transparent" aria-label="הבא"></button>
+
+        <div class="relative z-0 text-center space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur text-[11px] font-extrabold">
+            <span id="oas-slide-badge"></span>
+          </div>
+          <div id="oas-slide-emoji" class="text-5xl drop-shadow-md"></div>
+          <h2 id="oas-slide-title" class="text-2xl font-black tracking-tight leading-snug"></h2>
+          <p id="oas-slide-sub" class="text-sm text-white/90 font-medium leading-relaxed"></p>
+          <ul id="oas-slide-bullets" class="text-right space-y-2 bg-black/20 backdrop-blur-sm rounded-2xl p-4 border border-white/15 text-xs font-semibold"></ul>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-4 pb-5 pt-2 z-20 flex items-center justify-between gap-2">
+        <span id="oas-counter" class="text-[11px] font-bold text-white/80"></span>
+        <button type="button" id="btn-oas-open-history" class="px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur text-xs font-extrabold flex items-center gap-1.5 transition">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          היסטוריית עדכונים גלויה
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Official App Status History -->
+  <div id="modal-app-status-history" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-[150] flex items-center justify-center p-4" dir="rtl">
+    <div class="w-full max-w-md max-h-[85vh] bg-white dark:bg-[#1a262e] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden flex flex-col">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-teal-700 to-emerald-600 text-white flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="history" class="w-5 h-5"></i>
+          <div>
+            <h3 class="text-sm font-extrabold leading-tight">היסטוריית סטטוס האפליקציה</h3>
+            <p id="oas-hist-sub" class="text-[10.5px] text-teal-100">גלויה לכולם · מתעדכנת אוטומטית</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-oas-history" class="p-1.5 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="oas-history-list" class="p-3.5 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
   <!-- MODAL: Schedule Message -->
   <div id="modal-schedule" class="hidden fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#1a262e] w-full max-w-md rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
@@ -5462,6 +5536,8 @@
           <span class="text-[10px] font-semibold text-slate-700 dark:text-slate-200 leading-tight text-center w-full">בחירת מיקום סטטוס</span>
         </button>` : '';
 
+      const officialAppStoryCard = (typeof buildOfficialAppStatusCardHtml === 'function') ? buildOfficialAppStatusCardHtml() : '';
+
       // Group all other statuses by owner (one icon per person/group/channel/topic with count badge!)
       const groupMap = new Map();
       list.forEach((st, idx) => {
@@ -5527,7 +5603,7 @@
             <span class="text-[11px] font-medium text-pink-700 dark:text-pink-300 truncate w-full text-center">${escapeHtml(tp.name)}</span>
           </button>`).join('') : '';
 
-      container.innerHTML = myStoryCard + addCard + emptyTopicsHtml + itemsHtml;
+      container.innerHTML = myStoryCard + addCard + officialAppStoryCard + emptyTopicsHtml + itemsHtml;
       lucide.createIcons();
     }
 
@@ -12130,6 +12206,309 @@
       setInterval(checkRecurringAndMidnight, 30000);
       paintWeekdayButtons();
       syncFreqControls();
+    })();
+
+  
+    // =====================================================
+    // OFFICIAL PERMANENT APP STATUS (AUTO-UPDATING + VISIBLE HISTORY)
+    // =====================================================
+    const APP_OFFICIAL_STATUS_VERSION = 'v24';
+    const APP_OFFICIAL_STATUS_SEEN_KEY = 'sk_app_status_seen_v1';
+    const APP_OFFICIAL_STATUS_SLIDES = [
+      {
+        id: 'app-welcome',
+        date: 'קבוע באפליקציה',
+        badge: 'סטטוס רשמי · קבוע',
+        emoji: '💚',
+        title: 'שמירת קשר — נשארים מחוברים תמיד',
+        sub: 'כאן תמצאו את כל מה שיש באפליקציה. הסטטוס הזה קבוע ומתעדכן אוטומטית בכל גרסה חדשה.',
+        grad: 'from-teal-700 via-emerald-700 to-slate-900',
+        bullets: [
+          'הודעות פרטיות, קבוצות וערוצים בעברית מלאה',
+          'היסטוריית עדכונים גלויה שפתוחה לכל המשתמשים',
+          'הטבעת נדלקת מחדש אוטומטית בכל עדכון חדש'
+        ]
+      },
+      {
+        id: 'upd-calendar-2026',
+        date: 'עדכון v21',
+        badge: 'חדש! ✨',
+        emoji: '📅',
+        title: 'לוח שנה עברי ולועזי אוטומטי',
+        sub: 'זמין עכשיו בתוך מסך ״כלים״ — מתעדכן אוטומטית כל יום בלי אינטרנט.',
+        grad: 'from-emerald-700 via-teal-600 to-cyan-800',
+        bullets: [
+          'תאריך עברי בגימטריה ולועזי בכל תא בלוח',
+          'הדגשת היום ושבתות + כפתור ״חזור להיום״',
+          'לחיצה על כל יום מאפשרת להוסיף תזכורת ישירות'
+        ]
+      },
+      {
+        id: 'upd-recurring-2026',
+        date: 'עדכון v21',
+        badge: 'חדש! 🔔',
+        emoji: '🔔',
+        title: 'תזכורות קבועות',
+        sub: 'כדי לא לשכוח דברים שחוזרים על עצמם — יומי, שבועי, חודשי או שנתי.',
+        grad: 'from-rose-600 via-orange-500 to-amber-600',
+        bullets: [
+          'בחירת ימים בשבוע, יום בחודש או תאריך קבוע',
+          'השהיה/הפעלה, עריכה ומחיקה בכל רגע',
+          'מסומן בנקודה בלוח השנה + התראה חיה בשעה שנקבעה'
+        ]
+      },
+      {
+        id: 'upd-nav-swipe-2026',
+        date: 'עדכון v18',
+        badge: 'חדש! 📱',
+        emoji: '📱',
+        title: 'סרגל ניווט תחתון והחלקה',
+        sub: 'מעבר חלק כמו בוואטסאפ בין צ׳אטים, כלים, חיפוש באינטרנט והגדרות פרופיל.',
+        grad: 'from-teal-800 via-cyan-700 to-slate-900',
+        bullets: [
+          'שורת הלוגו קבועה למעלה והסרגל קבוע למטה',
+          'החלקה ימינה/שמאלה על המסך מחליפה לשונית',
+          'יציאה מכלי מחזירה אוטומטית למסך ״כלים״'
+        ]
+      },
+      {
+        id: 'upd-qr-links-2026',
+        date: 'עודכן!',
+        badge: 'שודרג ⚡',
+        emoji: '⚡',
+        title: 'תגובה מהירה, קישורים וכוכבים',
+        sub: 'מקצרים זמן בהודעות ושומרים את מה שחשוב.',
+        grad: 'from-amber-600 via-orange-600 to-rose-700',
+        bullets: [
+          'הקלדת / בצ׳אט פותחת תגובות מהירות (טקסט, תמונה או סרטון)',
+          'קישור קצר בשם הנושא + קישור לצ׳אט פרטי',
+          'סימון הודעות בכוכבים למציאה מיידית'
+        ]
+      },
+      {
+        id: 'feat-stories-2026',
+        date: 'באפליקציה',
+        badge: 'סטטוסים 💫',
+        emoji: '💫',
+        title: 'סטטוסים מאוחדים, נושאים וצפיות',
+        sub: 'כל הסטטוסים של כל איש קשר מרוכזים באייקון אחד עם מונה.',
+        grad: 'from-violet-700 via-purple-700 to-indigo-900',
+        bullets: [
+          'טבעת סטטוס, שם מלא של איש הקשר ושעה חכמה',
+          'מונה צפיות ורשימת מי צפה בסטטוס שלך',
+          'סטטוסים גם בקבוצות, בערוצים ובנושאים אישיים'
+        ]
+      },
+      {
+        id: 'feat-web-search-2026',
+        date: 'באפליקציה',
+        badge: 'חיפוש 🌐',
+        emoji: '🌐',
+        title: 'חיפוש באינטרנט ושליחה לצ׳אט',
+        sub: 'מחפשים תמונות, מקומות וערכים ושולחים ישירות לשיחה.',
+        grad: 'from-sky-700 via-blue-700 to-indigo-900',
+        bullets: [
+          'לשונית ייעודית בסרגל התחתון',
+          'שליחה כתמונה או ככרטיס קישור מעוצב',
+          'עובד חי גם בשיחות Firebase'
+        ]
+      },
+      {
+        id: 'feat-hidden-2026',
+        date: 'באפליקציה',
+        badge: 'פרטיות 🔒',
+        emoji: '🔒',
+        title: 'צ׳אטים וסטטוסים מוסתרים ונעולים',
+        sub: 'שומרים על פרטיות מלאה כמו בוואטסאפ.',
+        grad: 'from-slate-800 via-slate-700 to-zinc-900',
+        bullets: [
+          'הסתרת שיחות וסטטוסים מאזור הציבורי',
+          'נעילה אופציונלית עם קוד PIN של 4–6 ספרות',
+          'נגיש רק דרך האזור המוסתר'
+        ]
+      }
+    ];
+
+    function getSeenAppStatusIds() {
+      try {
+        const raw = localStorage.getItem(APP_OFFICIAL_STATUS_SEEN_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch (e) { return new Set(); }
+    }
+    function markAppStatusSlideSeen(slideId) {
+      const s = getSeenAppStatusIds();
+      s.add(slideId);
+      try { localStorage.setItem(APP_OFFICIAL_STATUS_SEEN_KEY, JSON.stringify(Array.from(s))); } catch (e) {}
+    }
+    function getOfficialUnseenCount() {
+      const seen = getSeenAppStatusIds();
+      return APP_OFFICIAL_STATUS_SLIDES.filter(sl => !seen.has(sl.id)).length;
+    }
+
+    function buildOfficialAppStatusCardHtml() {
+      if (state.filter !== 'all') return '';
+      const unseen = getOfficialUnseenCount();
+      const ringCls = unseen > 0
+        ? 'bg-gradient-to-tr from-emerald-500 via-teal-400 to-amber-400 shadow-md'
+        : 'story-ring-seen';
+      const badgeText = unseen > 0 ? unseen : APP_OFFICIAL_STATUS_SLIDES.length;
+      const badgeColor = unseen > 0 ? 'bg-amber-500 text-white' : 'bg-slate-900/80 text-white';
+      return `
+        <button type="button" data-action="open-official-app-status" class="flex flex-col items-center gap-1 flex-shrink-0 w-[84px] group" title="סטטוס רשמי של שמירת קשר">
+          <div class="w-14 h-14 rounded-full p-[2.5px] ${ringCls} relative transition group-hover:scale-105">
+            <div class="w-full h-full rounded-full bg-white dark:bg-[#0f191f] p-[2px]">
+              <div class="w-full h-full rounded-full bg-gradient-to-br from-teal-600 via-emerald-600 to-amber-400 flex items-center justify-center text-white font-black text-xs shadow-inner">
+                שק
+              </div>
+            </div>
+            <span class="w-4 h-4 rounded-full bg-teal-600 text-white flex items-center justify-center absolute -bottom-0.5 -left-0.5 ring-2 ring-white dark:ring-[#0f191f] shadow">
+              <i data-lucide="badge-check" class="w-3 h-3"></i>
+            </span>
+            <span class="min-w-[18px] h-[18px] px-1 rounded-full ${badgeColor} text-[10px] font-extrabold flex items-center justify-center absolute -top-0.5 -right-0.5 ring-2 ring-white dark:ring-[#0f191f] shadow">${badgeText}</span>
+          </div>
+          <span class="text-[10px] font-extrabold text-teal-700 dark:text-teal-300 leading-tight text-center w-full block">סטטוס אפליקציה</span>
+          <span class="text-[9.5px] font-semibold text-slate-500 dark:text-slate-400 leading-none text-center w-full block -mt-0.5">שמירת קשר</span>
+        </button>`;
+    }
+
+    (function setupOfficialAppStatus() {
+      let oasIdx = 0;
+      let oasPaused = false;
+      let oasTimer = null;
+      let oasElapsed = 0;
+      const SLIDE_MS = 6000;
+
+      function stopOasTimer() {
+        if (oasTimer) { clearInterval(oasTimer); oasTimer = null; }
+      }
+
+      function renderOasProgress() {
+        const bar = $('oas-progress');
+        if (!bar) return;
+        bar.innerHTML = APP_OFFICIAL_STATUS_SLIDES.map((_, i) => {
+          const pct = i < oasIdx ? 100 : (i === oasIdx ? Math.min(100, (oasElapsed / SLIDE_MS) * 100) : 0);
+          return `<div class="h-1 flex-1 rounded-full bg-white/30 overflow-hidden"><div class="h-full bg-white rounded-full" style="width:${pct}%"></div></div>`;
+        }).join('');
+      }
+
+      function startOasTimer() {
+        stopOasTimer();
+        oasTimer = setInterval(() => {
+          if (oasPaused) return;
+          oasElapsed += 100;
+          if (oasElapsed >= SLIDE_MS) {
+            if (oasIdx < APP_OFFICIAL_STATUS_SLIDES.length - 1) {
+              oasIdx += 1;
+              oasElapsed = 0;
+              renderOasSlide();
+            } else {
+              closeOasViewer();
+            }
+            return;
+          }
+          renderOasProgress();
+        }, 100);
+      }
+
+      function renderOasSlide() {
+        const sl = APP_OFFICIAL_STATUS_SLIDES[oasIdx];
+        if (!sl) return;
+        markAppStatusSlideSeen(sl.id);
+        const card = $('oas-card');
+        if (card) card.className = `relative w-full h-full sm:max-w-sm sm:h-[88vh] sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col bg-gradient-to-br ${sl.grad} text-white select-none`;
+        if ($('oas-ver-pill')) $('oas-ver-pill').textContent = APP_OFFICIAL_STATUS_VERSION;
+        if ($('oas-slide-badge')) $('oas-slide-badge').textContent = `${sl.badge} · ${sl.date}`;
+        if ($('oas-slide-emoji')) $('oas-slide-emoji').textContent = sl.emoji;
+        if ($('oas-slide-title')) $('oas-slide-title').textContent = sl.title;
+        if ($('oas-slide-sub')) $('oas-slide-sub').textContent = sl.sub;
+        if ($('oas-counter')) $('oas-counter').textContent = `${oasIdx + 1} / ${APP_OFFICIAL_STATUS_SLIDES.length}`;
+        const ul = $('oas-slide-bullets');
+        if (ul) ul.innerHTML = (sl.bullets || []).map(b => `<li class="flex items-start gap-2"><span class="text-amber-300 mt-0.5">✓</span><span>${escapeHtml(b)}</span></li>`).join('');
+        renderOasProgress();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openOasViewer(startIndex) {
+        const seen = getSeenAppStatusIds();
+        if (typeof startIndex === 'number') {
+          oasIdx = Math.max(0, Math.min(startIndex, APP_OFFICIAL_STATUS_SLIDES.length - 1));
+        } else {
+          const firstUnseen = APP_OFFICIAL_STATUS_SLIDES.findIndex(sl => !seen.has(sl.id));
+          oasIdx = firstUnseen !== -1 ? firstUnseen : 0;
+        }
+        oasElapsed = 0;
+        oasPaused = false;
+        $('modal-app-status-viewer')?.classList.remove('hidden');
+        renderOasSlide();
+        startOasTimer();
+      }
+
+      function closeOasViewer() {
+        stopOasTimer();
+        $('modal-app-status-viewer')?.classList.add('hidden');
+        if (typeof renderStoriesStrip === 'function') renderStoriesStrip();
+      }
+
+      function openOasHistory() {
+        oasPaused = true;
+        const list = $('oas-history-list');
+        const sub = $('oas-hist-sub');
+        if (sub) sub.textContent = `גרסה נוכחית: ${APP_OFFICIAL_STATUS_VERSION} · ${APP_OFFICIAL_STATUS_SLIDES.length} עדכונים גלויים`;
+        if (list) {
+          list.innerHTML = APP_OFFICIAL_STATUS_SLIDES.map((sl, i) => `
+            <button type="button" data-oas-jump="${i}" class="w-full text-right p-3 rounded-2xl bg-slate-50 dark:bg-[#24323b] hover:bg-teal-50 dark:hover:bg-teal-900/30 border border-slate-200/80 dark:border-slate-700/60 flex items-start gap-2.5 transition">
+              <span class="text-xl flex-shrink-0">${sl.emoji}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(sl.title)}</p>
+                  <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 flex-shrink-0">${escapeHtml(sl.date)}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(sl.sub)}</p>
+              </div>
+            </button>
+          `).join('');
+        }
+        $('modal-app-status-history')?.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-action="open-official-app-status"]')) {
+          openOasViewer();
+        }
+        const jumpBtn = e.target.closest('[data-oas-jump]');
+        if (jumpBtn) {
+          $('modal-app-status-history')?.classList.add('hidden');
+          openOasViewer(Number(jumpBtn.dataset.oasJump));
+        }
+      });
+
+      $('btn-oas-close')?.addEventListener('click', closeOasViewer);
+      $('btn-oas-pause')?.addEventListener('click', () => {
+        oasPaused = !oasPaused;
+        const btn = $('btn-oas-pause');
+        if (btn) btn.innerHTML = `<i data-lucide="${oasPaused ? 'play' : 'pause'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      });
+      $('btn-oas-prev-zone')?.addEventListener('click', () => {
+        if (oasIdx > 0) { oasIdx -= 1; oasElapsed = 0; renderOasSlide(); }
+      });
+      $('btn-oas-next-zone')?.addEventListener('click', () => {
+        if (oasIdx < APP_OFFICIAL_STATUS_SLIDES.length - 1) { oasIdx += 1; oasElapsed = 0; renderOasSlide(); }
+        else closeOasViewer();
+      });
+      $('btn-oas-open-history')?.addEventListener('click', openOasHistory);
+      $('btn-close-oas-history')?.addEventListener('click', () => {
+        $('modal-app-status-history')?.classList.add('hidden');
+        oasPaused = false;
+      });
+      $('modal-app-status-history')?.addEventListener('click', (e) => {
+        if (e.target === $('modal-app-status-history')) {
+          $('modal-app-status-history')?.classList.add('hidden');
+          oasPaused = false;
+        }
+      });
     })();
 
   </script>
