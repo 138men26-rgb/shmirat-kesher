@@ -852,6 +852,9 @@
             <button id="btn-schedule-msg" title="תזמן הודעה / תוכן" class="p-2.5 rounded-full text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 transition flex-shrink-0">
               <i data-lucide="calendar-clock" class="w-5 h-5"></i>
             </button>
+            <button type="button" id="btn-toggle-view-once" title="צפייה חד פעמית (כמו בוואטסאפ)" class="p-2.5 rounded-full text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition flex-shrink-0 relative">
+              <span class="w-5 h-5 rounded-full border-[1.8px] border-current flex items-center justify-center text-[10px] font-black leading-none">1</span>
+            </button>
             <div class="flex-1 bg-slate-100 dark:bg-[#24323b] rounded-2xl px-4 py-2 flex items-center">
               <textarea
                 id="message-input"
@@ -1843,6 +1846,28 @@
         </button>
       </div>
       <div id="oas-history-list" class="p-3.5 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: View-Once Media / Message Viewer -->
+  <div id="modal-view-once" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[160] flex items-center justify-center p-4" dir="rtl">
+    <div class="w-full max-w-sm bg-[#111b21] text-white rounded-3xl shadow-2xl border border-slate-700/70 overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-4 py-3 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-6 h-6 rounded-full border-2 border-emerald-400 text-emerald-300 text-xs font-black flex items-center justify-center flex-shrink-0">1</span>
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold truncate">צפייה חד פעמית</p>
+            <p id="vo-meta" class="text-[10.5px] text-slate-400 truncate"></p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-view-once" class="p-1.5 rounded-full hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="vo-body" class="p-4 flex-1 overflow-y-auto flex flex-col items-center justify-center gap-3 text-center"></div>
+      <div class="px-4 py-3 bg-slate-900/90 border-t border-slate-800 text-center text-[11px] text-emerald-300 font-semibold">
+        לאחר הסגירה ההודעה תינעל ולא תוכל להיפתח שוב
+      </div>
     </div>
   </div>
 
@@ -4272,6 +4297,7 @@
         reactions: {},
         replyTo: replyToMsg ? replyToMsg.id : null,
         ...payload,
+        ...(window.__skViewOnceActive ? { viewOnce: true, viewOnceOpened: false } : {}),
       };
       chat.messages.push(msg);
       replyToMsg = null;
@@ -5603,7 +5629,7 @@
             <span class="text-[11px] font-medium text-pink-700 dark:text-pink-300 truncate w-full text-center">${escapeHtml(tp.name)}</span>
           </button>`).join('') : '';
 
-      container.innerHTML = myStoryCard + addCard + officialAppStoryCard + emptyTopicsHtml + itemsHtml;
+      container.innerHTML = officialAppStoryCard + myStoryCard + addCard + emptyTopicsHtml + itemsHtml;
       lucide.createIcons();
     }
 
@@ -9152,6 +9178,8 @@
                   responses: d.responses || undefined,
                   textColor: d.textColor || undefined,
                   bgColor: d.bgColor || undefined,
+                  viewOnce: !!d.viewOnce,
+                  viewOnceOpened: !!d.viewOnceOpened,
                   time: d.time || nowTime(),
                   dateLabel: d.dateLabel || 'היום',
                   read: true,
@@ -9443,6 +9471,7 @@
       if (msg.responses) cleanMsg.responses = msg.responses;
       if (msg.textColor) cleanMsg.textColor = msg.textColor;
       if (msg.bgColor) cleanMsg.bgColor = msg.bgColor;
+      if (msg.viewOnce) { cleanMsg.viewOnce = true; cleanMsg.viewOnceOpened = !!msg.viewOnceOpened; }
 
       const names = {};
       names[myPhone] = myName;
@@ -12212,7 +12241,7 @@
     // =====================================================
     // OFFICIAL PERMANENT APP STATUS (AUTO-UPDATING + VISIBLE HISTORY)
     // =====================================================
-    var APP_OFFICIAL_STATUS_VERSION = 'v26';
+    var APP_OFFICIAL_STATUS_VERSION = 'v28';
     var APP_OFFICIAL_STATUS_SEEN_KEY = 'sk_app_status_seen_v1';
     var APP_OFFICIAL_STATUS_SLIDES = [
       {
@@ -12349,7 +12378,7 @@
     }
 
     function buildOfficialAppStatusCardHtml() {
-      if (typeof state === 'undefined' || state.filter !== 'all') return '';
+      if (typeof state === 'undefined') return '';
       if (!Array.isArray(APP_OFFICIAL_STATUS_SLIDES) || !APP_OFFICIAL_STATUS_SLIDES.length) return '';
       const unseen = getOfficialUnseenCount();
       const ringCls = unseen > 0
@@ -12513,6 +12542,180 @@
         }
       });
       if (typeof renderStoriesStrip === 'function') renderStoriesStrip();
+    })();
+
+  
+    // =====================================================
+    // VIEW-ONCE (1) MESSAGES & MEDIA (WHATSAPP-STYLE)
+    // =====================================================
+    (function setupViewOnceFeature() {
+      window.__skViewOnceActive = false;
+
+      function syncViewOnceButton() {
+        const btn = $('btn-toggle-view-once');
+        if (!btn) return;
+        if (window.__skViewOnceActive) {
+          btn.className = 'p-2.5 rounded-full bg-emerald-600 text-white shadow-sm transition flex-shrink-0 relative';
+          btn.title = 'צפייה חד פעמית פעילה (לחץ לביטול)';
+        } else {
+          btn.className = 'p-2.5 rounded-full text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition flex-shrink-0 relative';
+          btn.title = 'צפייה חד פעמית (כמו בוואטסאפ)';
+        }
+      }
+
+      $('btn-toggle-view-once')?.addEventListener('click', () => {
+        window.__skViewOnceActive = !window.__skViewOnceActive;
+        syncViewOnceButton();
+        if (typeof showToast === 'function') {
+          showToast(window.__skViewOnceActive ? 'צפייה חד פעמית פעילה להודעה הבאה (1)' : 'צפייה חד פעמית בוטלה');
+        }
+      });
+
+      // Reset view-once toggle after sending a message
+      const origSendMessage = window.sendMessage;
+      if (typeof origSendMessage === 'function') {
+        window.sendMessage = function(payload) {
+          const wasVo = !!window.__skViewOnceActive;
+          const res = origSendMessage.apply(this, arguments);
+          if (wasVo) {
+            window.__skViewOnceActive = false;
+            syncViewOnceButton();
+          }
+          return res;
+        };
+      }
+
+      function getViewOnceLabel(m) {
+        if (m.type === 'photo' || m.type === 'image') return 'תמונה חד-פעמית';
+        if (m.type === 'video') return 'סרטון חד-פעמי';
+        if (m.type === 'audio' || m.type === 'voice') return 'הודעה קולית חד-פעמית';
+        return 'הודעה חד-פעמית';
+      }
+
+      function decorateViewOnceBubbles() {
+        const chat = (typeof getActiveChat === 'function') ? getActiveChat() : null;
+        if (!chat || !Array.isArray(chat.messages)) return;
+        const container = $('messages-container');
+        if (!container) return;
+
+        chat.messages.forEach(m => {
+          if (!m || !m.viewOnce) return;
+          const row = container.querySelector(`[data-msg-id="${CSS.escape(m.id)}"]`) || container.querySelector(`[data-id="${CSS.escape(m.id)}"]`);
+          if (!row) return;
+          const bubble = row.querySelector('.msg-bubble') || row.querySelector('[class*="rounded-2xl"]') || row;
+          if (!bubble || bubble.dataset.voDecorated === '1') return;
+          bubble.dataset.voDecorated = '1';
+
+          const isMe = m.sender === 'me';
+          const opened = !!m.viewOnceOpened;
+          const label = getViewOnceLabel(m);
+
+          if (opened) {
+            bubble.innerHTML = `
+              <div class="flex items-center gap-2.5 px-1 py-0.5 opacity-80 select-none">
+                <span class="w-6 h-6 rounded-full border border-dashed border-slate-400 flex items-center justify-center text-[11px] font-black">1</span>
+                <span class="text-xs font-bold italic">נפתח</span>
+              </div>
+              <div class="text-[10px] opacity-65 mt-1 flex items-center justify-end gap-1"><span>${escapeHtml(m.time || '')}</span></div>
+            `;
+          } else if (isMe) {
+            bubble.innerHTML = `
+              <div class="flex items-center gap-2.5 px-1 py-0.5 select-none">
+                <span class="w-6 h-6 rounded-full border-2 border-emerald-200 flex items-center justify-center text-[11px] font-black">1</span>
+                <span class="text-xs font-extrabold">${escapeHtml(label)} · נשלח</span>
+              </div>
+              <div class="text-[10px] opacity-75 mt-1 flex items-center justify-end gap-1"><span>${escapeHtml(m.time || '')}</span></div>
+            `;
+          } else {
+            bubble.innerHTML = `
+              <button type="button" data-open-view-once="${escapeHtml(m.id)}" class="flex items-center gap-2.5 px-1 py-0.5 text-right w-full cursor-pointer">
+                <span class="w-7 h-7 rounded-full border-2 border-emerald-500 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-xs font-black flex-shrink-0">1</span>
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold">${escapeHtml(label)}</p>
+                  <p class="text-[10.5px] opacity-75">לחץ לפתיחה חד-פעמית</p>
+                </div>
+              </button>
+              <div class="text-[10px] opacity-65 mt-1 flex items-center justify-end gap-1"><span>${escapeHtml(m.time || '')}</span></div>
+            `;
+          }
+        });
+      }
+
+      let activeVoMsg = null;
+      let activeVoChat = null;
+
+      function openViewOnceModal(chat, m) {
+        activeVoChat = chat;
+        activeVoMsg = m;
+        const meta = $('vo-meta');
+        const body = $('vo-body');
+        if (meta) meta.textContent = `${chat.name || ''} · ${getViewOnceLabel(m)}`;
+        if (body) {
+          const mediaSrc = m.mediaUrl || m.image || m.audioUrl || '';
+          if ((m.type === 'photo' || m.type === 'image') && mediaSrc) {
+            body.innerHTML = `<img src="${mediaSrc}" alt="" class="max-h-[56vh] w-auto rounded-2xl object-contain shadow-lg" />${m.caption ? `<p class="text-xs text-slate-200 mt-2">${escapeHtml(m.caption)}</p>` : ''}`;
+          } else if (m.type === 'video' && mediaSrc) {
+            body.innerHTML = `<video src="${mediaSrc}" controls autoplay playsinline class="max-h-[56vh] w-full rounded-2xl bg-black"></video>${m.caption ? `<p class="text-xs text-slate-200 mt-2">${escapeHtml(m.caption)}</p>` : ''}`;
+          } else if ((m.type === 'audio' || m.type === 'voice') && mediaSrc) {
+            body.innerHTML = `<div class="p-4 rounded-2xl bg-slate-800 w-full space-y-2"><p class="text-xs font-bold text-emerald-300">הודעה קולית חד-פעמית</p><audio src="${mediaSrc}" controls autoplay class="w-full"></audio></div>`;
+          } else {
+            body.innerHTML = `<div class="p-5 rounded-2xl bg-slate-800/90 border border-slate-700 w-full text-sm leading-relaxed whitespace-pre-wrap">${escapeHtml(m.text || m.caption || '')}</div>`;
+          }
+        }
+        $('modal-view-once')?.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeViewOnceModal() {
+        const body = $('vo-body');
+        if (body) body.innerHTML = '';
+        $('modal-view-once')?.classList.add('hidden');
+        if (activeVoMsg && activeVoChat) {
+          activeVoMsg.viewOnceOpened = true;
+          // Clear heavy media payload after opening
+          delete activeVoMsg.mediaUrl;
+          delete activeVoMsg.image;
+          delete activeVoMsg.audioUrl;
+          if (activeVoChat.isLiveDM && typeof initFirebase === 'function') {
+            const db = initFirebase();
+            if (db) {
+              db.collection('chats').doc(activeVoChat.id).collection('messages').doc(activeVoMsg.id).set({
+                viewOnce: true,
+                viewOnceOpened: true,
+                text: '',
+                caption: ''
+              }, { merge: true }).catch(() => {});
+            }
+          }
+          if (typeof saveState === 'function') saveState();
+          if (typeof renderActiveChat === 'function') renderActiveChat();
+        }
+        activeVoMsg = null;
+        activeVoChat = null;
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-view-once]');
+        if (!btn) return;
+        const msgId = btn.dataset.openViewOnce;
+        const chat = (typeof getActiveChat === 'function') ? getActiveChat() : null;
+        if (!chat || !Array.isArray(chat.messages)) return;
+        const m = chat.messages.find(x => x.id === msgId);
+        if (!m || m.viewOnceOpened) return;
+        openViewOnceModal(chat, m);
+      });
+
+      $('btn-close-view-once')?.addEventListener('click', closeViewOnceModal);
+      $('modal-view-once')?.addEventListener('click', (e) => {
+        if (e.target === $('modal-view-once')) closeViewOnceModal();
+      });
+
+      const msgsEl = $('messages-container');
+      if (msgsEl) {
+        const obs = new MutationObserver(() => decorateViewOnceBubbles());
+        obs.observe(msgsEl, { childList: true, subtree: true });
+      }
+      syncViewOnceButton();
     })();
 
   </script>
