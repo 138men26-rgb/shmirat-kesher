@@ -12212,9 +12212,9 @@
     // =====================================================
     // OFFICIAL PERMANENT APP STATUS (AUTO-UPDATING + VISIBLE HISTORY)
     // =====================================================
-    const APP_OFFICIAL_STATUS_VERSION = 'v24';
-    const APP_OFFICIAL_STATUS_SEEN_KEY = 'sk_app_status_seen_v1';
-    const APP_OFFICIAL_STATUS_SLIDES = [
+    var APP_OFFICIAL_STATUS_VERSION = 'v26';
+    var APP_OFFICIAL_STATUS_SEEN_KEY = 'sk_app_status_seen_v1';
+    var APP_OFFICIAL_STATUS_SLIDES = [
       {
         id: 'app-welcome',
         date: 'קבוע באפליקציה',
@@ -12330,6 +12330,7 @@
     ];
 
     function getSeenAppStatusIds() {
+      if (!APP_OFFICIAL_STATUS_SEEN_KEY) return new Set();
       try {
         const raw = localStorage.getItem(APP_OFFICIAL_STATUS_SEEN_KEY);
         const arr = raw ? JSON.parse(raw) : [];
@@ -12342,12 +12343,14 @@
       try { localStorage.setItem(APP_OFFICIAL_STATUS_SEEN_KEY, JSON.stringify(Array.from(s))); } catch (e) {}
     }
     function getOfficialUnseenCount() {
+      if (!Array.isArray(APP_OFFICIAL_STATUS_SLIDES)) return 0;
       const seen = getSeenAppStatusIds();
       return APP_OFFICIAL_STATUS_SLIDES.filter(sl => !seen.has(sl.id)).length;
     }
 
     function buildOfficialAppStatusCardHtml() {
-      if (state.filter !== 'all') return '';
+      if (typeof state === 'undefined' || state.filter !== 'all') return '';
+      if (!Array.isArray(APP_OFFICIAL_STATUS_SLIDES) || !APP_OFFICIAL_STATUS_SLIDES.length) return '';
       const unseen = getOfficialUnseenCount();
       const ringCls = unseen > 0
         ? 'bg-gradient-to-tr from-emerald-500 via-teal-400 to-amber-400 shadow-md'
@@ -12509,6 +12512,7 @@
           oasPaused = false;
         }
       });
+      if (typeof renderStoriesStrip === 'function') renderStoriesStrip();
     })();
 
   </script>
