@@ -603,9 +603,6 @@
                 <div id="active-avatar-ring" class="rounded-full transition-all">
                   <div id="active-avatar" class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0 relative shadow-sm"></div>
                 </div>
-                <button type="button" id="btn-chat-add-story" title="הוסף סטטוס" class="absolute -bottom-0.5 -left-0.5 w-5 h-5 rounded-full bg-teal-600 hover:bg-teal-700 text-white border-2 border-white dark:border-[#1f2c34] flex items-center justify-center shadow-sm active:scale-90 transition z-10">
-                  <i data-lucide="plus" class="w-3 h-3 stroke-[3]"></i>
-                </button>
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
@@ -1090,7 +1087,7 @@
       <div class="flex items-center justify-between px-4 py-3.5 bg-gradient-to-l from-teal-600 to-emerald-600 text-white">
         <h3 class="text-sm font-bold flex items-center gap-2">
           <i data-lucide="phone-call" class="w-4 h-4"></i>
-          חיוג והודעה למספר טלפון
+          חיוג למספר טלפון
         </h3>
         <button type="button" id="btn-close-dialer" class="p-1.5 rounded-full hover:bg-white/20 transition">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -1098,7 +1095,7 @@
       </div>
       <div class="p-4 space-y-3 overflow-y-auto">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">הזן מספר טלפון לחיוג או לשליחת הודעה</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">הזן מספר טלפון לחיוג</label>
           <div class="flex items-center gap-2">
             <span class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-[#24323b] text-xs font-bold text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 flex-shrink-0">🇮🇱 +972</span>
             <input id="dialer-phone-input" type="tel" inputmode="tel" placeholder="050-123-4567" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#24323b] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 select-text" />
@@ -1109,14 +1106,6 @@
           <button type="button" id="btn-dialer-tel" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5 transition">
             <i data-lucide="phone-outgoing" class="w-4 h-4"></i>
             חייג בטלפון
-          </button>
-          <button type="button" id="btn-dialer-sms" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="message-square" class="w-4 h-4"></i>
-            שלח SMS
-          </button>
-          <button type="button" id="btn-dialer-msg-app" class="py-2.5 rounded-xl bg-gradient-to-l from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="send" class="w-4 h-4 -scale-x-100"></i>
-            הודעה באפליקציה
           </button>
           <button type="button" id="btn-dialer-inapp" class="py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold shadow flex items-center justify-center gap-1.5 transition">
             <i data-lucide="video" class="w-4 h-4"></i>
@@ -1624,6 +1613,161 @@
           <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">קישור קצר</span>
           <span class="text-[10px] text-indigo-700 dark:text-indigo-300">קישור נקי / צ׳אט פרטי</span>
         </button>
+        <button type="button" id="btn-tools-calendar" class="flex flex-col items-center gap-1.5 p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/80 border border-emerald-200/80 dark:border-emerald-800/60 transition active:scale-95">
+          <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm"><i data-lucide="calendar-days" class="w-5 h-5"></i></span>
+          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">לוח שנה עברי</span>
+          <span class="text-[10px] text-emerald-700 dark:text-emerald-300">עברי ולועזי אוטומטי</span>
+        </button>
+        <button type="button" id="btn-tools-recurring" class="flex flex-col items-center gap-1.5 p-3.5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100/80 border border-rose-200/80 dark:border-rose-800/60 transition active:scale-95">
+          <span class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center shadow-sm"><i data-lucide="bell-ring" class="w-5 h-5"></i></span>
+          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100">תזכורות קבועות</span>
+          <span class="text-[10px] text-rose-700 dark:text-rose-300">יומי / שבועי / חודשי</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Hebrew & Gregorian Auto-Updating Calendar -->
+  <div id="modal-calendar" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[105] flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-[#1a262e] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden max-h-[90vh] flex flex-col" dir="rtl">
+      <div class="px-4 py-3 bg-gradient-to-l from-emerald-600 to-teal-600 text-white flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="calendar-days" class="w-5 h-5"></i>
+          <div>
+            <h3 class="text-sm font-extrabold leading-tight">לוח שנה עברי ולועזי</h3>
+            <p class="text-[10.5px] text-emerald-100">מתעדכן אוטומטית כל יום</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-calendar" class="p-1.5 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-3.5 overflow-y-auto space-y-3">
+        <!-- Today Banner -->
+        <div class="rounded-2xl bg-gradient-to-l from-emerald-50 to-teal-50 dark:from-emerald-950/50 dark:to-teal-950/40 border border-emerald-200/80 dark:border-emerald-800/60 p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300">היום</p>
+            <p id="cal-today-hebrew" class="text-sm font-extrabold text-slate-900 dark:text-slate-100 truncate"></p>
+            <p id="cal-today-greg" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400"></p>
+          </div>
+          <button type="button" id="btn-cal-go-today" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-bold shadow-sm flex-shrink-0 transition">
+            חזור להיום
+          </button>
+        </div>
+        <!-- Month Nav -->
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="btn-cal-prev" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#24323b] hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition" title="חודש קודם">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <div class="text-center min-w-0">
+            <p id="cal-month-greg" class="text-sm font-extrabold text-slate-800 dark:text-slate-100"></p>
+            <p id="cal-month-heb" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"></p>
+          </div>
+          <button type="button" id="btn-cal-next" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#24323b] hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center transition" title="חודש הבא">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold text-slate-500 dark:text-slate-400">
+          <div>א׳</div><div>ב׳</div><div>ג׳</div><div>ד׳</div><div>ה׳</div><div>ו׳</div><div class="text-emerald-700 dark:text-emerald-400">ש׳</div>
+        </div>
+        <!-- Days Grid -->
+        <div id="cal-days-grid" class="grid grid-cols-7 gap-1"></div>
+        <!-- Selected Day Details -->
+        <div id="cal-selected-box" class="rounded-2xl bg-slate-50 dark:bg-[#24323b] border border-slate-200/80 dark:border-slate-700/60 p-3 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p id="cal-sel-heb" class="text-xs font-extrabold text-slate-800 dark:text-slate-100"></p>
+              <p id="cal-sel-greg" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+            </div>
+            <button type="button" id="btn-cal-add-reminder" class="px-2.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-[11px] font-bold flex items-center gap-1 flex-shrink-0 shadow-sm transition">
+              <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i>
+              הוסף תזכורת
+            </button>
+          </div>
+          <div id="cal-sel-reminders" class="space-y-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Recurring Reminders -->
+  <div id="modal-recurring-reminders" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[105] flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-md bg-white dark:bg-[#1a262e] rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden max-h-[90vh] flex flex-col" dir="rtl">
+      <div class="px-4 py-3 bg-gradient-to-l from-rose-500 to-orange-500 text-white flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          <div>
+            <h3 class="text-sm font-extrabold leading-tight">תזכורות קבועות</h3>
+            <p class="text-[10.5px] text-rose-100">לא שוכחים דברים שחוזרים על עצמם</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-recurring" class="p-1.5 rounded-full hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-3.5 overflow-y-auto space-y-3.5">
+        <form id="form-recurring-reminder" class="rounded-2xl bg-slate-50 dark:bg-[#24323b] border border-slate-200/80 dark:border-slate-700/60 p-3 space-y-2.5">
+          <input type="hidden" id="rec-edit-id" value="" />
+          <div>
+            <label for="rec-title-input" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">על מה להזכיר?</label>
+            <input id="rec-title-input" type="text" required placeholder="לדוגמה: לקחת תרופה, שיחה עם אמא..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1a262e] border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400 select-text" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="rec-freq-select" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">תדירות</label>
+              <select id="rec-freq-select" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#1a262e] border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400">
+                <option value="daily">כל יום (יומי)</option>
+                <option value="weekly">כל שבוע (שבועי)</option>
+                <option value="monthly">כל חודש (חודשי)</option>
+                <option value="yearly">כל שנה (שנתי)</option>
+                <option value="once">פעם אחת (תאריך)</option>
+              </select>
+            </div>
+            <div>
+              <label for="rec-time-input" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">שעה</label>
+              <input id="rec-time-input" type="time" value="09:00" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-[#1a262e] border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            </div>
+          </div>
+          <!-- Weekly days selector -->
+          <div id="rec-weekly-wrap" class="hidden">
+            <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">באיזה ימים?</label>
+            <div class="grid grid-cols-7 gap-1" id="rec-weekdays-picker">
+              <button type="button" data-wd="0" class="rec-wd-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#1a262e] text-slate-600 dark:text-slate-300">א׳</button>
+              <button type="button" data-wd="1" class="rec-wd-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#1a262e] text-slate-600 dark:text-slate-300">ב׳</button>
+              <button type="button" data-wd="2" class="rec-wd-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#1a262e] text-slate-600 dark:text-slate-300">ג׳</button>
+              <button type="button" data-wd="3" class="rec-wd-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#1a262e] text-slate-600 dark:text-slate-300">ד׳</button>
+              <button type="button" data-wd="4" class="rec-wd-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#1a262e] text-slate-600 dark:text-slate-300">ה׳</button>
+              <button type="button" data-wd="5" class="rec-wd-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#1a262e] text-slate-600 dark:text-slate-300">ו׳</button>
+              <button type="button" data-wd="6" class="rec-wd-btn py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-600 bg-white dark:bg-[#1a262e] text-slate-600 dark:text-slate-300">ש׳</button>
+            </div>
+          </div>
+          <!-- Monthly day selector -->
+          <div id="rec-monthly-wrap" class="hidden">
+            <label for="rec-monthday-input" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">באיזה יום בחודש?</label>
+            <input id="rec-monthday-input" type="number" min="1" max="31" value="1" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1a262e] border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          </div>
+          <!-- Date selector (yearly / once) -->
+          <div id="rec-date-wrap" class="hidden">
+            <label for="rec-date-input" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">תאריך</label>
+            <input id="rec-date-input" type="date" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1a262e] border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" id="btn-rec-save" class="flex-1 py-2.5 rounded-xl bg-gradient-to-l from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white text-xs font-extrabold shadow transition">
+              שמור תזכורת
+            </button>
+            <button type="button" id="btn-rec-cancel-edit" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold">
+              ביטול
+            </button>
+          </div>
+        </form>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">התזכורות שלי</p>
+            <span id="rec-count-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">0</span>
+          </div>
+          <div id="rec-reminders-list" class="space-y-2"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -4486,19 +4630,12 @@
       listEl.innerHTML = dms.map(c => {
         const ph = c.phone || c.peerPhone;
         const href = formatTelHref(ph);
-        const smsHref = formatSmsHref(ph);
         return `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#24323b]">
           <div class="min-w-0">
             <p class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(c.name)}</p>
             <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeHtml(ph)}</p>
           </div>
           <div class="flex items-center gap-1.5 flex-shrink-0">
-            <button type="button" data-dialer-open-msg="${c.id}" class="w-8 h-8 rounded-full bg-teal-600 hover:bg-teal-700 text-white flex items-center justify-center shadow" title="שלח הודעה באפליקציה">
-              <i data-lucide="send" class="w-3.5 h-3.5 -scale-x-100"></i>
-            </button>
-            <a href="${smsHref}" class="w-8 h-8 rounded-full bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center shadow" title="שלח SMS">
-              <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-            </a>
             <a href="${href}" class="w-8 h-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow" title="חייג בטלפון">
               <i data-lucide="phone" class="w-3.5 h-3.5"></i>
             </a>
@@ -4523,77 +4660,12 @@
       if (e.target === $('modal-dialer')) $('modal-dialer').classList.add('hidden');
     });
     $('dialer-contacts-list').addEventListener('click', (e) => {
-      const msgBtn = e.target.closest('[data-dialer-open-msg]');
-      if (msgBtn) {
-        const target = state.chats.find(c => c.id === msgBtn.dataset.dialerOpenMsg);
-        if (!target) return;
-        $('modal-dialer').classList.add('hidden');
-        selectChat(target.id);
-        setTimeout(() => $('message-input')?.focus(), 100);
-        return;
-      }
       const btn = e.target.closest('[data-dialer-app-chat]');
       if (!btn) return;
       const target = state.chats.find(c => c.id === btn.dataset.dialerAppChat);
       if (!target) return;
       $('modal-dialer').classList.add('hidden');
       openCallModal('voice', target);
-    });
-    $('btn-dialer-sms').addEventListener('click', () => {
-      const raw = $('dialer-phone-input').value.trim();
-      const ph = normalizePhone(raw);
-      const errEl = $('dialer-error');
-      if (ph.length < 9 || ph.length > 12) {
-        errEl.textContent = 'נא להזין מספר טלפון תקין (לדוגמה: 050-1234567).';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      errEl.classList.add('hidden');
-      window.location.href = formatSmsHref(ph);
-    });
-    $('btn-dialer-msg-app').addEventListener('click', () => {
-      const raw = $('dialer-phone-input').value.trim();
-      const ph = normalizePhone(raw);
-      const errEl = $('dialer-error');
-      if (ph.length < 9 || ph.length > 12) {
-        errEl.textContent = 'נא להזין מספר טלפון תקין (לדוגמה: 050-1234567).';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      errEl.classList.add('hidden');
-      const disp = ph.length === 10 ? `${ph.slice(0,3)}-${ph.slice(3,6)}-${ph.slice(6)}` : ph;
-      const myPh = (typeof getMyPhone === 'function') ? getMyPhone() : '';
-      const dmId = (myPh && typeof getLiveDmId === 'function') ? getLiveDmId(myPh, ph) : ('dm_' + ph);
-      let existing = state.chats.find(c => c.id === dmId || normalizePhone(c.peerPhone || c.phone || '') === ph);
-      if (!existing) {
-        const grad = AVATAR_GRADIENTS[Math.floor(Math.random() * AVATAR_GRADIENTS.length)];
-        existing = {
-          id: dmId,
-          type: 'direct',
-          name: disp,
-          phone: disp,
-          peerPhone: ph,
-          isLiveDM: !!(myPh && ph),
-          gradient: grad,
-          online: true,
-          lastSeen: 'מחובר/ת כעת',
-          unread: 0,
-          pinned: false,
-          muted: false,
-          about: 'שיחה פרטית לפי מספר טלפון',
-          messages: []
-        };
-        state.chats.unshift(existing);
-        saveState();
-        renderChatList();
-        if (existing.isLiveDM) {
-          if (typeof fbCreateOrSyncDmChat === 'function') fbCreateOrSyncDmChat(existing);
-          if (typeof fbStartLiveListeners === 'function') fbStartLiveListeners();
-        }
-      }
-      $('modal-dialer').classList.add('hidden');
-      selectChat(existing.id);
-      setTimeout(() => $('message-input')?.focus(), 100);
     });
     $('btn-dialer-tel').addEventListener('click', () => {
       const raw = $('dialer-phone-input').value.trim();
@@ -10658,37 +10730,6 @@
       resetStoryScopeLock();
     }, true);
 
-    $('btn-chat-add-story')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const chat = getActiveChat();
-      if (!chat) return;
-      const openBtn = $('btn-open-new-story');
-      if (openBtn) openBtn.click();
-      setTimeout(() => {
-        const targetScope = (chat.type === 'group' || chat.type === 'channel') ? chat.type : 'direct';
-        const radio = document.querySelector(`input[name="storyScope"][value="${targetScope}"]`);
-        if (radio) {
-          radio.checked = true;
-          if (typeof updateStoryTargetDropdown === 'function') updateStoryTargetDropdown();
-          if (targetScope !== 'direct' && $('story-target-select')) {
-            $('story-target-select').value = chat.id;
-          }
-        }
-        // Hide the "where to publish" selector & dropdown; lock to this exact chat only
-        $('story-scope-wrapper')?.classList.add('hidden');
-        $('story-target-wrapper')?.classList.add('hidden');
-        const banner = $('story-locked-target-banner');
-        const txt = $('story-locked-target-text');
-        if (banner && txt) {
-          const kindLabel = chat.type === 'group' ? 'קבוצה' : chat.type === 'channel' ? 'ערוץ' : 'סטטוס פרטי';
-          txt.textContent = (chat.type === 'group' || chat.type === 'channel')
-            ? `מפרסם ישירות ב: ${kindLabel} · ${chat.name}`
-            : `מפרסם ישירות ב: ${kindLabel}`;
-          banner.classList.remove('hidden');
-          if (window.lucide) lucide.createIcons();
-        }
-      }, 30);
-    });
 
     // Tapping a status-ringed avatar in the chat list opens that chat's story
     document.addEventListener('click', (e) => {
@@ -11581,7 +11622,7 @@
     // =====================================================
     (function setupNavPillSyncAndToolsReturn() {
       let returnToToolsOnClose = false;
-      const TOOL_MODAL_IDS = ['modal-dialer', 'modal-new-chat', 'modal-quick-replies', 'modal-link-card', 'modal-starred'];
+      const TOOL_MODAL_IDS = ['modal-dialer', 'modal-new-chat', 'modal-quick-replies', 'modal-link-card', 'modal-starred', 'modal-calendar', 'modal-recurring-reminders'];
       const TAB_SCREEN_IDS = ['modal-tools', 'modal-web-search', 'modal-profile'];
 
       function syncActiveNavTabFromUI() {
@@ -11597,7 +11638,7 @@
       }
 
       // Whenever a user launches ANY tool from inside #modal-tools, remember to return to #modal-tools on close
-      ['btn-open-dialer', 'btn-new-chat', 'btn-tools-quick-replies', 'btn-tools-short-link', 'btn-tools-private-link', 'btn-tools-starred'].forEach(btnId => {
+      ['btn-open-dialer', 'btn-new-chat', 'btn-tools-quick-replies', 'btn-tools-short-link', 'btn-tools-private-link', 'btn-tools-starred', 'btn-tools-calendar', 'btn-tools-recurring'].forEach(btnId => {
         $(btnId)?.addEventListener('click', () => {
           returnToToolsOnClose = true;
         }, true);
@@ -11653,6 +11694,420 @@
       setTimeout(syncActiveNavTabFromUI, 80);
     })();
 
-</script>
+
+    // =====================================================
+    // HEBREW & GREGORIAN AUTO-UPDATING CALENDAR + RECURRING REMINDERS
+    // =====================================================
+    (function setupCalendarAndRecurringReminders() {
+      const REC_KEY = 'sk_recurring_reminders_v1';
+      const HEB_WD = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
+      const HEB_WD_FULL = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+
+      function toGematria(num) {
+        if (!num || num <= 0) return '';
+        const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+        const tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
+        const hundreds = ['', 'ק', 'ר', 'ש', 'ת', 'תק', 'תר', 'תש', 'תת', 'תתק'];
+        let n = num;
+        let out = '';
+        if (n >= 1000) n = n % 1000;
+        const h = Math.floor(n / 100); n %= 100;
+        out += hundreds[h] || '';
+        if (n === 15) { out += 'טו'; }
+        else if (n === 16) { out += 'טז'; }
+        else {
+          const t = Math.floor(n / 10); n %= 10;
+          out += (tens[t] || '') + (ones[n] || '');
+        }
+        if (out.length === 1) return out + '׳';
+        return out.slice(0, -1) + '״' + out.slice(-1);
+      }
+
+      const hebFmtParts = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', { day: 'numeric', month: 'long', year: 'numeric' });
+      const gregMonthFmt = new Intl.DateTimeFormat('he-IL', { month: 'long', year: 'numeric' });
+      const gregFullFmt = new Intl.DateTimeFormat('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+      function getHebrewDateInfo(date) {
+        try {
+          const parts = hebFmtParts.formatToParts(date);
+          const dayNum = parseInt(parts.find(p => p.type === 'day')?.value || '0', 10);
+          const month = parts.find(p => p.type === 'month')?.value || '';
+          const yearNum = parseInt(parts.find(p => p.type === 'year')?.value || '0', 10);
+          const dayHeb = dayNum ? toGematria(dayNum) : (parts.find(p => p.type === 'day')?.value || '');
+          const yearHeb = yearNum ? toGematria(yearNum) : (parts.find(p => p.type === 'year')?.value || '');
+          return { dayNum, dayHeb, month, yearNum, yearHeb, full: `${dayHeb} ב${month} ${yearHeb}`.replace('בב', 'ב') };
+        } catch (e) {
+          return { dayNum: '', dayHeb: '', month: '', yearNum: '', yearHeb: '', full: '' };
+        }
+      }
+
+      function isoDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function loadReminders() {
+        try {
+          const raw = localStorage.getItem(REC_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) { return []; }
+      }
+      function saveReminders(arr) {
+        try { localStorage.setItem(REC_KEY, JSON.stringify(arr)); } catch (e) {}
+      }
+
+      function reminderOccursOnDate(rem, d) {
+        if (!rem || rem.enabled === false) return false;
+        const wd = d.getDay();
+        const dom = d.getDate();
+        const iso = isoDate(d);
+        if (rem.freq === 'daily') return true;
+        if (rem.freq === 'weekly') return Array.isArray(rem.weekdays) && rem.weekdays.includes(wd);
+        if (rem.freq === 'monthly') return Number(rem.monthDay) === dom;
+        if (rem.freq === 'yearly') return !!rem.date && rem.date.slice(5) === iso.slice(5);
+        if (rem.freq === 'once') return rem.date === iso;
+        return false;
+      }
+
+      function describeFreq(rem) {
+        if (rem.freq === 'daily') return 'כל יום';
+        if (rem.freq === 'weekly') {
+          const days = (rem.weekdays || []).slice().sort((a, b) => a - b).map(i => HEB_WD[i]).join(', ');
+          return days ? `כל שבוע (${days})` : 'כל שבוע';
+        }
+        if (rem.freq === 'monthly') return `כל חודש ביום ${rem.monthDay || 1}`;
+        if (rem.freq === 'yearly') {
+          if (rem.date) {
+            const [y, m, d] = rem.date.split('-');
+            return `כל שנה ב־${d}/${m}`;
+          }
+          return 'כל שנה';
+        }
+        if (rem.freq === 'once') {
+          if (rem.date) {
+            const [y, m, d] = rem.date.split('-');
+            return `חד-פעמי ב־${d}/${m}/${y}`;
+          }
+          return 'חד-פעמי';
+        }
+        return '';
+      }
+
+      let viewYear = new Date().getFullYear();
+      let viewMonth = new Date().getMonth();
+      let selectedDate = new Date();
+      let lastAutoDay = isoDate(new Date());
+      let selectedWeekdays = new Set([new Date().getDay()]);
+
+      function renderCalendar() {
+        const now = new Date();
+        const todayIso = isoDate(now);
+        const hToday = getHebrewDateInfo(now);
+        if ($('cal-today-hebrew')) $('cal-today-hebrew').textContent = hToday.full;
+        if ($('cal-today-greg')) $('cal-today-greg').textContent = gregFullFmt.format(now);
+
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const lastDay = new Date(viewYear, viewMonth + 1, 0);
+        const startWd = firstDay.getDay();
+        const totalDays = lastDay.getDate();
+
+        if ($('cal-month-greg')) $('cal-month-greg').textContent = gregMonthFmt.format(firstDay);
+        const hFirst = getHebrewDateInfo(firstDay);
+        const hLast = getHebrewDateInfo(lastDay);
+        const hebSpan = hFirst.month === hLast.month
+          ? `${hFirst.month} ${hFirst.yearHeb}`
+          : (hFirst.yearHeb === hLast.yearHeb ? `${hFirst.month}–${hLast.month} ${hFirst.yearHeb}` : `${hFirst.month} ${hFirst.yearHeb} – ${hLast.month} ${hLast.yearHeb}`);
+        if ($('cal-month-heb')) $('cal-month-heb').textContent = hebSpan;
+
+        const reminders = loadReminders();
+        const grid = $('cal-days-grid');
+        if (!grid) return;
+        const cells = [];
+        for (let i = 0; i < startWd; i++) cells.push('<div class="h-12"></div>');
+        for (let d = 1; d <= totalDays; d++) {
+          const cur = new Date(viewYear, viewMonth, d);
+          const iso = isoDate(cur);
+          const h = getHebrewDateInfo(cur);
+          const isToday = iso === todayIso;
+          const isSel = iso === isoDate(selectedDate);
+          const isShabbat = cur.getDay() === 6;
+          const hasRem = reminders.some(r => reminderOccursOnDate(r, cur));
+          let cls = 'h-12 rounded-xl flex flex-col items-center justify-center relative transition border ';
+          if (isToday) {
+            cls += 'bg-teal-600 text-white border-teal-600 shadow-sm ';
+          } else if (isSel) {
+            cls += 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-900 dark:text-emerald-100 border-emerald-500 ';
+          } else if (isShabbat) {
+            cls += 'bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border-transparent hover:border-emerald-300 ';
+          } else {
+            cls += 'bg-slate-50 dark:bg-[#24323b] text-slate-800 dark:text-slate-100 border-transparent hover:border-teal-300 ';
+          }
+          cells.push(`
+            <button type="button" data-cal-iso="${iso}" class="${cls}">
+              <span class="text-xs font-extrabold leading-none">${d}</span>
+              <span class="text-[9.5px] leading-tight mt-0.5 ${isToday ? 'text-teal-100' : 'text-slate-500 dark:text-slate-400'}">${h.dayHeb}</span>
+              ${hasRem ? `<span class="w-1.5 h-1.5 rounded-full ${isToday ? 'bg-amber-300' : 'bg-rose-500'} absolute top-1 left-1"></span>` : ''}
+            </button>
+          `);
+        }
+        grid.innerHTML = cells.join('');
+        renderSelectedDayDetails();
+      }
+
+      function renderSelectedDayDetails() {
+        const hSel = getHebrewDateInfo(selectedDate);
+        if ($('cal-sel-heb')) $('cal-sel-heb').textContent = `יום ${HEB_WD_FULL[selectedDate.getDay()]}, ${hSel.full}`;
+        if ($('cal-sel-greg')) $('cal-sel-greg').textContent = gregFullFmt.format(selectedDate);
+        const box = $('cal-sel-reminders');
+        if (!box) return;
+        const matches = loadReminders().filter(r => reminderOccursOnDate(r, selectedDate)).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+        if (!matches.length) {
+          box.innerHTML = '<p class="text-[11px] text-slate-400">אין תזכורות קבועות ביום זה.</p>';
+        } else {
+          box.innerHTML = matches.map(r => `
+            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#1a262e] border border-rose-200/70 dark:border-rose-800/40">
+              <span class="text-[11.5px] font-bold text-slate-800 dark:text-slate-100 truncate">🔔 ${escapeHtml(r.title)}</span>
+              <span class="text-[10.5px] font-bold text-rose-600 dark:text-rose-300 flex-shrink-0">${escapeHtml(r.time || '')}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      function syncFreqControls() {
+        const freq = $('rec-freq-select')?.value || 'daily';
+        $('rec-weekly-wrap')?.classList.toggle('hidden', freq !== 'weekly');
+        $('rec-monthly-wrap')?.classList.toggle('hidden', freq !== 'monthly');
+        $('rec-date-wrap')?.classList.toggle('hidden', !(freq === 'yearly' || freq === 'once'));
+      }
+
+      function paintWeekdayButtons() {
+        document.querySelectorAll('.rec-wd-btn').forEach(btn => {
+          const wd = Number(btn.dataset.wd);
+          const on = selectedWeekdays.has(wd);
+          btn.className = 'rec-wd-btn py-1.5 rounded-lg text-[11px] font-bold border transition ' + (on
+            ? 'bg-rose-500 text-white border-rose-500 shadow-sm'
+            : 'border-slate-200 dark:border-slate-600 bg-white dark:bg-[#1a262e] text-slate-600 dark:text-slate-300');
+        });
+      }
+
+      function resetRecForm(prefillDate) {
+        if ($('rec-edit-id')) $('rec-edit-id').value = '';
+        if ($('rec-title-input')) $('rec-title-input').value = '';
+        if ($('rec-time-input')) $('rec-time-input').value = '09:00';
+        if ($('rec-freq-select')) $('rec-freq-select').value = prefillDate ? 'once' : 'daily';
+        if ($('rec-monthday-input')) $('rec-monthday-input').value = String((prefillDate || new Date()).getDate());
+        if ($('rec-date-input')) $('rec-date-input').value = isoDate(prefillDate || new Date());
+        selectedWeekdays = new Set([(prefillDate || new Date()).getDay()]);
+        paintWeekdayButtons();
+        syncFreqControls();
+        $('btn-rec-save').textContent = 'שמור תזכורת';
+        $('btn-rec-cancel-edit')?.classList.add('hidden');
+      }
+
+      function renderRemindersList() {
+        const list = $('rec-reminders-list');
+        const badge = $('rec-count-badge');
+        if (!list) return;
+        const arr = loadReminders();
+        if (badge) badge.textContent = String(arr.length);
+        if (!arr.length) {
+          list.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-4 bg-slate-50 dark:bg-[#24323b] rounded-2xl">עדיין אין תזכורות קבועות. הוסף אחת למעלה!</p>';
+          return;
+        }
+        list.innerHTML = arr.map(r => {
+          const active = r.enabled !== false;
+          return `
+            <div class="rounded-2xl p-2.5 border transition ${active ? 'bg-white dark:bg-[#24323b] border-slate-200 dark:border-slate-700' : 'bg-slate-100/70 dark:bg-[#1e2a31] border-dashed border-slate-300 dark:border-slate-700 opacity-75'} flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate ${active ? '' : 'line-through'}">${escapeHtml(r.title)}</p>
+                <p class="text-[10.5px] font-semibold text-rose-600 dark:text-rose-300">${escapeHtml(describeFreq(r))} · ${escapeHtml(r.time || '09:00')}</p>
+              </div>
+              <div class="flex items-center gap-1 flex-shrink-0">
+                <button type="button" data-rec-toggle="${r.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold ${active ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${active ? 'פעילה' : 'מושהית'}</button>
+                <button type="button" data-rec-edit="${r.id}" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500" title="עריכה"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-rec-del="${r.id}" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-900/30 text-rose-500" title="מחיקה"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // Open / Close bindings
+      $('btn-tools-calendar')?.addEventListener('click', () => {
+        if (typeof closeToolsModal === 'function') closeToolsModal();
+        const now = new Date();
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        selectedDate = now;
+        renderCalendar();
+        $('modal-calendar')?.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+      $('btn-close-calendar')?.addEventListener('click', () => $('modal-calendar')?.classList.add('hidden'));
+      $('modal-calendar')?.addEventListener('click', (e) => {
+        if (e.target === $('modal-calendar')) $('modal-calendar')?.classList.add('hidden');
+      });
+
+      $('btn-cal-prev')?.addEventListener('click', () => {
+        viewMonth -= 1;
+        if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+        renderCalendar();
+      });
+      $('btn-cal-next')?.addEventListener('click', () => {
+        viewMonth += 1;
+        if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+        renderCalendar();
+      });
+      $('btn-cal-go-today')?.addEventListener('click', () => {
+        const now = new Date();
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+        selectedDate = now;
+        renderCalendar();
+      });
+      $('cal-days-grid')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cal-iso]');
+        if (!btn) return;
+        const [y, m, d] = btn.dataset.calIso.split('-').map(Number);
+        selectedDate = new Date(y, m - 1, d);
+        renderCalendar();
+      });
+      $('btn-cal-add-reminder')?.addEventListener('click', () => {
+        $('modal-calendar')?.classList.add('hidden');
+        resetRecForm(selectedDate);
+        renderRemindersList();
+        $('modal-recurring-reminders')?.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+
+      $('btn-tools-recurring')?.addEventListener('click', () => {
+        if (typeof closeToolsModal === 'function') closeToolsModal();
+        resetRecForm();
+        renderRemindersList();
+        $('modal-recurring-reminders')?.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      });
+      $('btn-close-recurring')?.addEventListener('click', () => $('modal-recurring-reminders')?.classList.add('hidden'));
+      $('modal-recurring-reminders')?.addEventListener('click', (e) => {
+        if (e.target === $('modal-recurring-reminders')) $('modal-recurring-reminders')?.classList.add('hidden');
+      });
+
+      $('rec-freq-select')?.addEventListener('change', syncFreqControls);
+      $('rec-weekdays-picker')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wd]');
+        if (!btn) return;
+        const wd = Number(btn.dataset.wd);
+        if (selectedWeekdays.has(wd)) {
+          if (selectedWeekdays.size > 1) selectedWeekdays.delete(wd);
+        } else {
+          selectedWeekdays.add(wd);
+        }
+        paintWeekdayButtons();
+      });
+      $('btn-rec-cancel-edit')?.addEventListener('click', () => resetRecForm());
+
+      $('form-recurring-reminder')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = ($('rec-title-input')?.value || '').trim();
+        if (!title) return;
+        const editId = $('rec-edit-id')?.value || '';
+        const freq = $('rec-freq-select')?.value || 'daily';
+        const time = $('rec-time-input')?.value || '09:00';
+        const monthDay = Math.max(1, Math.min(31, Number($('rec-monthday-input')?.value || 1)));
+        const date = $('rec-date-input')?.value || isoDate(new Date());
+        const arr = loadReminders();
+        const item = {
+          id: editId || ('rec_' + Date.now()),
+          title,
+          freq,
+          time,
+          weekdays: Array.from(selectedWeekdays),
+          monthDay,
+          date,
+          enabled: true,
+          lastFiredDate: ''
+        };
+        if (editId) {
+          const idx = arr.findIndex(x => x.id === editId);
+          if (idx >= 0) {
+            item.enabled = arr[idx].enabled !== false;
+            arr[idx] = item;
+          }
+        } else {
+          arr.unshift(item);
+        }
+        saveReminders(arr);
+        resetRecForm();
+        renderRemindersList();
+        if (!$('modal-calendar')?.classList.contains('hidden')) renderCalendar();
+        if (typeof showToast === 'function') showToast('התזכורת הקבועה נשמרה! 🔔');
+      });
+
+      $('rec-reminders-list')?.addEventListener('click', (e) => {
+        const tog = e.target.closest('[data-rec-toggle]');
+        if (tog) {
+          const arr = loadReminders();
+          const it = arr.find(x => x.id === tog.dataset.recToggle);
+          if (it) { it.enabled = it.enabled === false; saveReminders(arr); renderRemindersList(); }
+          return;
+        }
+        const del = e.target.closest('[data-rec-del]');
+        if (del) {
+          const arr = loadReminders().filter(x => x.id !== del.dataset.recDel);
+          saveReminders(arr);
+          renderRemindersList();
+          return;
+        }
+        const ed = e.target.closest('[data-rec-edit]');
+        if (ed) {
+          const it = loadReminders().find(x => x.id === ed.dataset.recEdit);
+          if (!it) return;
+          $('rec-edit-id').value = it.id;
+          $('rec-title-input').value = it.title || '';
+          $('rec-freq-select').value = it.freq || 'daily';
+          $('rec-time-input').value = it.time || '09:00';
+          $('rec-monthday-input').value = String(it.monthDay || 1);
+          $('rec-date-input').value = it.date || isoDate(new Date());
+          selectedWeekdays = new Set(Array.isArray(it.weekdays) && it.weekdays.length ? it.weekdays : [new Date().getDay()]);
+          paintWeekdayButtons();
+          syncFreqControls();
+          $('btn-rec-save').textContent = 'עדכן תזכורת';
+          $('btn-rec-cancel-edit')?.classList.remove('hidden');
+        }
+      });
+
+      // Live auto-refresh at midnight + recurring reminder alert checker (every 30s)
+      function checkRecurringAndMidnight() {
+        const now = new Date();
+        const todayIso = isoDate(now);
+        if (todayIso !== lastAutoDay) {
+          lastAutoDay = todayIso;
+          if (!$('modal-calendar')?.classList.contains('hidden')) renderCalendar();
+        }
+        const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        const arr = loadReminders();
+        let changed = false;
+        arr.forEach(r => {
+          if (r.enabled === false) return;
+          if (r.lastFiredDate === todayIso) return;
+          if (reminderOccursOnDate(r, now) && (r.time || '09:00') === hhmm) {
+            r.lastFiredDate = todayIso;
+            changed = true;
+            if (typeof showToast === 'function') showToast(`🔔 תזכורת קבועה: ${r.title}`);
+            try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+          }
+        });
+        if (changed) saveReminders(arr);
+      }
+      setInterval(checkRecurringAndMidnight, 30000);
+      paintWeekdayButtons();
+      syncFreqControls();
+    })();
+
+  </script>
 </body>
 </html>
